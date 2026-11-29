@@ -15,14 +15,14 @@ Running the following command will give you a list of all CSAF documents accessi
 
 {{< example csaf_list >}}
 
-Accesible CSAF documents are those that are either labeled {{<tlp-white>}}/{{<tlp-clear>}}, or that concern a product that you have been granted access to.
+Accessible CSAF documents are those that are either labelled {{<tlp-white>}}/{{<tlp-clear>}}, or that concern a product that you have been granted access to.
 
 ### Filter
 
 The "csaf list" command allows quite a large number of filters, to display only some of all CSAF documents:
 - *id*: The ID of a CSAF document is unique, so this filter will display at most one result.
 - *filename*: According to the [OASIS standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#51-filename), CSAF IDs allow more characters than filenames. Thus, a CSAF doc's filename is not necessarily unique.
-- *before*: Show only CSAF documents that were initially released before a certain datetime. The input can be of the forms "YYYY", "YYYY-MM", "YYYY-MM-DD", "YYYY-MM-DD HH", "YYYY-MM-DD HH:MM" or "YYYY-MM-DD HH:MM:SS". If the input is less precise than seconds, it is assumend to be *minimal*. This means that "before 2025-08" filters for documents that were released before 2025-08-01 00:00:00. UTC is assumed as the timezone, unless you explicitly specify another one by adding an offset ("+02:00" for example) to the input.
+- *before*: Show only CSAF documents that were initially released before a certain datetime. The input can be of the forms "YYYY", "YYYY-MM", "YYYY-MM-DD", "YYYY-MM-DD HH", "YYYY-MM-DD HH:MM" or "YYYY-MM-DD HH:MM:SS". If the input is less precise than seconds, it is assumed to be *minimal*. This means that "before 2025-08" filters for documents that were released before 2025-08-01 00:00:00. UTC is assumed as the time zone, unless you explicitly specify another one by adding an offset ("+02:00" for example) to the input.
 - *after*: Show only CSAF documents that were initially released after a certain datetime. If the input is less precise than seconds, it is assumed to be *maximal*. This means that "after 2025-08" filters for documents that were release after 2025-08-31 13:59:59.
 - *year*: Show only CSAF documents that were initially released within a given year.
 - *status*: Filter by document status. The [OASIS standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#321127-document-property---tracking---status) lists all allowed values.
@@ -58,11 +58,11 @@ The CSAF standard makes several suggestions where the provider metadata should b
 
 This skips any further lookups, effectively ignoring the "--domain" argument.
 
-> The filenames of CSAF documents follow a naming scheme defined by the [OASIS standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#51-filename): The ids are converted into lowercase, and most special characters are replaced by an underscore '_'. This means that, in principle, different CSAF documents could lead to the same filepath. In that case, BOMnipotent will display an error instead of silently overwriting a file.
+> The filenames of CSAF documents follow a naming scheme defined by the [OASIS standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#51-filename): The ids are converted into lowercase, and most special characters are replaced by an underscore '_'. This means that, in principle, different CSAF documents could lead to the same file path. In that case, BOMnipotent will display an error instead of silently overwriting a file.
 
 The client also downloads several files containing a hash and the filename of the hashed file.
 
-If [OpenPGP](/server/configuration/optional/open-pgp/) is configured on the server, the client furthermore downloads cryptografic signatures for the CSAF documents. They are saved in ".json.asc" files, and can for example be verified using [Sequoia-PGP](/integration/open-pgp/).
+If [OpenPGP](/server/configuration/optional/open-pgp/) is configured on the server, the client furthermore downloads cryptographic signatures for the CSAF documents. They are saved in ".json.asc" files, and can for example be verified using [Sequoia-PGP](/integration/open-pgp/).
 
 {{< example tree_csaf >}}
 
@@ -84,7 +84,7 @@ The download command accepts exactly the [same filters](#filter) as the list com
 
 ## Get
 
-You can directly display the contents of a single CSAF doc to the consolte output by calling
+You can directly display the contents of a single CSAF doc to the console output by calling
 
 {{< example csaf_get >}}
 
@@ -104,7 +104,7 @@ To find out if the server hosts any BOM documents containing components that are
 
 ## Analyze
 
-Running the command "csaf analyze" and providing it with one or more filepaths to valid CSAF files displays the metadata of these documents:
+Running the command "csaf analyze" and providing it with one or more file paths to valid CSAF files displays the metadata of these documents:
 
 {{< example "csaf_analyze" "1.2.0" >}}
 

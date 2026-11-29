@@ -24,7 +24,7 @@ Probably the most comfortable way to get started with writing CSAF documents is 
 
 ## Important Entries
 
-Producing a valid CSAF document is a journey that takes you from yourself through your products to the vulnerabilities that plague them. This page is your map and traveling companion.
+Producing a valid CSAF document is a journey that takes you from yourself through your products to the vulnerabilities that plague them. This page is your map and travelling companion.
 
 ### Important Document Entries
 
@@ -56,7 +56,7 @@ The [Tracking](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.ht
 
 Though you are not required to classify the CSAF document, you probably want to. This is done using the [Traffic Light Protocol (TLP)](https://www.first.org/tlp/), with which you can limit the information to a single individual, an organisation and its clients, a whole community, or not at all.
 
-This classification has programatical consequences: A document classified as {{< tlp-white >}} or {{< tlp-clear >}} will be publicly shared by BOMnipotent, while documents with another classification require explicit authentication and access to be viewed.
+This classification has programmatic consequences: A document classified as {{< tlp-white >}} or {{< tlp-clear >}} will be publicly shared by BOMnipotent, while documents with another classification require explicit authentication and access to be viewed.
 
 If you do not specify a classification inside the document, BOMnipotent Server will use a configurable [default TLP](/server/configuration/optional/tlp-config/#default-tlp). This does however mean that the TLP information is lost once the document is downloaded from the server, which is why classification inside the document is recommended.
 
@@ -74,9 +74,9 @@ Consider creating a template containing all your products (or product families, 
 
 [Branches](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#312-branches-type) always have exactly 3 fields: A [name](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3123-branches-type---name), a [category](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3122-branches-type---category), and then either a [product](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#313-full-product-name-type) or more branches.
 
-This recursive devinition is meant to begin on a high-level overview, and then go down to individual releases. A very plausible structure is the following:
+This recursive definition is meant to begin on a high-level overview, and then go down to individual releases. A very plausible structure is the following:
 - A top level branch with the category "vendor". The name is your organisation's name.
-- The "vendor" branch contains a branch with category "product_name" for each of your products. If they become too numerous, you may consider addionally grouping them in branches with the category "product_family".
+- The "vendor" branch contains a branch with category "product_name" for each of your products. If they become too numerous, you may consider additionally grouping them in branches with the category "product_family".
 - Each "product_name" branch contains a branch for each "product_version". Here it is important that the name of the branch is actually a version, and not a version range. There is a separate category for that.
 - If you build for different architectures, you may want to include a sub-branch with category "architecture".
 
@@ -137,14 +137,14 @@ The situation is of course different if the vulnerability does not have an offic
 
 #### Product Status
 
-The lists of [product stati](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3239-vulnerabilities-property---product-status) can be considered the heart of the advisory. They are machine-readable lists containing the information whether or not each product is affected by a vulnerability. It is recommended to sort all your product identifiers (meaning every version of every product) into at least the following categories:
+The lists of [product statuses](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3239-vulnerabilities-property---product-status) can be considered the heart of the advisory. They are machine-readable lists containing the information whether or not each product is affected by a vulnerability. It is recommended to sort all your product identifiers (meaning every version of every product) into at least the following categories:
 - Known affected: These versions are affected by the vulnerability.
 - Fixed: These versions contain a fix and are thus not affected by the ability.
 - Recommended: This is the version you recommend to use. It should ideally also appear in your "fixed" list.
 
 It is not unusual that a vulnerability in your supply chain does not actually affect your product. This may be because your product never uses the vulnerable paths. In this case you may also want to add entries to "known not affected". Otherwise, users of your product with access to your SBOM may get notified about the vulnerability and inquire whether or not they have to act.
 
-> *Note*: In Secvisogram, you need to set the "Active Relevance Level" to 4 in order to be shown all available stati.
+> *Note*: In Secvisogram, you need to set the "Active Relevance Level" to 4 in order to be shown all available statuses.
 
 #### Remediations
 

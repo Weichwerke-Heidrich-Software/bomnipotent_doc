@@ -11,7 +11,7 @@ The purpose of a Bill of Materials is to catalogue components of a product. BOMn
 
 {{< example component_list >}}
 
-The command accepts the optional filters "name", "version", "type", "cpe" and "purl" (not all used here for the sake of breviy):
+The command accepts the optional filters "name", "version", "type", "cpe" and "purl" (not all used here for the sake of brevity):
 
 {{< example component_filtered_list >}}
 
@@ -21,6 +21,6 @@ A vendor of a product should periodically scan the BOM of a product for vulnerab
 
 ## Analyze
 
-Running the command "component analyze" and providing it with one or more filepaths to valid CycloneDX files displays the (combined) components of these BOMs:
+Running the command "component analyze" and providing it with one or more file paths to valid CycloneDX files displays the (combined) components of these BOMs:
 
 {{< example "component_analyze" "1.2.0" >}}

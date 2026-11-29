@@ -89,7 +89,7 @@ contact_details = "<Bei Sicherheitsfragen kontaktieren Sie uns bitte unter...>"
 ```
 Füllen Sie die Klammern mit Ihren Daten aus.
 
-> Der [Abschnitt über TLS Konfiguration](/de/server/configuration/required/tls-config/) enthält detailiertere Information wie Sie übliche Fallstricke verhindern können.
+> Der [Abschnitt über TLS Konfiguration](/de/server/configuration/required/tls-config/) enthält detailliertere Information wie Sie übliche Fallstricke verhindern können.
 
 Falls Sie es bevorzugen, eine lokal laufende SMTP Relay Station zu nutzen, schauen Sie sich die [notwendigen Anpassungen](/de/integration/smtp-server/#kommunikation-über-smtp-relay) der compose Datei an.
 

@@ -7,7 +7,7 @@ description = "Learn how to configure CSAF Provider Metadata in BOMnipotent, gen
 
 The [OASIS Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#717-requirement-7-provider-metadatajson) requires that providers of CSAF documents offer a "provider-metadata.json", which needs to follow a [specific schema](https://docs.oasis-open.org/csaf/csaf/v2.0/provider_json_schema.json).
 
-BOMnipotent strives to make it as easy as possible to fulfil this requirement. You can either [generate the file](#generating-data) from a few inputs, or [provide a file](#providing-filepath) for BOMnipotent to load.
+BOMnipotent strives to make it as easy as possible to fulfil this requirement. You can either [generate the file](#generating-data) from a few inputs, or [provide a file](#providing-file path) for BOMnipotent to load.
 
 ## Generating Data
 
@@ -105,14 +105,14 @@ This file contains a [ROLIE feed](https://docs.oasis-open.org/csaf/csaf/v2.0/os/
 
 The "last_updated" field is generated from the last modification timestamp of your config file.
 
-BOMnipotent assumes that you want your CSAF documents listed and mirrored on publicly available repositories. This only concerns the documents labeled {{<tlp-white>}} / {{<tlp-clear>}}! The aggregators do not have access to any documents classified otherwisely.
+BOMnipotent assumes that you want your CSAF documents listed and mirrored on publicly available repositories. This only concerns the documents labelled {{<tlp-white>}} / {{<tlp-clear>}}! The aggregators do not have access to any documents classified otherwise.
 
 BOMnipotent now fulfils all requirements for you to be a [CSAF Provider](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#722-role-csaf-provider), according to the OASIS standard. If you additionally provide an [OpenPGP configuration](/server/configuration/optional/open-pgp/), BOMnipotent will instead make you a [CSAF Trusted Provider](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#723-role-csaf-trusted-provider).
 
 
-## Providing Filepath
+## Providing File Path
 
-If for some reason you want to have full control of the provider-metadata document, you can provide a filepath in the config file:
+If for some reason you want to have full control of the provider-metadata document, you can provide a file path in the config file:
 
 ```toml
 [provider_metadata]

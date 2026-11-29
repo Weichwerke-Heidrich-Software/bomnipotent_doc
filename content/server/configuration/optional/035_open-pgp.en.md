@@ -19,9 +19,9 @@ secret_key_path = "secret_key.asc"
 passphrase = "${PGP_PASSPHRASE}" # Optional
 ```
 
-The configurations "public_key_path" and "secret_key_path" need to point to files containing an ASCII-armoured public or secret OpenGPG key, respectively. If you followed the [tutorial](/integration/open-pgp/) to generate and export your keys, the server will accept them.
+The configurations "public_key_path" and "secret_key_path" need to point to files containing an ASCII-armoured public or secret OpenPGP key, respectively. If you followed the [tutorial](/integration/open-pgp/) to generate and export your keys, the server will accept them.
 
-> Don't worry: If you accidently mix the keys up, BOMnipotent will refuse to load your configuration instead of leaking your secret key.
+> Don't worry: If you accidentally mix the keys up, BOMnipotent will refuse to load your configuration instead of leaking your secret key.
 
 > [!TIP]
 > If you put your keys adjacent to your config.toml, you benefit from BOMnipotent's hot reloading, meaning your server is automatically updated whenever you change your key files.

@@ -22,7 +22,7 @@ Bevor Ihr CSAF-Dokument hochgeladen wird, prüft der BOMnipotent Client, ob es g
 
 ### Konfliktbehandlung
 
-CSAF Dokumente werden durch ihren, nun ja, Identifikator identifiziert, welcher eindeutig sein muss. Der Versuch, ein weiteres Dokuement mit derselben ID hochzuladen, resultiert in einem Fehler:
+CSAF Dokumente werden durch ihren, nun ja, Identifikator identifiziert, welcher eindeutig sein muss. Der Versuch, ein weiteres Dokument mit derselben ID hochzuladen, resultiert in einem Fehler:
 
 {{< example csaf_upload_err_on_existing >}}
 

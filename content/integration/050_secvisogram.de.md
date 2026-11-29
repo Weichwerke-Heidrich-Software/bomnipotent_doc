@@ -92,7 +92,7 @@ BOMnipotent nutzt die product_name und product_version Einträge Ihrer Branches,
 
 **Wichtig:** Falls der CSAF Branch, der zu einem Produkt führt, keinen product_name oder product_version Eintrag enthält, ist BOMnipotent nicht in der Lage, die Produkt ID mit einer BOM zu assoziieren.
 
-Falls der Branch hingegen *mehr* als einen product_name oder product_version Eintrag hat, nutzt BOMnipotent jweils den *spezifischsten* Wert, welches der ist, der *am weitesten* unten in der Baumstruktur ist.
+Falls der Branch hingegen *mehr* als einen product_name oder product_version Eintrag hat, nutzt BOMnipotent jeweils den *spezifischsten* Wert, welches der ist, der *am weitesten* unten in der Baumstruktur ist.
 
 Als Beispiel betrachten Sie die folgende (schematische) Baumstruktur:
 ```
@@ -137,14 +137,14 @@ Anders verhält es sich natürlich, falls die Sicherheitslücke keine offizielle
 
 #### Produktstatus
 
-Die Listen mit den [Produktstati](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3239-vulnerabilities-property---product-status) können als das Herzstück des Advisorys verstanden werden. Sie sind maschinenlesbare Listen, die Informationen darüber enthalten, ob ein Produkt von einer Sicherheitslücke betroffen ist oder nicht. Es wird empfohlen, alle Ihre Product IDs (also alle Versionen aller Produkte) mindestens in die folgenden Kategorien zu sortieren:
+Die Listen mit den [Produktstatus](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3239-vulnerabilities-property---product-status) können als das Herzstück des Advisorys verstanden werden. Sie sind maschinenlesbare Listen, die Informationen darüber enthalten, ob ein Produkt von einer Sicherheitslücke betroffen ist oder nicht. Es wird empfohlen, alle Ihre Product IDs (also alle Versionen aller Produkte) mindestens in die folgenden Kategorien zu sortieren:
 - Known affected: Diese Versionen sind von der Sicherheitslücke betroffen.
 - Fixed: Diese Versionen enthalten einen Fix und sind daher nicht von der Sicherheitslücke betroffen.
 - Recommended: Dies ist die Version, die Sie zur Verwendung empfehlen. Sie sollte idealerweise auch in Ihrer Liste der behobenen Probleme aufgeführt sein.
 
 Es kommt nicht selten vor, dass eine Sicherheitslücke in Ihrer Lieferkette Ihr Produkt nicht tatsächlich betrifft. Dies kann daran liegen, dass Ihr Produkt die anfälligen Pfade nie nutzt. In diesem Fall sollten Sie auch Einträge zu "known not affected" hinzufügen. Andernfalls werden Nutzer Ihres Produkts mit Zugriff auf Ihre SBOM möglicherweise über die Sicherheitslücke benachrichtigt und fragen nach, ob sie Maßnahmen ergreifen müssen.
 
-> *Hinweis*: Im Secvisogram müssen Sie die "Aktive Relevanzstufe" auf 4 setzen, um alle verfügbaren Stati anzuzeigen.
+> *Hinweis*: Im Secvisogram müssen Sie die "Aktive Relevanzstufe" auf 4 setzen, um alle verfügbaren Status anzuzeigen.
 
 #### Remediations
 

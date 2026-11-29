@@ -10,7 +10,7 @@ disable = true
 disableSeoHiddenPages = true
 +++
 
-BOMnipotent is based on numerous open source software projects. Several (though not all) of these are licensesd under terms requiring that the full license text be listed in the documentation. This page serves to fulfil that promise.
+BOMnipotent is based on numerous open source software projects. Several (though not all) of these are licensed under terms requiring that the full license text be listed in the documentation. This page serves to fulfil that promise.
 
 {{< details summary="Apache License 2.0" >}}
 <iframe src="https://spdx.org/licenses/Apache-2.0.html" style="width: 100%; height: 80vh; border: none;"></iframe>

@@ -42,7 +42,7 @@ BOMnipotent überschreibt existierende Dateien **nicht**, selbst falls sie sich 
 
 {{< example bom_download_warn >}}
 
-Sie können BOMnipotentn mitteilen, dass Sie die Datei wirklich gern überschrieben hätten, indem Sie die "overwrite" flag nutzen:
+Sie können BOMnipotent mitteilen, dass Sie die Datei wirklich gern überschrieben hätten, indem Sie die "overwrite" flag nutzen:
 
 {{< example bom_download_overwrite >}}
 
@@ -56,7 +56,7 @@ Sie können den Inhalt einer einzelnen BOM direkt in die Konsole ausgeben lassen
 
 {{< example bom_get >}}
 
-Das ist besonder praktisch falls Sie den Inhalt der BOM in einem Skript weiterverwenden wollen. Falls sie zum Beispiel nach [Schwachstellen in der Lieferkette](/de/integration/grype/) schauen wollen, können sie folgendes ausführen:
+Das ist besonders praktisch falls Sie den Inhalt der BOM in einem Skript weiterverwenden wollen. Falls sie zum Beispiel nach [Schwachstellen in der Lieferkette](/de/integration/grype/) schauen wollen, können sie folgendes ausführen:
 
 {{< example bom_get_grype >}}
 
@@ -76,7 +76,7 @@ Beginnend mit Version 1.3.0 kann hierfür ein beliebiger Server angegeben werden
 
 {{< example "bom_match_other" "1.3.0" >}}
 
-Der CSAF Standard macht mehrere Vorschläge, wo die Provider Metadata gehostet werden sollte, und wie sie gefunden werden kann. Manche Provider haben sich dennoch entschieden, sie an einer andereren Stelle zu hosten. Um auch mit diesen die Interoperabilität zu ermöglichen, kann die Provider Metadata URL explizit als Argument angegeben werden:
+Der CSAF Standard macht mehrere Vorschläge, wo die Provider Metadata gehostet werden sollte, und wie sie gefunden werden kann. Manche Provider haben sich dennoch entschieden, sie an einer anderen Stelle zu hosten. Um auch mit diesen die Interoperabilität zu ermöglichen, kann die Provider Metadata URL explizit als Argument angegeben werden:
 
 {{< example "bom_match_metadata" "1.4.0" >}}
 
@@ -84,6 +84,6 @@ Damit werden jegliche weitere Suchen überschrieben, und das "--domain" Argument
 
 ## Analysieren
 
-Das Ausführen des Befehls "bom analyze" mit einem oder meheren Dateipfaden zu gültigen CycloneDX Dateien stellt die Metadaten dieser BOMs tabellarisch dar:
+Das Ausführen des Befehls "bom analyze" mit einem oder mehreren Dateipfaden zu gültigen CycloneDX Dateien stellt die Metadaten dieser BOMs tabellarisch dar:
 
 {{< example "bom_analyze" "1.2.0" >}}

@@ -1,0 +1,31 @@
+# English words accepted in this repository, one per line.
+
+# Technical terms
+adminship
+CAs
+conf
+Configs
+exploitability
+greylist
+greylisting
+incl
+keystore
+lockfile
+Lockfile
+lockfiles
+oopsie
+plugin
+whitespace
+whitespaces
+
+# German names (Bundesamt für Sicherheit in der Informationstechnik)
+Bundesamt
+für
+Sicherheit
+Informationstechnik
+
+# Word fragments from emphasis ("*un*encrypted", "*en*crypt")
+un
+ent
+crypted
+dependent’s

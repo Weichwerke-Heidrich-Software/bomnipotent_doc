@@ -32,7 +32,7 @@ All in all, the chain of trust thus looks like this:
 1. The root CA trusts the intermediate CA.
 1. The intermediate CA trusts the server.
 
-Thus, the client decides to trust the server and establich an encrypted connection.
+Thus, the client decides to trust the server and establish an encrypted connection.
 
 ## TLS Configuration
 
@@ -45,7 +45,7 @@ certificate_chain_path = "your-chain.crt"
 secret_key_path = "your-key.pem"
 ```
 
-Providing the TLS certificate paths is *required* if HTTP is not allowed (because the server could not offer any connection otherwise), and it is *optional* if HTTP is explicityl allowed by setting [allow_http](#allow_http) to true. If you set either the [certificate_chain_path](#certificate_chain_path) or the [secret_key_path](#secret_key_path), you will also need to set the other. Furthermore, the server checks if there is a mismatch between the two.
+Providing the TLS certificate paths is *required* if HTTP is not allowed (because the server could not offer any connection otherwise), and it is *optional* if HTTP is explicitly allowed by setting [allow_http](#allow_http) to true. If you set either the [certificate_chain_path](#certificate_chain_path) or the [secret_key_path](#secret_key_path), you will also need to set the other. Furthermore, the server checks if there is a mismatch between the two.
 
 ### allow_http
 
@@ -113,4 +113,4 @@ SgRVZT4wBQYDK2VwA0EARYL+v9oDGjaSW5MhjjpQUFXnAVMFayaKFfsfbbkmTkv4
 
 The first certificate ("MIIB8j...") authenticates the server, the second one ("MIIBaz...") is that of the root CA.
 
-> There is no intermediate certificate authority here because it is not required for the tests. In your productive environemnt with real certificates you will most likely need to add an intermediate certificate in the middle.
+> There is no intermediate certificate authority here because it is not required for the tests. In your productive environment with real certificates you will most likely need to add an intermediate certificate in the middle.

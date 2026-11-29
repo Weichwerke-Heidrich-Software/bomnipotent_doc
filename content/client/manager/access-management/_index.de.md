@@ -4,7 +4,7 @@ weight = 30
 description = "Erfahren Sie, wie Sie in BOMnipotent die Zugriffsverwaltung mit rollenbasierter Zugriffskontrolle (RBAC) einrichten und Nutzerrollen zuweisen."
 +++
 
-Dokumente zur Lieferkettensicherheit sind das Was von BOMnipotent, Nutzer das Wer. Sofern Sie nicht ausdrücklich etwas anderes angeben, sind die gehosteten Dokumente nur für die Nutzerkonten sichtbar, welch von Ihnen Zugriff erahalten haben.
+Dokumente zur Lieferkettensicherheit sind das Was von BOMnipotent, Nutzer das Wer. Sofern Sie nicht ausdrücklich etwas anderes angeben, sind die gehosteten Dokumente nur für die Nutzerkonten sichtbar, welch von Ihnen Zugriff erhalten haben.
 
 BOMnipotent verwendet rollenbasierte Zugriffskontrolle (RBAC): Nutzer haben Rollen, und Rollen haben [Berechtigungen](/de/client/manager/access-management/permissions/). Nach der Einrichtung enthält BOMnipotent einige Standardrollen. Diese reichen für die Serververwaltung aus. Um jedoch Nutzeranfragen annehmen zu können, sollten Sie mindestens eine neue Rolle [erstellen](/de/client/manager/access-management/role-management/).
 

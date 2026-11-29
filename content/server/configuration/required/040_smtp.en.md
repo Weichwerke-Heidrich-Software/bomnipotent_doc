@@ -26,19 +26,19 @@ The SMTP user is the email address you use when authenticating with your mail se
 
 #### Endpoint
 
-The SMTP endpoint tells BOMnipotent where to send the data to. It can point directly to your mailserver, or to an SMTP relay.
+The SMTP endpoint tells BOMnipotent where to send the data to. It can point directly to your mail server, or to an SMTP relay.
 
 If the endpoint begins with the "smtp://" marker, BOMnipotent Server will try to directly connect to that URL. This is typically what you want when connecting to a locally running relay. Otherwise, it will connect to an external relay.
 
 #### Secret
 
-When directly communicating with your mailserver, you have to authenticate. The secret will either be your password, or an API key if your mail provider offers one. In the example above, the secret is read from an environmen variable called "SMTP_SECRET", which could for example come from a .env file.
+When directly communicating with your mail server, you have to authenticate. The secret will either be your password, or an API key if your mail provider offers one. In the example above, the secret is read from an environment variable called "SMTP_SECRET", which could for example come from a .env file.
 
 A locally running SMTP relay does not necessarily require a password to accept mails, which is why this field is optional.
 
 #### STARTTLS
 
-STARTTLS is one option to encrypt sending emails, the other being SMTPS. Since 2018, the Internet Engineering Task Force [recommends against using STARTTLS](https://datatracker.ietf.org/doc/html/rfc8314). However, if your mailserver does not support SMTPS, STARTTLS is better than no encryption, which is why it is still supported by BOMnipotent Server.
+STARTTLS is one option to encrypt sending emails, the other being SMTPS. Since 2018, the Internet Engineering Task Force [recommends against using STARTTLS](https://datatracker.ietf.org/doc/html/rfc8314). However, if your mail server does not support SMTPS, STARTTLS is better than no encryption, which is why it is still supported by BOMnipotent Server.
 
 ### Verification
 

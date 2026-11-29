@@ -137,7 +137,7 @@ contact_details = "<For security inquiries, please contact us at...>"
 ```
 Fill in the braces with your data.
 
-If you prefer using a local smtp releay station, have a look at the [necessary adjustments](/integration/smtp-server/#communication-via-smtp-relay) to the compose file.
+If you prefer using a local smtp relay station, have a look at the [necessary adjustments](/integration/smtp-server/#communication-via-smtp-relay) to the compose file.
 
 The publisher data is used to comply with the [OASIS CSAF standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#3218-document-property---publisher).
 
@@ -155,13 +155,13 @@ After having set up your config.toml, you may want to copy it as for example con
 
 OpenPGP is a standard for encrypting and signing files and messages. [Another page](/integration/open-pgp/) of this documentation contains an overview and a comprehensive introduction to the topic.
 
-The secret key is used to sign the downloaded [BOMs](/client/consumer/boms/#herunterladen) and [CSAF Dokuments](/client/consumer/csaf-docs/#herunterladen).
+The secret key is used to sign the downloaded [BOMs](/client/consumer/boms/#herunterladen) and [CSAF documents](/client/consumer/csaf-docs/#herunterladen).
 
 If your secret key is protected by a passphrase, you have to provide it in the [.env](#env) file and use it in the [config.toml](#configtoml). Otherwise you can omit this argument.
 
 The public key is required by the users of your server to verify the signature. For this reason, it is found under "\<your-domain\>/openpgp-key.asc".
 
-> BOMnipotent Server realises if you accidently mixed up public and secret key, or if they do not fit together.
+> BOMnipotent Server realises if you accidentally mixed up public and secret key, or if they do not fit together.
 
 Only if you provide both key files in the [config.toml](#configtoml) can BOMnipotent Server mark you as a [csaf_trusted_provider](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#723-role-csaf-trusted-provider).
 
@@ -169,7 +169,7 @@ Only if you provide both key files in the [config.toml](#configtoml) can BOMnipo
 
 The compose file is where you specify the container setup. Once it is running smoothly, it does not need to be modified very often, but initially understanding it can take some time if you are new to docker.
 
-> The file needs to be called "compose.yaml", docker can be a bit pecky otherwise.
+> The file needs to be called "compose.yaml", docker can be a bit picky otherwise.
 
 A completely ready to deploy compose file looks like this:
 {{< tabs >}}

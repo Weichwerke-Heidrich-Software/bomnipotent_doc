@@ -14,7 +14,7 @@ An activity at the core of supply chain security is to compare the contents of a
 Vendors distribute vulnerabilities in their products over a wide variety of channels:
 - The [Open Source Vulnerability (OSV) format](https://ossf.github.io/osv-schema/) is developed as a standard by Google. It is implemented by several databases, most notably the [OSV database](https://osv.dev/).
 - The [National Vulnerability Database (NVD)](https://nvd.nist.gov/) offers a REST API.
-- The [European Union Vulnerabilty Database (EUVD)](https://euvd.enisa.europa.eu/) offers a different REST API.
+- The [European Union Vulnerability Database (EUVD)](https://euvd.enisa.europa.eu/) offers a different REST API.
 - Public GitHub repositories have a [security advisories section](https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/about-repository-security-advisories).
 - Any meaningful CSAF document refers to at least one vulnerability.
 
@@ -58,9 +58,9 @@ Some vendors, especially in the industry sector, do not typically make their vul
 
 The CSAF standard was developed to automate this process. Vendors upload CSAF documents on their CSAF server, which can then be periodically queried by the customers.
 
-Beginning with version 1.5.0, BOMnipotent supports the ["download_csafs"](/server/periodic-tasks/unscheduled/download-csafs/) periodic task. It downloads CSAF documents from an external CSAF provider, matches them agains the components of all stored BOMs, and creates new vulnerability entries based on those matches.
+Beginning with version 1.5.0, BOMnipotent supports the ["download_csafs"](/server/periodic-tasks/unscheduled/download-csafs/) periodic task. It downloads CSAF documents from an external CSAF provider, matches them against the components of all stored BOMs, and creates new vulnerability entries based on those matches.
 
-CSAF documents contain an affection status for their products, which determines whether or not a vulnerability has to be created for the component. The stati "first_affected", "last_affected", "known_affected" and "under_investigation" create a vulnerability entry, while the stati "fixed", "first_fixed", "known_not_affected" and "recommended" do not.
+CSAF documents contain an affection status for their products, which determines whether or not a vulnerability has to be created for the component. The statuses "first_affected", "last_affected", "known_affected" and "under_investigation" create a vulnerability entry, while the statuses "fixed", "first_fixed", "known_not_affected" and "recommended" do not.
 
 The resulting vulnerability is itself classified. Because it is a combination of a BOM and a CSAF document, which may in general have different classifications, the stricter of the two TLP labels is used. If both documents do not provide a classification, the [default TLP Label](/server/configuration/optional/tlp-config/) is used.
 
@@ -76,7 +76,7 @@ One aspect not mentioned there is the "unassessed" option. With it, BOMnipotent 
 
 {{< example vuln_list_unassessed >}}
 
-In this mode, BOMnipotent Client exits with a code indicating an error if and only if there are unassessed vulnerabilites. This makes it easy to integrate this call in your periodic CI/CD.
+In this mode, BOMnipotent Client exits with a code indicating an error if and only if there are unassessed vulnerabilities. This makes it easy to integrate this call in your periodic CI/CD.
 
 You can freely combine this option with specifying a product name or version:
 

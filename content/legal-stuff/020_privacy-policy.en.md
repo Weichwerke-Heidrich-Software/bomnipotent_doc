@@ -15,7 +15,7 @@ disableSeoHiddenPages = true
 **Last updated/revised on January 18, 2026**
 
 This Privacy Notice for Weichwerke Heidrich Software ('**we**', '**us**', or '**our**'), describes how and why we might access, collect, store, use, and/or share ('**process**') your personal information when you use our services ('**Services**'), including when you:
-* Visit our website at [doc.bomnipotent.de](https://doc.bomnipotent.de), or any website of ours that links to this Pricacy Notice
+* Visit our website at [doc.bomnipotent.de](https://doc.bomnipotent.de), or any website of ours that links to this Privacy Notice
 * Engage with us in other related ways, including any sales, marketing or events
 **Questions or concerns?** Reading this Privacy Notice will help you understand your privacy rights and choices. We are responsible for making decisions about how your personal information is processed. If you do not agree with our policies and practices, please do not use our Services. If you still have any questions or concerns, please contact us at [info@wwh-soft.com](mailto:info@wwh-soft.com).
 
@@ -84,7 +84,7 @@ The personal information that we collect depends on the context of your interact
 We do not process sensitive information.
 
 **Appointment & Meeting Information**
-When you use our website’s booking function (via [Vyte](https://www.vyte.in)), we collect personal information you provide to schedule a meeting -- typically your name, email address, and any optional message or topic you enter. We also collect the date and time of the meeting. That booking data is also synchronized with our [Klender](https://www.klender.de/) calendar to determine availability, and to make the appointment.
+When you use our website’s booking function (via [Vyte](https://www.vyte.in)), we collect personal information you provide to schedule a meeting -- typically your name, email address, and any optional message or topic you enter. We also collect the date and time of the meeting. That booking data is also synchronised with our [Klender](https://www.klender.de/) calendar to determine availability, and to make the appointment.
 
 The meeting itself is typically conducted via Google Meet ([https://meet.google.com](https://meet.google.com)). If Google Meet is used, Google may collect meeting metadata (for example participant names, email addresses, IP addresses, and connection times) and may process or store meeting content in accordance with Google's privacy policies — please review [their privacy notices](https://support.google.com/a/answer/7582940?hl=en#zippy=%2Cprivacy-compliance) if you have concerns.
 

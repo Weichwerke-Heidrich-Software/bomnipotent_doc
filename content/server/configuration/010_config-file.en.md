@@ -71,7 +71,7 @@ you can use it inside your config.toml like this:
 db_url = "postgres://bomnipotent_user:${BOMNIPOTENT_DB_PW}@bomnipotent_db:5432/bomnipotent_db"
 ```
 
-> You wouldn't actually use this publicly available example passwort, would you?
+> You wouldn't actually use this publicly available example password, would you?
 
 BOMnipotent Server supports reading variables from a .env file. If a file with that exact name, ".env", is located next to your config file, the server will try to evaluate it before loading the config.
 

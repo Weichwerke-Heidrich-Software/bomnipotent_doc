@@ -29,6 +29,6 @@ Um Herauszufinden, ob der Server BOM Dokumente hostet, welche Komponenten enthal
 
 ## Analysieren
 
-Das Ausführen des Befehls "product analyze" mit einem oder meheren Dateipfaden zu gültigen CSAF Dateien stellt die (kombinierten) Produkte tabellarisch dar, die von diesen Dokumenten behandelt werden:
+Das Ausführen des Befehls "product analyze" mit einem oder mehreren Dateipfaden zu gültigen CSAF Dateien stellt die (kombinierten) Produkte tabellarisch dar, die von diesen Dokumenten behandelt werden:
 
 {{< example "product_analyze" "1.2.0" >}}

@@ -10,7 +10,7 @@ Wenn Sie eine Sicherheitslücke in einem Produkt, einem Projekt oder in einer We
 - Inkludieren Sie genügend Informationen, damit das Fehlverhalten reproduziert werden kann. Je genauer die Beschreibung, desto schneller kann das Problem behoben werden.
 - Inkludieren Sie eine Kontaktmöglichkeit, um bei Unklarheiten Nachfragen zu ermöglichen.
 
-Darüber hinaus wird nachdrücklich darum gebten:
+Darüber hinaus wird nachdrücklich darum gebeten:
 - Melden Sie die Lücke niemand anderem.
 - Nutzen Sie die Lücke nicht weiter aus, als es für einen Proof of Concept notwendig ist.
 - Veröffentlichen Sie keine Tools oder Anleitungen zur Ausnutzung der Lücke, ohne dies vorher mit Simon Heidrich abgesprochen zu haben.

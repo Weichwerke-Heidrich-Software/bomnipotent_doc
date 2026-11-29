@@ -5,7 +5,7 @@ weight = 20
 description = "Learn what and why Software Bills of Materials (SBOMs) are, and how to easily generate them using the open-source tool Syft."
 +++
 
-A Software Bill of Material (SBOM) is a list of all software components used in your product. In the contex of supply chain security, it serves as a machine-readable list of items to compare to whenever a new vulnerability surfaces.
+A Software Bill of Material (SBOM) is a list of all software components used in your product. In the context of supply chain security, it serves as a machine-readable list of items to compare to whenever a new vulnerability surfaces.
 
 Several tools exist to automatically generate such an SBOM. This tutorial focuses on Anchore's [Syft](#syft), an open source command line tool.
 

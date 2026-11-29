@@ -111,9 +111,9 @@ The script takes the same arguments as the action does, except that the bom argu
 
 While BOMs are static objects documenting the composition of a product, vulnerabilities associated with a BOM need to be checked regularly. Most vulnerability databases are updated on a daily basis, and vulnerability checks should match that frequency.
 
-The BOMnipotent vulnerability action has two substeps:
+The BOMnipotent vulnerability action has two sub-steps:
 - Update the known vulnerabilities associated with all BOMs on the server.
-- Check the server for new, unassesed vulnerabilities.
+- Check the server for new, unassessed vulnerabilities.
 
 Both steps can be skipped individually, in case they do not fit your use-case.
 
@@ -138,7 +138,7 @@ A complete example can be found in the [GitHub marketplace](https://github.com/m
 
 The script downloads all BOMs accessible to the robot user, checks it against several databases of known vulnerabilities, and updates them on the server.
 
-It then checks if there are any unassesed vulnerabilities. A vulnerability is unassessed if BOMnipotent Server does not contain a [CSAF document](https://www.csaf.io/) associated with it.
+It then checks if there are any unassessed vulnerabilities. A vulnerability is unassessed if BOMnipotent Server does not contain a [CSAF document](https://www.csaf.io/) associated with it.
 
 ### Other Pipeline
 

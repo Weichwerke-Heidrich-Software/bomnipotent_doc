@@ -19,7 +19,7 @@ To list all users in your database, call
 
 {{< example user_list >}}
 
-You can see the email addresses or usernames of the users and their stati. 
+You can see the email addresses or usernames of the users and their statuses. 
 
 > A user that does not have the status APPROVED has no special permissions, no matter which roles they have.
 
@@ -55,7 +55,7 @@ A user whose previous request for an account was denied cannot request new user 
 
 ## Remove
 
-If you want to get rid of a user account alltogether, call:
+If you want to get rid of a user account altogether, call:
 
 {{< example user_remove >}}
 

@@ -7,7 +7,7 @@ description = "Automatische Entfernung inaktiver Nutzer aus der Datenbank nach 3
 
 Diese Aufgabe überprüft die Nutzer Datenbank auf Einträge die länger als 30 Tage abgelaufen sind, und entfernt sie.
 
-Dies stellt sicher, dass Sie persönlich identifizierbaren Daten wie Emailadressen nicht länger als benötigt speichern. Dies ist ein zentrales Credo der [Datenschutz Grundverordnung](https://dsgvo-gesetz.de/) (DSGVO) der Europäischen Union.
+Dies stellt sicher, dass Sie persönlich identifizierbaren Daten wie E-Mail-Adressen nicht länger als benötigt speichern. Dies ist ein zentrales Credo der [Datenschutz Grundverordnung](https://dsgvo-gesetz.de/) (DSGVO) der Europäischen Union.
 
 > [!NOTE] Bleiben Sie konform
 > Falls Sie Ihre Dienste in der Europäischen Union anbieten müssen sie DSGVO-konform sein. Schalten sie diese zyklische Aufgabe nicht aus, ohne einen anderen Prozess zu haben um Ihre Datenbank aufzuräumen.

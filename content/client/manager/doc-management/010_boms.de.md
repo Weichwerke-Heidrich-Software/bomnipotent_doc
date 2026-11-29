@@ -60,7 +60,7 @@ Falls Sie keines von beiden tun, behandelt BOMnipotent alle nicht klassifizierte
 
 ### Konfliktbehandlung
 
-Die Kombination aus Name und Version der Hauptkomponente einer BOM muss eindeutig sein. Der Versuch, ein weiteres Dokuement mit derselben Kombination hochzuladen, resultiert in einem Fehler.
+Die Kombination aus Name und Version der Hauptkomponente einer BOM muss eindeutig sein. Der Versuch, ein weiteres Dokument mit derselben Kombination hochzuladen, resultiert in einem Fehler.
 
 {{< example bom_upload_err_on_existing >}}
 

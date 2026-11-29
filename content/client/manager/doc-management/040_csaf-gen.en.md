@@ -75,7 +75,7 @@ If you omit the title in the input, BOMnipotent will generate one:
 - The first part of the title is the product name.
   - If more than one product name is mentioned in the input, this will fall back to "Several Products".
 - The second part becomes "is affected" if any product version is affected. It becomes "is not affected" if all versions are unaffected.
-  - This becomes the gramatically correct "are (not) affected" in case of the first part being "Several Products".
+  - This becomes the grammatically correct "are (not) affected" in case of the first part being "Several Products".
 - The third and last part is "by {vulnerability}", using the id of the vulnerability as defined in the input.
 
 {{< file "csaf_input_minimal.toml" >}}

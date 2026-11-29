@@ -25,7 +25,7 @@ To grasp an idea of what OpenPGP is, it is perhaps best to contrast it to what i
 
 ### OpenPGP vs. RSA
 
-[RSA](https://en.wikipedia.org/wiki/RSA_cryptosystem) is a *mathematical algorithm* for asymetric key encryption. It specifies what a public and secret key look like, and how they can be used to encrypt, decrypt, sign and verify data.
+[RSA](https://en.wikipedia.org/wiki/RSA_cryptosystem) is a *mathematical algorithm* for asymmetric key encryption. It specifies what a public and secret key look like, and how they can be used to encrypt, decrypt, sign and verify data.
 
 > There are several other such algorithms, but for a long time RSA was and probably still is the most widely used.
 
@@ -43,7 +43,7 @@ As a commercial program, PGP changed ownership several times, and is currently d
 
 ### OpenPGP vs. GPG
 
-[GNU Privacy Guard](https://gnupg.org/) (GPG) is *another program* implementing the OpenPGP *standard*. Contrary to the commercial PGP program, it is distributed under a free [GNU General Public License](https://en.wikipedia.org/wiki/GNU_General_Public_License). The devlopers [discussed](https://lists.gnupg.org/pipermail/gnupg-devel/1998-February/014190.html?utm_source=chatgpt.com) whether the name is too similar to PGP, and decided that it is not. Since GPG is free software, you are free to disagree.
+[GNU Privacy Guard](https://gnupg.org/) (GPG) is *another program* implementing the OpenPGP *standard*. Contrary to the commercial PGP program, it is distributed under a free [GNU General Public License](https://en.wikipedia.org/wiki/GNU_General_Public_License). The developers [discussed](https://lists.gnupg.org/pipermail/gnupg-devel/1998-February/014190.html?utm_source=chatgpt.com) whether the name is too similar to PGP, and decided that it is not. Since GPG is free software, you are free to disagree.
 
 More precisely, GPG is a program implementing *LibrePGP* as well as OpenPGP [version 4 / RFC 4880](https://www.rfc-editor.org/rfc/rfc4880), but *not* the more current [version 6 / RFC 9580](https://www.rfc-editor.org/rfc/rfc9580).
 
@@ -65,7 +65,7 @@ OpenPGP on the other hand uses a "web of trust". *Everyone* can testify to the a
 
 ## Which version to chose?
 
-Version 4 / RFC 4880 has been obsoleted by version 6 / RFC 9580 for a reason, and the German BSI (which financially supports GPG) recommends using version 6 in Part 3 of its [technical guidelines](https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr03183/TR-03183_node.html) for the Cyber Resiliience Act.
+Version 4 / RFC 4880 has been obsoleted by version 6 / RFC 9580 for a reason, and the German BSI (which financially supports GPG) recommends using version 6 in Part 3 of its [technical guidelines](https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr03183/TR-03183_node.html) for the Cyber Resilience Act.
 
 However, the standard is still relatively fresh and not as thoroughly tested as version 4. For example, there currently seems to be a [bug](https://gitlab.com/sequoia-pgp/sequoia/-/issues/1202) in the generation of encrypted version 6 keys in SequoiaPGP.
 
@@ -93,7 +93,7 @@ This guide is based on Sequoia-PGP version 1.3.1, which is shipped with Debian 1
 
 {{< example apt_cache_policy_sq >}}
 
-If the version is above 1.0.0 you can in good concience install from this source:
+If the version is above 1.0.0 you can in good conscience install from this source:
 
 {{< example install_sq_apt >}}
 
@@ -116,7 +116,7 @@ This will build Sequoia-PGP and make the "sq" command available in your terminal
 ### Key Generation
 
 > [!INFO] Key Terminology
-> When it comes to asymetric cryptography, BOMnipotent and this documentation use the term "public key" for the key that you can freely share with the world, and the term "secret key" for the key only you should have access to. Sequoia-PGP and its documentation on the other hand use the term "cert" or "certificate" for public keys, and simply the term "key" for secret keys.
+> When it comes to asymmetric cryptography, BOMnipotent and this documentation use the term "public key" for the key that you can freely share with the world, and the term "secret key" for the key only you should have access to. Sequoia-PGP and its documentation on the other hand use the term "cert" or "certificate" for public keys, and simply the term "key" for secret keys.
 
 Once Sequoia-PGP is installed, you can generate a new key with the command:
 
@@ -168,7 +168,7 @@ This file can of course **not** be freely shared, but should rather be treated l
 
 A signature is an object (think of it as a string, some bytes, or a large number) that verifies that some data (an email, a text file, a program) has been approved by someone (the signer) in the current state. If you trust the signer and verify the signature, you can then be sure that the data has not been tempered with. On a high level, the whole process works like this:
 1. The signer calculates a cryptographic hash of the data. A hash can be thought of as a lengthy string that is vastly different for only slightly different data input.
-1. The signer sort of encrypts that hash using their secret key, in a way that it can be decrypted with their public key. The result is the signature. Note that this key usage is the opposite of what asymetric encryption typically looks like.
+1. The signer sort of encrypts that hash using their secret key, in a way that it can be decrypted with their public key. The result is the signature. Note that this key usage is the opposite of what asymmetric encryption typically looks like.
 1. The verifier decrypts the signature, using the public key of the signer. The result is the hash. Now the verifier knows that the hash comes from the signer, because only they have the secret key to encrypt a string in such a way that the public key decrypts it.
 1. The verifier also independently calculates the hash from the data. If the value agrees with that from the signer, then the verifier knows that the data has not been modified.
 

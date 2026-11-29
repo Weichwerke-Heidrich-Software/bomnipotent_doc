@@ -21,6 +21,6 @@ Ein Anbieter eines Produkts sollte die BOM eines Produkts regelmäßig auf Schwa
 
 ## Analysieren
 
-Das Ausführen des Befehls "component analyze" mit einem oder meheren Dateipfaden zu gültigen CycloneDX Dateien stellt die (kombinierten) Komponenten dieser BOMs tabellarisch dar:
+Das Ausführen des Befehls "component analyze" mit einem oder mehreren Dateipfaden zu gültigen CycloneDX Dateien stellt die (kombinierten) Komponenten dieser BOMs tabellarisch dar:
 
 {{< example "component_analyze" "1.2.0" >}}

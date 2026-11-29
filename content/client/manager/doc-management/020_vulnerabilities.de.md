@@ -14,7 +14,7 @@ Ein zentraler Bestandteil der Lieferkettensicherheit ist der Abgleich des Inhalt
 Hersteller verteilen Sicherheitslücken in ihren Produkten über eine Vielzahl von Kanälen:
 - Das [Open Source Vulnerability (OSV) format](https://ossf.github.io/osv-schema/) wird als Standard von Google entwickelt. Mehrere Datenbanken implementieren is, allen voran die [OSV database](https://osv.dev/).
 - Die [National Vulnerability Database (NVD)](https://nvd.nist.gov/) bietet eine REST API.
-- Die [European Union Vulnerabilty Database (EUVD)](https://euvd.enisa.europa.eu/) bietet eine andere REST API.
+- Die [European Union Vulnerability Database (EUVD)](https://euvd.enisa.europa.eu/) bietet eine andere REST API.
 - Öffentliche GitHub Repositories haben einen [Security Advisories Abschnitt](https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/about-repository-security-advisories).
 - Jedes sinnvolle CSAF Dokument bezieht sich auf mindestens eine Sicherheitslücke.
 
@@ -58,7 +58,7 @@ Der CSAF-Standard wurde entwickelt, um diesen Prozess zu automatisieren. Anbiete
 
 Ab Version 1.5.0 unterstützt BOMnipotent die zyklische Aufgabe ["download_csafs"](/de/server/periodic-tasks/unscheduled/download-csafs/). Diese lädt CSAF-Dokumente von einem externen CSAF-Anbieter herunter, gleicht sie mit den Komponenten aller gespeicherten BOMs ab und erstellt basierend auf diesen Übereinstimmungen neue Sicherheitslückeneinträge.
 
-CSAF-Dokumente enthalten einen Status für die betroffenen Produkte, der festlegt, ob für die jeweilige Komponente eine Sicherheitslücke erstellt werden muss. Die Stati "first_affected", "last_affected", "known_affected" und "under_investigation" erzeugen einen Eintrag für eine Sicherheitslücke, während die Stati "fixed", "first_fixed", "known_not_affected" und "recommended" dies nicht tun.
+CSAF-Dokumente enthalten einen Status für die betroffenen Produkte, der festlegt, ob für die jeweilige Komponente eine Sicherheitslücke erstellt werden muss. Die Status "first_affected", "last_affected", "known_affected" und "under_investigation" erzeugen einen Eintrag für eine Sicherheitslücke, während die Status "fixed", "first_fixed", "known_not_affected" und "recommended" dies nicht tun.
 
 Die resultierende Sicherheitslücke wird selbst klassifiziert. Da es sich um eine Kombination aus einer BOM- und einer CSAF-Datei handelt, die im Allgemeinen unterschiedliche Klassifizierungen aufweisen können, wird das strengere der beiden TLP-Label verwendet. Falls beide Dokumente keine Klassifizierung enthalten, wird das [Standard-TLP-Label](/de/server/configuration/optional/tlp-config/) verwendet.
 

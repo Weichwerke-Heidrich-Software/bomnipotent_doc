@@ -7,7 +7,7 @@ description = "Learn how to configure TLP classifications in BOMnipotent Server,
 
 CSAF documents can and in fact should be classified using the [Traffic Light Protocol (TLP)](https://www.first.org/tlp/). It clarifies if and with whom you can share documents that you have access to. The somewhat older TLP v1.0 standard knows four different classifications:
 - {{<tlp-red>}}: This document may not be disclosed to anyone else.
-- {{<tlp-amber>}}: This document can be spread on a need-to-know basis within their organization and its clients.
+- {{<tlp-amber>}}: This document can be spread on a need-to-know basis within their organisation and its clients.
 - {{<tlp-green>}}: This document can spread this within the recipient's community.
 - {{<tlp-white>}}: There is no limit on disclosure.
 

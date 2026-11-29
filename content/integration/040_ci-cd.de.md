@@ -53,7 +53,7 @@ Eine Stückliste / Bill of Material (BOM) ist eine Liste der Komponenten eines P
 
 Deshalb sollte das Hochladen einer BOM auf den Server als Teil der Release-Pipeline ausgeführt werden.
 
-Gemäß dem Single Responisbility Prinzip sind für das Hochladen von Stücklisten einige Voraussetzungen erforderlich:
+Gemäß dem Single Responsibility Prinzip sind für das Hochladen von Stücklisten einige Voraussetzungen erforderlich:
 – Der BOMnipotent Client Befehl muss verfügbar sein. Es gibt eine [separate Action](#bomnipotent-client-einrichten), die genau das sicherstellt.
 – Die Action benötigt als Eingabe eine BOM im CycloneDX-Format, die zuvor generiert werden muss.
 
@@ -136,7 +136,7 @@ Sobald sie auf dem Agent [BOMnipotent Client aufgesetzt haben](#bomnipotent-clie
 
 Ein vollständiges Beispiel finden Sie im [GitHub Marketplace](https://github.com/marketplace/actions/bomnipotent-server-vulnerability-check).
 
-Das Skript lädt alle dem Robernutzer zugänglichen BOMs herunter, gleicht sie mit mehreren Datenbanken bekannter Sicherheitslücken ab, und aktualisiert sie auf dem Server.
+Das Skript lädt alle dem Roboternutzer zugänglichen BOMs herunter, gleicht sie mit mehreren Datenbanken bekannter Sicherheitslücken ab, und aktualisiert sie auf dem Server.
 
 Anschließend prüft es, ob noch nicht bewertete Sicherheitslücken vorhanden sind. Eine Sicherheitslücke gilt als nicht bewertet, wenn BOMnipotent-Server kein ihr zugeordnetes [CSAF-Dokument](https://www.csaf.io/) enthält.
 

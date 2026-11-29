@@ -25,7 +25,7 @@ Um eine Idee davon zu bekommen, was OpenPGP ist, ist es vielleicht am besten, es
 
 ### OpenPGP vs. RSA
 
-[RSA](https://en.wikipedia.org/wiki/RSA_cryptosystem) ist ein *mathematischer Algorithmus* für asymetrische Verschlüsselung. Es spezifiziert, wie ein öffentlicher und geheimer Schlüssel auszusehen haben, und wie sie genutzt werden können, um Daten zu verschlüsseln, zu entschlüsseln, zu signieren und zu verifizieren.
+[RSA](https://en.wikipedia.org/wiki/RSA_cryptosystem) ist ein *mathematischer Algorithmus* für asymmetrische Verschlüsselung. Es spezifiziert, wie ein öffentlicher und geheimer Schlüssel auszusehen haben, und wie sie genutzt werden können, um Daten zu verschlüsseln, zu entschlüsseln, zu signieren und zu verifizieren.
 
 > Es gibt mehrere solcher Algorithmen, aber RSA war für lange Zeit der am meisten genutzte, und ist es vermutlich noch immer.
 
@@ -174,7 +174,7 @@ Signaturen können entweder *inline* sein, werden also direkt an die zu signiere
 
 #### Cleartext vs. Message
 
-Für Inline-Signaturen erkennt OpenPGP (und damit auch Sequoia-PGP) die Varianten "cleartext" ("Klartext") und "mesage" ("Nachricht").
+Für Inline-Signaturen erkennt OpenPGP (und damit auch Sequoia-PGP) die Varianten "cleartext" ("Klartext") und "message" ("Nachricht").
 
 Inline-signierte "cleartext" Daten sind in ihrer ursprünglichen Form in der Ausgabe enthalten. Die resultierende Struktur ist:
 

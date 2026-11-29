@@ -15,7 +15,7 @@ To create a new user account, run
 
 {{< example "user_request" >}}
 
-If you call this for the first time, it will create a new [key pair](https://en.wikipedia.org/wiki/Public-key_cryptography) following the [OpenPGP](/integration/open-pgp/) standard. A key pair consists of a public and a secret key. Both are stored in your local userfolder.
+If you call this for the first time, it will create a new [key pair](https://en.wikipedia.org/wiki/Public-key_cryptography) following the [OpenPGP](/integration/open-pgp/) standard. A key pair consists of a public and a secret key. Both are stored in your local user folder.
 
 > The secret key is more commonly called "private key", but the author believes that "secret" is a more apt description and reduces the chance to confuse it with the public key.
 
@@ -43,7 +43,7 @@ If you would instead like to reuse an existing key stored at a different locatio
 
 > For this to work the key needs to follow the [OpenPGP](/integration/open-pgp/) standard, and it needs to be stored in [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format.
 
-If you accidently specify the path to your *secret* key, BOMnipotent Client will throw an error before sending it to the server.
+If you accidentally specify the path to your *secret* key, BOMnipotent Client will throw an error before sending it to the server.
 
 ## Storing Keys at custom location
 
@@ -51,4 +51,4 @@ If the optional positional argument is instead the path of a valid but not exist
 
 {{< example "user_request_store_custom" "1.1.0" >}}
 
-This is particularly useful when requesting a [robot user](/client/manager/access-management/robot-users/), because you typically want to export the generated keys to a CI/CD pipeline aftwerards.
+This is particularly useful when requesting a [robot user](/client/manager/access-management/robot-users/), because you typically want to export the generated keys to a CI/CD pipeline afterwards.

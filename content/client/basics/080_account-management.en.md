@@ -21,6 +21,6 @@ The revoked key is kept in the database. This makes sure that it can not be used
 
 {{< example "user_request_revoked_key" "1.3.0" >}}
 
-Afer having revoked a key, you should delete it from your file system. You can find its location in the session data:
+After having revoked a key, you should delete it from your file system. You can find its location in the session data:
 
 {{< example "session_status_revoked_key" >}}

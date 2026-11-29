@@ -13,7 +13,7 @@ The BOMnipotent Client offers several global optional arguments. To avoid having
 
 Whenever you call the BOMnipotent Client from now on, it will use these parameters automatically.
 
-Any relative filepaths you provide will be resolved to absolute paths before storing them. This way, the session data can be used from anywhere on your computer.
+Any relative file paths you provide will be resolved to absolute paths before storing them. This way, the session data can be used from anywhere on your computer.
 
 ## Overriding and Overwriting
 
@@ -43,7 +43,7 @@ If you are not logged in, you get an informational log and an empty TOML/JSON ou
 
 {{< example session_status_not_logged_in_json >}}
 
-If you would like to use this command to programatically check if session data exists, you can for example use the "raw" output mode to avoid the info trace, and check if the return value is empty:
+If you would like to use this command to programmatically check if session data exists, you can for example use the "raw" output mode to avoid the info trace, and check if the return value is empty:
 
 {{< tabs >}}
 {{% tab title="bash" %}}

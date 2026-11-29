@@ -7,7 +7,7 @@ description = "Learn how to list known vulnerabilities affecting a product using
 
 ## List
 
-To dispaly a list of known vulnerabilities accessible to you, call:
+To display a list of known vulnerabilities accessible to you, call:
 
 {{< example vuln_list >}}
 
@@ -53,6 +53,6 @@ The CSAF document is a crucial part of vulnerability handling, because it tells 
 
 ## Analyze
 
-Running the command "vulnerability analyze" and providing it with one or more filepaths to valid CycloneDX files displays the (combined) vulnerabilities of these BOMs:
+Running the command "vulnerability analyze" and providing it with one or more file paths to valid CycloneDX files displays the (combined) vulnerabilities of these BOMs:
 
 {{< example "vuln_analyze" "1.2.0" >}}

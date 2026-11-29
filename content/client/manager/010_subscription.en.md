@@ -9,7 +9,7 @@ Most actions that add data to your BOMnipotent database require an active subscr
 
 Commercial entities like companies can acquire a subscription on [bomnipotent.de](https://www.bomnipotent.de/pricing). If you are a non-commercial entity, you can use BOMnipotent without any charge. Request access by sending an email to [info@wwh-soft.com](mailto:info@wwh-soft.com).
 
-> This page describes how you can use BOMnipotent Client and your **subscription key** to (de)activate an instance of BOMnipotent Server. The subscription itself, meaning payment, validation and trialing are all handled by the external company Paddle. Describing the management of these aspects would be beyond the scope of this documentation. Please refer to [their help page](https://www.paddle.com/help) if you require assistance.
+> This page describes how you can use BOMnipotent Client and your **subscription key** to (de)activate an instance of BOMnipotent Server. The subscription itself, meaning payment, validation and trialling are all handled by the external company Paddle. Describing the management of these aspects would be beyond the scope of this documentation. Please refer to [their help page](https://www.paddle.com/help) if you require assistance.
 
 Shortly after you have acquired a subscription, you will receive an email containing your subscription key.
 
@@ -39,6 +39,6 @@ If you want to remove your subscription from an instance of BOMnipotent Server (
 
 {{< example subscription_remove >}}
 
-To avoid accidently deactivating a BOMnipotent Server instance that you have admin access to, this requires the correct key as an argument.
+To avoid accidentally deactivating a BOMnipotent Server instance that you have admin access to, this requires the correct key as an argument.
 
 {{< example subscription_remove_wrong >}}

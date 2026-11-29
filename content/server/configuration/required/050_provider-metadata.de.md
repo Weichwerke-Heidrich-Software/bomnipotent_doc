@@ -37,7 +37,7 @@ Während das Feld "name" in erster Linie für Menschen gedacht ist, wird der "na
 
 #### Kategorie
 
-Die Herausgeberkategorie ist eine maschinenlesbare Klassifizierung Ihrer Organsiation. Gemäß dem [CSAF-Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#32181-document-property---publisher---category) sind in den Herausgeberkategorien die Werte "coordinator", "discoverer", "other", "translator", "user" oder "vendor" zulässig. Als Benutzer von BOMnipotent Server sind Sie höchstwahrscheinlich ein "vendor", also ein Entwickler oder Weiterverkäufer von Produkten oder Dienstleistungen.
+Die Herausgeberkategorie ist eine maschinenlesbare Klassifizierung Ihrer Organisation. Gemäß dem [CSAF-Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#32181-document-property---publisher---category) sind in den Herausgeberkategorien die Werte "coordinator", "discoverer", "other", "translator", "user" oder "vendor" zulässig. Als Benutzer von BOMnipotent Server sind Sie höchstwahrscheinlich ein "vendor", also ein Entwickler oder Weiterverkäufer von Produkten oder Dienstleistungen.
 
 #### Issuing Authority / Ausstellerinformation
 

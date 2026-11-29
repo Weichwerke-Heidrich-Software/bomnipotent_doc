@@ -2,10 +2,10 @@
 title = "Output Mode"
 slug = "output-mode"
 weight = 70
-description = "Learn about BOMnipotent Client's output modess \"code\" and \"raw\", to optimize log message handling for automation and script integration."
+description = "Learn about BOMnipotent Client's output modes \"code\" and \"raw\", to optimise log message handling for automation and script integration."
 +++
 
-Withouth any specifications of the output-mode, BOMnipotent Client prints its log messages either to stdout, or to a configured [log-file](/client/basics/log-file/). This is great if it used by humans, but not so useful for automation. This is why BOMnipotent Client offers the two additional output-modes ["code"](#code) and ["raw"](#raw). They modify which output is printed where.
+Without any specifications of the output-mode, BOMnipotent Client prints its log messages either to stdout, or to a configured [log-file](/client/basics/log-file/). This is great if it used by humans, but not so useful for automation. This is why BOMnipotent Client offers the two additional output-modes ["code"](#code) and ["raw"](#raw). They modify which output is printed where.
 
 ## Output Streams
 
@@ -43,7 +43,7 @@ fi
 
 > Note that there is no newline or carriage return character at the end of the output.
 
-**Attention:** In code mode, BOMnipotent Client always exits with a terminal exit code of 0 (signaling success) if it can obtain *any* HTTP code. This way, the program is easier to use inside scripts that return on errors.
+**Attention:** In code mode, BOMnipotent Client always exits with a terminal exit code of 0 (signalling success) if it can obtain *any* HTTP code. This way, the program is easier to use inside scripts that return on errors.
 
 ### Raw
 

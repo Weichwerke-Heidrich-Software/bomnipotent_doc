@@ -26,15 +26,15 @@ Der einzige Parameter, der immer benötigt wird, ist "name". Er muss einen Namen
 
 Der "period" Parameter kontrolliert, wie viel Zeit zwischen zwei Ausführungen einer Aufgabe vergeht.
 
-> Streng genommen spezifiert er nur die minimale Zeit zwischen zwei Ausführungen, da alle zyklischen Aufgaben im selben Thread ausgeführt werden und sich somit gegenseitig verzögern können.
+> Streng genommen spezifiziert er nur die minimale Zeit zwischen zwei Ausführungen, da alle zyklischen Aufgaben im selben Thread ausgeführt werden und sich somit gegenseitig verzögern können.
 
 Die Zeitspanne kann im (englischen) menschenlesbaren Format spezifiziert werden, beispielsweise "2 days" oder "3h". Falls sie nicht angegeben wird, fällt sie auf den Wert "1 day" zurück, und die Aufgabe wird etwa alle 24 Stunden ausgeführt.
 
 > BOMnipotent hält Sie nicht davon ab, eine albern kurze Zeitspanne wie "1 ms" festzulegen. Allerdings sind die Aufgaben mit Zeitspannen von Stunden im Kopf entwickelt worden, nicht Millisekunden. Es wird nicht garantiert, dass Aufgaben genau dann ausgeführt werden, wenn sie fällig sind. Zeitspannen unterhalb einer Stunden verbrauchen vermutlich nur unnötig Energie und fluten die Logs.
 
-Manche zyklischen Aufgaben sind standardmäßig [geplant](/de/server/periodic-tasks/scheduled/), andere [nicht](/de/server/periodic-tasks/unscheduled/). Ob sie in den Zeiplan eingereiht werden kann über den "scheduled" Parameter ausgesteuert werden. Falls irgendwelche Parameter für eine Aufgabe angegeben werden, wird für "scheduled" der Wert "true" angenommen: Alleine schon den "name" Parameter anzugeben reicht aus, um eine standardmäßig ungeplante Aufgabe einzuplanen. Auf der anderen Seite muss "scheduled" explizit auf "false" gesetzt werden, um eine standardmäßig geplante Aufgabe von der Planung auszuschließen.
+Manche zyklischen Aufgaben sind standardmäßig [geplant](/de/server/periodic-tasks/scheduled/), andere [nicht](/de/server/periodic-tasks/unscheduled/). Ob sie in den Zeitplan eingereiht werden kann über den "scheduled" Parameter ausgesteuert werden. Falls irgendwelche Parameter für eine Aufgabe angegeben werden, wird für "scheduled" der Wert "true" angenommen: Alleine schon den "name" Parameter anzugeben reicht aus, um eine standardmäßig ungeplante Aufgabe einzuplanen. Auf der anderen Seite muss "scheduled" explizit auf "false" gesetzt werden, um eine standardmäßig geplante Aufgabe von der Planung auszuschließen.
 
-[Standardmäßig geplante](/de/server/periodic-tasks/scheduled/) Aufgaben laufen mit Standard-Parametern. Falls Sie explizite Parameter in der Config.toml angeben, werden die Standard-Paramter damit überschrieben.
+[Standardmäßig geplante](/de/server/periodic-tasks/scheduled/) Aufgaben laufen mit Standard-Parametern. Falls Sie explizite Parameter in der Config.toml angeben, werden die Standard-Parameter damit überschrieben.
 
 Nach einem Start oder Neustart des Servers werden alle geplanten zyklischen Aufgaben ausgeführt, sobald die Datenbank bereit ist.
 

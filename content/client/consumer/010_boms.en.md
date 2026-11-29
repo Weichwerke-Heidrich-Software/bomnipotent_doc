@@ -27,11 +27,11 @@ To create a local copy of all boms the server exposes to you, run:
 
 This will store the BOMs in the provided folder ("./boms", in this example). It will create the folder structure if it does not already exist. The BOMs are stored in files following the naming scheme `{product name}_{product version}.cdx.json`.
 
-> To avoid inconsistent behaviour accross operating systems, the name and version of the product are converted into lowercase, and most special characters are replaced by an underscore '_'. This means that, in principle, different products could lead to the same filename. In that case, BOMnipotent will display a warning instead of silently overwriting a file.
+> To avoid inconsistent behaviour across operating systems, the name and version of the product are converted into lowercase, and most special characters are replaced by an underscore '_'. This means that, in principle, different products could lead to the same filename. In that case, BOMnipotent will display a warning instead of silently overwriting a file.
 
 The client also downloads several files containing a hash and the filename of the hashed file.
 
-If [OpenPGP](/server/configuration/optional/open-pgp/) is configured on the server, the client furthermore downloads cryptografic signatures for the BOMs. They are saved in ".json.asc" files, and can for example be verified using [Sequoia-PGP](/integration/open-pgp/).
+If [OpenPGP](/server/configuration/optional/open-pgp/) is configured on the server, the client furthermore downloads cryptographic signatures for the BOMs. They are saved in ".json.asc" files, and can for example be verified using [Sequoia-PGP](/integration/open-pgp/).
 
 {{< example tree_boms >}}
 
@@ -83,6 +83,6 @@ This skips any further lookups, effectively ignoring the "--domain" argument.
 
 ## Analyze
 
-Running the command "bom analyze" and providing it with one or more filepaths to valid CycloneDX files displays the metadata of these BOMs:
+Running the command "bom analyze" and providing it with one or more file paths to valid CycloneDX files displays the metadata of these BOMs:
 
 {{< example "bom_analyze" "1.2.0" >}}

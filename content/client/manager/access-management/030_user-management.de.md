@@ -19,7 +19,7 @@ Um alle Benutzer in Ihrer Datenbank aufzulisten, rufen Sie
 
 {{< example user_list >}}
 
-So können Sie die E-Mail-Adressen und die Stati der Benutzer einsehen.
+So können Sie die E-Mail-Adressen und die Status der Benutzer einsehen.
 
 > Ein Benutzer ohne den Status "APPROVED" hat keine besonderen Berechtigungen, unabhängig von zugewiesenen Rollen.
 

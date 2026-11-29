@@ -48,7 +48,7 @@ Falls mindestens eine Produktversion von einer Sicherheitslücke betroffen ist e
 {{< file "csaf_input_affected.toml" >}}
 
 - Die "category" der Gegenmaßnahme muss eine der im CSAF Standard [definierten Werte](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#323121-vulnerabilities-property---remediations---category) haben.
-- Das "details" Feld muss Informationen darüber enthalen, wie Kunden reagieren müssen.
+- Das "details" Feld muss Informationen darüber enthalten, wie Kunden reagieren müssen.
 - Das "url" Feld kann zum Beispiel auf eine Download-Webseite zeigen.
 
 Der Rest der Vorgehensweise bleibt gleich.
@@ -59,7 +59,7 @@ Der Rest der Vorgehensweise bleibt gleich.
 
 ## Zusammenfassen von Versionen
 
-Wenn BOMnipotent nach dem Betroffenheitsstatus der Produkte sucht, überprüft es zuerst die exakten Übereinstimmungen von Name und Version. Findet es keine, dann vergleicht es mt den Einträgen, welche keine Version angeben. Dies können Sie nutzen, um zum Beispiel spezielle Angaben für eine Version zu machen, und für die anderen einen Standard-Betroffenheitsstatus anzugeben.
+Wenn BOMnipotent nach dem Betroffenheitsstatus der Produkte sucht, überprüft es zuerst die exakten Übereinstimmungen von Name und Version. Findet es keine, dann vergleicht es mit den Einträgen, welche keine Version angeben. Dies können Sie nutzen, um zum Beispiel spezielle Angaben für eine Version zu machen, und für die anderen einen Standard-Betroffenheitsstatus anzugeben.
 
 {{< file "csaf_input_globbing.toml" >}}
 
@@ -69,7 +69,7 @@ Die resultierende CSAF Liste sieht so aus:
 
 ## Titelgenerierung
 
-Falls Sie den Titel in der Eingabe auslassen generiert BOMnipontent einen:
+Falls Sie den Titel in der Eingabe auslassen generiert BOMnipotent einen:
 - Der erste Teil des Titels ist der Produktname.
   - Falls mehr als ein Produktname in der Eingabe erwähnt wird fällt dies zurück auf "Several Products".
 - Der zweite Teil wird "is affected", falls eine Produktversion betroffen ist. Er wird stattdessen "is not affected", falls keine Produktversion betroffen ist.
