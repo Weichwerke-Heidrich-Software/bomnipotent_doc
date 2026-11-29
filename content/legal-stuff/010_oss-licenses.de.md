@@ -24,6 +24,10 @@ BOMnipotent basiert auf vielerlei Open Source Software Projekten. Mehrere (obgle
 <iframe src="https://spdx.org/licenses/BSD-3-Clause.html" style="width: 100%; height: 80vh; border: none;"></iframe>
 {{< /expand >}}
 
+{{< expand title="Boost Software License 1.0" expanded="false" expanded="false" >}}
+<iframe src="https://spdx.org/licenses/preview/BSL-1.0.html" style="width: 100%; height: 80vh; border: none;"></iframe>
+{{< /expand >}}
+
 {{< expand title="Creative Commons Zero v1.0 Universal" expanded="false" expanded="false" >}}
 <iframe src="https://spdx.org/licenses/CC0-1.0.html" style="width: 100%; height: 80vh; border: none;"></iframe>
 {{< /expand >}}
