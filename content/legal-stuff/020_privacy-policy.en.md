@@ -12,7 +12,7 @@ disableSeoHiddenPages = true
 
 *Originally powered by [Termly](https://termly.io)*
 
-**Last updated/revised on January 18, 2026**
+**Last updated/revised on November 29, 2026**
 
 This Privacy Notice for Weichwerke Heidrich Software ('**we**', '**us**', or '**our**'), describes how and why we might access, collect, store, use, and/or share ('**process**') your personal information when you use our services ('**Services**'), including when you:
 * Visit our website at [doc.bomnipotent.de](https://doc.bomnipotent.de), or any website of ours that links to this Privacy Notice
@@ -166,7 +166,7 @@ However, despite our safeguards and efforts to secure your information, no elect
 **In Short:**
 *We do not knowingly collect data from or market to children under 18 years of age.*
 
-We do not knowingly collect, solicit data from, or market to children under 18 years of age, nor do we knowingly sell such personal information. By using the Services, you represent that you are at least 18 or that you are the parent or guardian of such a minor and consent to such minor dependent’s use of the Services. If we learn that personal information from users less than 18 years of age has been collected, we will deactivate the account and take reasonable measures to promptly delete such data from our records. If you become aware of any data we may have collected from children under age 18, please contact us at [info@wwh-soft.com](mailto:info@wwh-soft.com).
+We do not knowingly collect, solicit data from, or market to children under 18 years of age, nor do we knowingly sell such personal information. By using the Services, you represent that you are at least 18 or that you are the parent or guardian of such a minor and consent to such minor dependant’s use of the Services. If we learn that personal information from users less than 18 years of age has been collected, we will deactivate the account and take reasonable measures to promptly delete such data from our records. If you become aware of any data we may have collected from children under age 18, please contact us at [info@wwh-soft.com](mailto:info@wwh-soft.com).
 
 ## 8. WHAT ARE YOUR PRIVACY RIGHTS?
 
