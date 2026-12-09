@@ -45,6 +45,9 @@ The three parameters are optional, but recommended:
 
 > **Caution:** Do not directly store your secret key inside the pipeline, or any other versioned file. This is what the GitHub secret mechanism is designed to handle.
 
+> [!NOTE]
+> The key of your robot user expires after some time. [Renew it](/client/manager/access-management/robot-users/#renewing-robot-keys) before that happens, and update the secret afterwards. Otherwise your pipeline loses access, and the robot user has to be removed, requested again, and granted its roles anew.
+
 After running this action, the command "bomnipotent_client.exe" (Windows) or "bomnipotent_client" (UNIX) is available for the rest of the job. Because different jobs run inside different containers, it may be necessary to call the setup action several times throughout the workflow.
 
 ## Upload BOMs

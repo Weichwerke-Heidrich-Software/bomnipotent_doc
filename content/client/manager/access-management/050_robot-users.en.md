@@ -31,3 +31,13 @@ Note that this role grants read access to the CSAF documents of *all* products:
 You can of course change these permissions as you please.
 
 Now you can use your robot's credentials in your [CI/CD](/integration/ci-cd/) pipeline.
+
+## Renewing Robot Keys
+
+Like any other key, the key of a robot user [expires](/server/configuration/optional/user-expiration-period/). It must be renewed **before** it expires, otherwise the pipeline loses access, and the robot can only be removed and requested again, after which its roles have to be granted anew.
+
+To renew, request a new key for the same robot while authenticated with its current, valid key, and with the 'robot' option. Provide a path where no key exists yet, so that a new key pair is generated there:
+
+{{< example "user_request_renew_robot" "2.1.0" >}}
+
+After a user manager has approved the new key with the 'robot' option, replace the secret key in your pipeline. Do **not** revoke the old key afterwards, because that would also revoke the new one. The details are described in the section about [renewing keys](/client/basics/account-management/#renewing-keys).

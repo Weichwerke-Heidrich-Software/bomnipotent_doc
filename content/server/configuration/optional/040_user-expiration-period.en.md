@@ -49,6 +49,8 @@ expiration_period = "5 days"
 
 Changing this configuration **does not** affect the expiration dates of existing users! It will only influence how much time is given to newly requested users.
 
+Users need to [renew their keys](/client/basics/account-management/#renewing-keys) before they expire. Starting with version 2.1.0, an expired key can no longer vouch for a new key, so a user whose keys have all expired has to be removed and request access anew.
+
 ## Removal Period
 
 To keep your database clean and your system GDPR compliant, users that have been expired for more than 30 days are completely removed from the database by the periodic task ["remove_inactive_users"](/server/periodic-tasks/scheduled/remove-inactive-users/).

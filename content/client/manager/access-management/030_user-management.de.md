@@ -43,6 +43,12 @@ Falls der Nutzer noch nicht bestätigt hat, Zugriff auf die Email Adresse zu hab
 
 {{< example user_approve_unverified >}}
 
+### Schlüsselerneuerungen genehmigen
+
+Ein Nutzername kann mehrere Schlüssel haben, und jeder genehmigte Schlüssel erhält alle Rollen dieses Nutzernamens. Wenn ein Nutzer [seinen Schlüssel erneuert](/de/client/basics/account-management/#schlüssel-erneuern), erscheint der neue Schlüssel als weiterer ausstehender Schlüssel desselben Nutzernamens, und muss wie jede andere Anfrage genehmigt werden. Hat der Nutzername mehr als einen Schlüssel, können Sie den zu genehmigenden mit der 'key-fingerprint' Option auswählen.
+
+Ab Version 2.1.0 akzeptiert der Server eine solche Anfrage nur, wenn sie mit einem genehmigten und nicht abgelaufenen Schlüssel desselben Nutzers signiert wurde. Dieser Schlüssel bürgt für den neuen. Wenn Sie den neuen Schlüssel genehmigen, prüft der Server erneut, ob der bürgende Schlüssel noch genehmigt, nicht abgelaufen und vom selben Nutzertyp (Mensch oder Roboter) ist. Ist der bürgende Schlüssel inzwischen abgelaufen oder wurde er widerrufen, schlägt die Genehmigung mit "409 Conflict" fehl. In diesem Fall muss der Nutzer den Schritten für [abgelaufene oder verlorene Schlüssel](/de/client/basics/account-management/#abgelaufene-oder-verlorene-schlüssel) folgen.
+
 Analog dazu können Sie diesem Benutzer stattdessen keinen Zugriff gewähren:
 
 {{< example user_deny >}}
@@ -51,7 +57,9 @@ Im Gegensatz zum Genehmigen ist es dieser Aktion egal, welchen Status das Konto 
 
 > Es ist möglich, einem bereits genehmigten Benutzer den Zugriff wieder zu verweigern, wodurch das Konto effektiv widerrufen wird.
 
-Ein Nutzer, dessen vorherige Anfrage für einen Nutzeraccount abgelehnt wurde, kann keine weiteren Nutzeraccounts anfragen.
+Ein Nutzer, dessen vorherige Anfrage für einen Nutzeraccount abgelehnt wurde, kann keine weiteren Nutzeraccounts anfragen, es sei denn, die Anfrage ist eine Erneuerung, die mit einem anderen, noch gültigen Schlüssel desselben Nutzers signiert ist.
+
+> Ab Version 2.1.0 widerruft das Setzen eines Schlüssels auf "REVOKED" rekursiv auch alle Schlüssel, für die er gebürgt hat. Siehe [Schlüssel widerrufen](/de/client/basics/account-management/#schlüssel-widerrufen).
 
 ## Entfernen
 
@@ -60,6 +68,8 @@ Wenn Sie ein Benutzerkonto vollständig löschen möchten, rufen Sie
 {{< example user_remove >}}
 
 Dies löscht zusätzlich alle dem Benutzer zugewiesenen Rollen.
+
+Dies ist auch der Weg für einen Nutzer, der den Zugriff auf all seine Schlüssel verloren hat, oder dessen Schlüssel alle abgelaufen sind: Da abgelaufene und widerrufene Schlüssel nicht für einen neuen Schlüssel bürgen können, kann er sein Konto nicht erneuern. Nachdem Sie den Nutzer entfernt haben, kann er seinen Nutzernamen wie ein neuer Nutzer erneut beantragen, und Sie müssen ihm nach der Genehmigung seine [Rollen](/de/client/manager/access-management/role-assignment/) erneut zuweisen.
 
 ## Existenz
 

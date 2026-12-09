@@ -33,6 +33,8 @@ Nachdem Ihre Anfrage gestellt und Ihre Email verifiziert ist, müssen Sie darauf
 
 > Falls Sie dieser Nutzermanager sind und herausfinden wollen, wie Sie Nutzer bestätigen können, konsultieren Sie den Abschnitt über [Nutzerverwaltung](/de/client/manager/access-management/user-management/).
 
+Anfragen für einen Nutzernamen, der noch nicht existiert, benötigen keine Signatur. Ab Version 2.1.0 wird eine Anfrage für einen Nutzernamen, der bereits Schlüssel hat, jedoch nur akzeptiert, wenn sie mit einem gültigen Schlüssel desselben Nutzers signiert ist. Auf diese Weise [erneuern Sie Ihren Schlüssel](/de/client/basics/account-management/#schlüssel-erneuern), bevor er abläuft. Falls Sie den Zugriff auf alle Schlüssel Ihres Nutzers verloren haben, lesen Sie den Abschnitt [Abgelaufene oder verlorene Schlüssel](/de/client/basics/account-management/#abgelaufene-oder-verlorene-schlüssel).
+
 ## Gespeicherte Schlüssel nutzen
 
 Falls Sie ein Schlüsselpaar im üblichen Nutzerordner (welcher auf Ihre Platform ankommt) gespeichert haben, wird BOMnipotent Client ihn automatisch lesen und nutzen.
