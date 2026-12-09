@@ -1,0 +1,1 @@
+bomnipotent_client -d bomnipotent-server-of-your-choice -u user@example.com -s /home/keys/renewed_secret_key.pem session login
