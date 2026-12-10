@@ -1,4 +1,4 @@
 [INFO] Generating new key pair.
 [INFO] Storing secret key to '/root/.config/bomnipotent/secret_key.pem' and public key to '/root/.config/bomnipotent/public_key.pem'.
 [INFO] All requests are unauthenticated: No username was provided for signing request.
-[INFO] Request for robot user 'example_robot' submitted. It now needs to be confirmed by a user manager.
+[INFO] Request for robot user 'example_robot' received. If the request is valid, it now needs to be confirmed by a user manager. A request for an existing username is only accepted if it is signed by a valid key of that user.

@@ -33,6 +33,8 @@ After your request is made and your email verified, you need to wait for a user 
 
 > If you are said user manager and are looking for how approve users, consult the section about [User Management](/client/manager/access-management/user-management/).
 
+Requests for a username that does not exist yet need no signature. Starting with version 2.1.0, however, a request for a username that already has keys is only accepted if it is signed by a valid key of that same user. This is how you [renew your key](/client/basics/account-management/#renewing-keys) before it expires. If you have lost access to all keys of your user, see [Expired or lost Keys](/client/basics/account-management/#expired-or-lost-keys).
+
 ## Using stored Keys
 
 If you have a key pair stored in the default user location (which depends on your platform), BOMnipotent Client will automatically read and use it.

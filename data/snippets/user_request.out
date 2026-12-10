@@ -1,4 +1,4 @@
 [INFO] Generating new key pair.
 [INFO] Storing secret key to '/root/.config/bomnipotent/secret_key.pem' and public key to '/root/.config/bomnipotent/public_key.pem'.
 [INFO] All requests are unauthenticated: No username was provided for signing request.
-[INFO] User request for 'user@example.com' submitted. A verification email has been sent to your inbox. The verification link expires after 1h.
+[INFO] User request for 'user@example.com' received. An email with a verification link or further instructions has been sent to this address. The verification link expires after 1h.

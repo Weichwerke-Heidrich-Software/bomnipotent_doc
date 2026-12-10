@@ -45,6 +45,9 @@ Die drei Parameter sind optional, werden aber empfohlen:
 
 > **Achtung:** Speichern Sie Ihren geheimen Schlüssel nicht direkt in der Pipeline oder einer anderen versionierten Datei. Genau dafür ist der GitHub-Secret-Mechanismus konzipiert.
 
+> [!NOTE]
+> Der Schlüssel Ihres Roboternutzers läuft nach einer gewissen Zeit ab. [Erneuern Sie ihn](/de/client/manager/access-management/robot-users/#schlüssel-von-roboternutzern-erneuern), bevor das passiert, und aktualisieren Sie anschließend das Secret. Andernfalls verliert Ihre Pipeline den Zugriff, und der Roboternutzer muss entfernt, neu beantragt und ihm seine Rollen erneut zugewiesen werden.
+
 Nach Ausführung dieser Aktion steht der Befehl "bomnipotent_client.exe" (Windows) bzw. "bomnipotent_client" (UNIX) für den Rest des Jobs zur Verfügung. Da verschiedene Jobs in unterschiedlichen Containern ausgeführt werden, kann es erforderlich sein, die Setup-Aktion im Laufe des Workflows mehrmals aufzurufen.
 
 ## BOMs hochladen
