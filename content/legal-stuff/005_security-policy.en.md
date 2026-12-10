@@ -80,5 +80,6 @@ UR2E5r7Tm4kfrMWSmf/ktEIvmQM=
 | **Name** | **Reference** | **Vulnerability** | **Date** |
 |:---|:---|:---|:---|
 |kta1kri|https://github.com/kta1kri|The signed data in the HTTP requests made by the client did not include the URL. Malicious servers could replay requests to other endpoints.|2026-11-06|
+|kta1kri|https://github.com/kta1kri|Anyone could request a new key for an existing username. If an inattentive user manager approved it, the key inherited all roles of that user, including admin.|2026-12-10|
 
 Weichwerke Heidrich Software extends their gratitude to everyone who has disclosed vulnerabilities to them, including those who prefer to remain anonymous.
