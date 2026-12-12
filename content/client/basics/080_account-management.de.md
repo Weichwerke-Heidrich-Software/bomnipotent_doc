@@ -5,26 +5,26 @@ slug = "account-management"
 weight = 80
 +++
 
-Ein Benutzerkonto in BOMnipotent besteht aus einem Nutzernamen und einem oder mehreren [OpenPGP](/de/integration/open-pgp/) Schlüsseln. [Rollen](/de/client/manager/access-management/role-assignment/) gehören zum Nutzernamen, und jeder genehmigte Schlüssel dieses Nutzernamens erhält alle seine Rollen.
+Ein Benutzerkonto in BOMnipotent besteht aus einem Nutzernamen und einem oder mehreren [OpenPGP]({{% relref "/integration/060_open-pgp" %}}) Schlüsseln. [Rollen]({{% relref "/client/manager/access-management/040_role-assignment" %}}) gehören zum Nutzernamen, und jeder genehmigte Schlüssel dieses Nutzernamens erhält alle seine Rollen.
 
-Jeder Schlüssel [läuft](/de/server/configuration/optional/user-expiration-period/) nach einer gewissen Zeit ab, standardmäßig nach etwas mehr als einem Jahr. Um Ihren Zugriff zu behalten, müssen Sie Ihrem Konto einen neuen Schlüssel hinzufügen, **bevor** der alte abläuft.
+Jeder Schlüssel [läuft]({{% relref "/server/configuration/optional/040_user-expiration-period" %}}) nach einer gewissen Zeit ab, standardmäßig nach etwas mehr als einem Jahr. Um Ihren Zugriff zu behalten, müssen Sie Ihrem Konto einen neuen Schlüssel hinzufügen, **bevor** der alte abläuft.
 
 ## Schlüssel erneuern
 
 Ab Version 2.1.0 akzeptiert BOMnipotent Server eine Anfrage für einen Nutzernamen, der bereits Schlüssel hat, nur dann, wenn sie mit einem Schlüssel desselben Nutzernamens signiert ist. Dieser Schlüssel muss genehmigt und darf nicht abgelaufen sein. Er "bürgt" für den neuen Schlüssel. So wird sichergestellt, dass niemand anderes seinen Schlüssel zu Ihrem Konto hinzufügen und damit Ihre Rollen erhalten kann.
 
-BOMnipotent Client signiert automatisch jede Anfrage, sofern Nutzername und geheimer Schlüssel bekannt sind, entweder über eine [Nutzersession](/de/client/basics/user-session/) oder über die globalen Optionen "user" und "secret-key". Das Erneuern eines Schlüssels funktioniert daher so:
+BOMnipotent Client signiert automatisch jede Anfrage, sofern Nutzername und geheimer Schlüssel bekannt sind, entweder über eine [Nutzersession]({{% relref "/client/basics/040_user-session" %}}) oder über die globalen Optionen "user" und "secret-key". Das Erneuern eines Schlüssels funktioniert daher so:
 
-1. Während Sie noch mit Ihrem alten, gültigen Schlüssel eingeloggt sind, beantragen Sie einen neuen Schlüssel für **denselben** Nutzernamen. Geben Sie als positionelles Argument einen Pfad an, an dem noch kein Schlüssel existiert. BOMnipotent Client generiert dann ein neues Schlüsselpaar und [speichert es dort](/de/client/basics/account-creation/#schlüssel-an-beliebiger-stelle-speichern):
+1. Während Sie noch mit Ihrem alten, gültigen Schlüssel eingeloggt sind, beantragen Sie einen neuen Schlüssel für **denselben** Nutzernamen. Geben Sie als positionelles Argument einen Pfad an, an dem noch kein Schlüssel existiert. BOMnipotent Client generiert dann ein neues Schlüsselpaar und [speichert es dort]({{% relref "/client/basics/020_account-creation#schlüssel-an-beliebiger-stelle-speichern" %}}):
 
 {{< example "user_request_renew" "2.1.0" >}}
 
 > [!WARNING]
-> Geben Sie beim Erneuern immer das positionelle Argument an. Ohne dieses liest BOMnipotent Client den öffentlichen Schlüssel vom Standardort, und das ist höchstwahrscheinlich Ihr *alter* Schlüssel. Alternativ können Sie den Pfad zu einem neuen öffentlichen Schlüssel angeben, den Sie [anderweitig erzeugt](/de/integration/open-pgp/) haben.
+> Geben Sie beim Erneuern immer das positionelle Argument an. Ohne dieses liest BOMnipotent Client den öffentlichen Schlüssel vom Standardort, und das ist höchstwahrscheinlich Ihr *alter* Schlüssel. Alternativ können Sie den Pfad zu einem neuen öffentlichen Schlüssel angeben, den Sie [anderweitig erzeugt]({{% relref "/integration/060_open-pgp" %}}) haben.
 
-2. Wie bei jeder Nutzeranfrage erhalten Sie eine Verifizierungsmail (außer Sie sind ein [Roboternutzer](/de/client/manager/access-management/robot-users/)). Klicken Sie auf den darin enthaltenen Link.
+2. Wie bei jeder Nutzeranfrage erhalten Sie eine Verifizierungsmail (außer Sie sind ein [Roboternutzer]({{% relref "/client/manager/access-management/050_robot-users" %}})). Klicken Sie auf den darin enthaltenen Link.
 
-3. Ein Nutzermanager muss den neuen Schlüssel [genehmigen](/de/client/manager/access-management/user-management/#genehmigen-oder-ablehnen). In diesem Moment prüft der Server erneut, ob Ihr alter Schlüssel noch genehmigt und nicht abgelaufen ist. Erneuern Sie daher rechtzeitig, und lassen Sie den alten Schlüssel nicht ablaufen, bevor der neue genehmigt ist.
+3. Ein Nutzermanager muss den neuen Schlüssel [genehmigen]({{% relref "/client/manager/access-management/030_user-management#genehmigen-oder-ablehnen" %}}). In diesem Moment prüft der Server erneut, ob Ihr alter Schlüssel noch genehmigt und nicht abgelaufen ist. Erneuern Sie daher rechtzeitig, und lassen Sie den alten Schlüssel nicht ablaufen, bevor der neue genehmigt ist.
 
 4. Sobald der neue Schlüssel genehmigt ist, stellen Sie Ihre Session auf den neuen geheimen Schlüssel um:
 
@@ -49,9 +49,9 @@ The username 'user@example.com' is already taken. To add a key to this user, sig
 
 Abgelaufene und widerrufene Schlüssel können niemals für einen neuen Schlüssel bürgen. Wenn alle Ihre Schlüssel abgelaufen sind, oder Sie den Zugriff auf alle verloren haben, können Sie Ihr Konto daher nicht erneuern. Stattdessen:
 
-1. Bitten Sie einen Nutzermanager, [Ihren Nutzer zu entfernen](/de/client/manager/access-management/user-management/#entfernen). Dies löscht auch alle Ihre Rollen.
-2. [Beantragen Sie Ihren Nutzernamen erneut](/de/client/basics/account-creation/), genau wie ein neuer Nutzer.
-3. Nachdem Ihr neues Konto genehmigt wurde, muss ein Nutzermanager Ihnen Ihre [Rollen](/de/client/manager/access-management/role-assignment/) erneut zuweisen.
+1. Bitten Sie einen Nutzermanager, [Ihren Nutzer zu entfernen]({{% relref "/client/manager/access-management/030_user-management#entfernen" %}}). Dies löscht auch alle Ihre Rollen.
+2. [Beantragen Sie Ihren Nutzernamen erneut]({{% relref "/client/basics/020_account-creation" %}}), genau wie ein neuer Nutzer.
+3. Nachdem Ihr neues Konto genehmigt wurde, muss ein Nutzermanager Ihnen Ihre [Rollen]({{% relref "/client/manager/access-management/040_role-assignment" %}}) erneut zuweisen.
 
 ## Schlüssel widerrufen
 

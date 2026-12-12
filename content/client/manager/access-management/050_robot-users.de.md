@@ -30,14 +30,14 @@ Beachten Sie, dass diese Rolle Lesezugriff auf die CSAF Dokumente *aller* Produk
 
 Sie können die Berechtigungen natürlich nach Belieben anpassen.
 
-Nun können Sie die Zugangsdaten Ihres Roboters in Ihrer [CI/CD](/de/integration/ci-cd/) Pipeline verwenden.
+Nun können Sie die Zugangsdaten Ihres Roboters in Ihrer [CI/CD]({{% relref "/integration/040_ci-cd" %}}) Pipeline verwenden.
 
 ## Schlüssel von Roboternutzern erneuern
 
-Wie jeder andere Schlüssel [läuft](/de/server/configuration/optional/user-expiration-period/) auch der Schlüssel eines Roboternutzers ab. Er muss erneuert werden, **bevor** er abläuft. Andernfalls verliert die Pipeline ihren Zugriff, und der Roboter kann nur noch entfernt und neu beantragt werden, woraufhin ihm seine Rollen erneut zugewiesen werden müssen.
+Wie jeder andere Schlüssel [läuft]({{% relref "/server/configuration/optional/040_user-expiration-period" %}}) auch der Schlüssel eines Roboternutzers ab. Er muss erneuert werden, **bevor** er abläuft. Andernfalls verliert die Pipeline ihren Zugriff, und der Roboter kann nur noch entfernt und neu beantragt werden, woraufhin ihm seine Rollen erneut zugewiesen werden müssen.
 
 Zum Erneuern beantragen Sie einen neuen Schlüssel für denselben Roboter, während Sie mit dessen aktuellem, gültigen Schlüssel authentifiziert sind, und mit der 'robot' Option. Geben Sie einen Pfad an, an dem noch kein Schlüssel existiert, damit dort ein neues Schlüsselpaar generiert wird:
 
 {{< example "user_request_renew_robot" "2.1.0" >}}
 
-Nachdem ein Nutzermanager den neuen Schlüssel mit der 'robot' Option genehmigt hat, ersetzen Sie den geheimen Schlüssel in Ihrer Pipeline. Widerrufen Sie den alten Schlüssel danach **nicht**, denn das würde auch den neuen widerrufen. Die Details sind im Abschnitt über das [Erneuern von Schlüsseln](/de/client/basics/account-management/#schlüssel-erneuern) beschrieben.
+Nachdem ein Nutzermanager den neuen Schlüssel mit der 'robot' Option genehmigt hat, ersetzen Sie den geheimen Schlüssel in Ihrer Pipeline. Widerrufen Sie den alten Schlüssel danach **nicht**, denn das würde auch den neuen widerrufen. Die Details sind im Abschnitt über das [Erneuern von Schlüsseln]({{% relref "/client/basics/080_account-management#schlüssel-erneuern" %}}) beschrieben.

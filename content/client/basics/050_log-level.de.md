@@ -18,7 +18,7 @@ Diese können wie folgt ausgewählt werden:
 
 Sie definieren einen minimalen Schweregrad, den eine Nachricht haben muss um ausgegeben zu werden: Mit log-level debug gibt BOMnipotent alle Nachrichten der Schweregrade error, warn, info und debug aus, aber nicht trace.
 
-Standardmäßig schreibt BOMnipotent Client die Nachrichten zu stdout, unabhängig vom Schweregrad. Sie können es stattdessen anweisen, die Logs [in eine Datei](/de/client/basics/log-file/) zu schreiben.
+Standardmäßig schreibt BOMnipotent Client die Nachrichten zu stdout, unabhängig vom Schweregrad. Sie können es stattdessen anweisen, die Logs [in eine Datei]({{% relref "/client/basics/060_log-file" %}}) zu schreiben.
 
 ## Info, Warn und Error
 

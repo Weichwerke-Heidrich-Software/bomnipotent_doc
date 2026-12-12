@@ -8,9 +8,9 @@ description = "Learn how to manage CSAF documents with BOMnipotent Client, inclu
 A [Common Security Advisory Framework](https://www.csaf.io/) (CSAF) document is a vendor's response to a newly discovered vulnerability. It is a machine-readable format to spread information on how a user of your product should react: Do they need to update to a newer version? Do they need to modify a configuration? Is your product even truly affected, or does it maybe never call the affected part of the vulnerable library?
 
 > [!INFO]
-> Beginning with version 1.6 of BOMnipotent, you can use it to [generate CSAF documents](/client/manager/doc-management/csaf-gen/). While this method does not offer the full flexibility that Secvisogram does, it requires *much* less input and is sufficient for most use-cases.
+> Beginning with version 1.6 of BOMnipotent, you can use it to [generate CSAF documents]({{% relref "/client/manager/doc-management/040_csaf-gen" %}}). While this method does not offer the full flexibility that Secvisogram does, it requires *much* less input and is sufficient for most use-cases.
 
-> For CSAF interactions beyond reading, you need the {{<csaf-management-en>}} permission. The section about [Access Management](/client/manager/access-management/) describes how it is granted.
+> For CSAF interactions beyond reading, you need the {{<csaf-management-en>}} permission. The section about [Access Management]({{% relref "/client/manager/access-management" %}}) describes how it is granted.
 
 ## Uploading
 
@@ -40,7 +40,7 @@ You can view the result of the operation with
 
 All data is taken from the CSAF document.
 
-If the document does not have the optional TLP label entry, it is treated with the [default tlp](/server/configuration/optional/tlp-config/) configured for the server.
+If the document does not have the optional TLP label entry, it is treated with the [default tlp]({{% relref "/server/configuration/optional/030_tlp-config" %}}) configured for the server.
 
 
 ``` {wrap="false" title="output"}

@@ -112,7 +112,7 @@ SMTP_SECRET=<Ihr-SMTP-Authentifizierungs-Geheimnis>
 
 ## config.toml
 
-BOMnipotent Server benötigt eine Konfigurationsdatei, die in [einem anderen Abschnitt](/de/server/configuration/config-file/) ausführlicher erläutert wird.
+BOMnipotent Server benötigt eine Konfigurationsdatei, die in [einem anderen Abschnitt]({{% relref "/server/configuration/010_config-file" %}}) ausführlicher erläutert wird.
 
 > Der Name der Datei ist beliebig.
 
@@ -165,13 +165,13 @@ contact_details = "<Bei Sicherheitsanfragen kontaktieren Sie uns bitte unter...>
 ```
 Fügen Sie Ihre Daten in die Klammern ein.
 
-> Der [Abschnitt zur TLS-Konfiguration](/de/server/configuration/required/tls-config/) enthält ausführlichere Informationen, um häufige Fehler zu vermeiden.
+> Der [Abschnitt zur TLS-Konfiguration]({{% relref "/server/configuration/required/030_tls-config" %}}) enthält ausführlichere Informationen, um häufige Fehler zu vermeiden.
 
-Falls Sie es bevorzugen, eine lokal laufende SMTP Relay Station zu nutzen, schauen Sie sich die [notwendigen Anpassungen](/de/integration/smtp-server/#kommunikation-über-smtp-relay) der compose Datei an.
+Falls Sie es bevorzugen, eine lokal laufende SMTP Relay Station zu nutzen, schauen Sie sich die [notwendigen Anpassungen]({{% relref "/integration/010_smtp-server#kommunikation-über-smtp-relay" %}}) der compose Datei an.
 
 Die Publisher-Daten werden verwendet, um den [OASIS CSAF-Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#3218-document-property---publisher) einzuhalten.
 
-> Der [Abschnitt über Provider-Metadaten](/de/server/configuration/required/provider-metadata/) beschreibt die Bedeutung der Felder im Detail.
+> Der [Abschnitt über Provider-Metadaten]({{% relref "/server/configuration/required/050_provider-metadata" %}}) beschreibt die Bedeutung der Felder im Detail.
 
 Es wird empfohlen, die Datei config.toml in einem dedizierten Verzeichnis (in diesem Beispiel "bomnipotent_config") zu speichern. BOMnipotent Server überwacht das Verzeichnis auf Änderungen. Je weniger Dateien sich im Ordner befinden, desto weniger muss er überwachen. Der Server versucht, die Konfigurationsdatei und die .env-Datei neu zu laden, sobald sich eine davon ändert.
 
@@ -181,9 +181,9 @@ Nachdem Sie Ihre config.toml eingerichtet haben, können Sie diese beispielsweis
 
 ## open_pgp_*_key.asc
 
-OpenPGP ist ein Standard zum Verschlüsseln und Signieren von Dateien und Nachrichten. Eine [andere Seite](/de/integration/open-pgp/) dieser Dokumentation bietet einen Überblick sowie einen leichten Einstieg in das Thema.
+OpenPGP ist ein Standard zum Verschlüsseln und Signieren von Dateien und Nachrichten. Eine [andere Seite]({{% relref "/integration/060_open-pgp" %}}) dieser Dokumentation bietet einen Überblick sowie einen leichten Einstieg in das Thema.
 
-Der geheime Schlüssel wird verwendet, um heruntergeladene [BOMs](/de/client/consumer/boms/#herunterladen) und [CSAF Dokumente](/de/client/consumer/csaf-docs/#herunterladen) zu signieren.
+Der geheime Schlüssel wird verwendet, um heruntergeladene [BOMs]({{% relref "/client/consumer/010_boms#herunterladen" %}}) und [CSAF Dokumente]({{% relref "/client/consumer/040_csaf-docs#herunterladen" %}}) zu signieren.
 
 Falls Ihr geheimer Schlüssel durch eine Passphrase geschützt ist, müssen Sie diese in der [.env](#env) Datei angeben und in der [config.toml](#configtoml) verwenden. Andernfalls können Sie das Argument weglassen.
 

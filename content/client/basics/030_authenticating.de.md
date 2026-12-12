@@ -5,7 +5,7 @@ weight = 30
 description = "Authentifizierung mit BOMnipotent Client: Nutzeraccount-Antrag, Bestätigung, Email und Schlüssel für Serveranfragen, Schlüsselpfad-Option, Nutzersitzung."
 +++
 
-> Authentifizierung setzt voraus, dass Sie [einen Nutzeraccount beantragt haben](/de/client/basics/account-creation/), und dass dieser von einem Nutzermanager [bestätigt wurde](/de/client/manager/access-management/user-management/).
+> Authentifizierung setzt voraus, dass Sie [einen Nutzeraccount beantragt haben]({{% relref "/client/basics/020_account-creation" %}}), und dass dieser von einem Nutzermanager [bestätigt wurde]({{% relref "/client/manager/access-management/030_user-management" %}}).
 
 Sobald Ihr Account (also ihr Nutzername und ihr öffentlicher Schlüssel) bestätigt ist, können Sie BOMnipotent Client Ihren Nutzernamen mitgeben um eine authentifizierte Anfrage an den Server zu stellen:
 
@@ -19,4 +19,4 @@ Falls Sie Ihren Schlüssel nicht im üblichen Nutzerordner speichern, müssen Si
 
 {{< example "authenticated_request_custom_key" "1.1.0" >}}
 
-Um diese drei zusätzlichen Argumente bei jeder einzelnen Anfrage zu vermeiden, können Sie die Daten stattdessen in einer [Nutzersitzung](/de/client/basics/user-session/) speichern.
+Um diese drei zusätzlichen Argumente bei jeder einzelnen Anfrage zu vermeiden, können Sie die Daten stattdessen in einer [Nutzersitzung]({{% relref "/client/basics/040_user-session" %}}) speichern.

@@ -11,7 +11,7 @@ Gewerbliche Einrichtungen wie Unternehmen können ein Abonnement auf [bomnipoten
 
 Kurz nachdem Sie ein Abonnement erworben haben, erhalten Sie eine E-Mail mit Ihrem Abonnementschlüssel.
 
-Abonnements können nur von einem Benutzer mit der Rolle "Administrator" verwaltet werden. [Erstellen Sie eines](/de/server/setup/admin/), falls Sie dies noch nicht getan haben.
+Abonnements können nur von einem Benutzer mit der Rolle "Administrator" verwaltet werden. [Erstellen Sie eines]({{% relref "/server/setup/020_admin" %}}), falls Sie dies noch nicht getan haben.
 
 Als dieser Benutzer angemeldet, rufen Sie:
 

@@ -10,7 +10,7 @@ The [Common Security Advisory Framework](https://www.csaf.io/) (CSAF) is a machi
 The [CSAF Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html) by OASIS Open aims to cover a very wide range of scenarios. As such, it can be very overwhelming at first. This page serves to highlight the key components a CSAF document requires, and to offer a practical guide to get started right away.
 
 > [!INFO]
-> Beginning with version 1.6 of BOMnipotent, you can use it to [generate CSAF documents](/client/manager/doc-management/csaf-gen/). While this method does not offer the full flexibility that Secvisogram does, it requires *much* less input and is sufficient for most use-cases.
+> Beginning with version 1.6 of BOMnipotent, you can use it to [generate CSAF documents]({{% relref "/client/manager/doc-management/040_csaf-gen" %}}). While this method does not offer the full flexibility that Secvisogram does, it requires *much* less input and is sufficient for most use-cases.
 
 ## Secvisogram
 
@@ -40,7 +40,7 @@ The [Title](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#
 
 The [Publisher](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3218-document-property---publisher) section serves to uniquely identify you, the one publishing the document.
 
-It contains the required fields "name", "namespace" and "category", and the optional fields "issuing authority" and "contact details". The values you provide here should be identical to the ones in your [provider metadata](/server/configuration/required/provider-metadata/#publisher-data-inputs) configuration, which is required to host CSAF documents. The documentation page contains more details on the values you should provide here.
+It contains the required fields "name", "namespace" and "category", and the optional fields "issuing authority" and "contact details". The values you provide here should be identical to the ones in your [provider metadata]({{% relref "/server/configuration/required/050_provider-metadata#publisher-data-inputs" %}}) configuration, which is required to host CSAF documents. The documentation page contains more details on the values you should provide here.
 
 #### Tracking
 
@@ -58,11 +58,11 @@ Though you are not required to classify the CSAF document, you probably want to.
 
 This classification has programmatic consequences: A document classified as {{< tlp-white >}} or {{< tlp-clear >}} will be publicly shared by BOMnipotent, while documents with another classification require explicit authentication and access to be viewed.
 
-If you do not specify a classification inside the document, BOMnipotent Server will use a configurable [default TLP](/server/configuration/optional/tlp-config/#default-tlp). This does however mean that the TLP information is lost once the document is downloaded from the server, which is why classification inside the document is recommended.
+If you do not specify a classification inside the document, BOMnipotent Server will use a configurable [default TLP]({{% relref "/server/configuration/optional/030_tlp-config#default-tlp" %}}). This does however mean that the TLP information is lost once the document is downloaded from the server, which is why classification inside the document is recommended.
 
 Please note that the [CSAF Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#32152-document-property---distribution---tlp) only allows classification with the deprecated [TLP v1.0](https://www.first.org/tlp/v1/) labels. As long as you strictly follow it, the URL in the document should be https://www.first.org/tlp/v1/ (which is not the one that Secvisogram offers).
 
-However, many CSAF issuers prefer to classify their documents with the TLP v2.0 label {{< tlp-amber-strict >}}, which only allows sharing within a single organisation. You can [configure BOMnipotent](/server/configuration/optional/tlp-config/#allowing-tlp-v20) to also accept CSAF documents classified using TLP v2.0 labels.
+However, many CSAF issuers prefer to classify their documents with the TLP v2.0 label {{< tlp-amber-strict >}}, which only allows sharing within a single organisation. You can [configure BOMnipotent]({{% relref "/server/configuration/optional/030_tlp-config#allowing-tlp-v20" %}}) to also accept CSAF documents classified using TLP v2.0 labels.
 
 ### Important Product Tree Entries
 
@@ -88,7 +88,7 @@ The product may contain a [product identification helper](https://docs.oasis-ope
 
 ##### Association with BOMs
 
-BOMnipotent uses the product_name and product_version entries from your branches to associate product ids from the CSAF documents with BOMs. This enables it to [check](/client/manager/doc-management/vulnerabilities/#listing) if a vulnerability found in a BOM is assessed by any CSAF document.
+BOMnipotent uses the product_name and product_version entries from your branches to associate product ids from the CSAF documents with BOMs. This enables it to [check]({{% relref "/client/manager/doc-management/020_vulnerabilities#listing" %}}) if a vulnerability found in a BOM is assessed by any CSAF document.
 
 **Important:** If the CSAF branch leading to a product does not contain a product_name or product_version, BOMnipotent will not be able to associate the product id with any BOM.
 

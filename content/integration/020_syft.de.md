@@ -19,7 +19,7 @@ Anfangs wurden BOMs hauptsächlich verwendet, um die Einhaltung verschiedener Li
 
 Einige Jahre später erkannte man das enorme Potenzial von BOMs für die Lieferkettensicherheit: Wird eine Sicherheitslücke in einem weit verbreiteten Software Paket bekannt, genügt ein Blick in eine gründliche BOM, um festzustellen, ob ein Produkt diese Sicherheitslücke möglicherweise enthält.
 
-Heute liegt der Fokus auf Automatisierung: Eine BOM kann nahezu kostenlos mit einer öffentlichen Sicherheitslückendatenbank abgeglichen werden, sodass eine [CI/CD-Pipeline](/de/integration/ci-cd/) täglich nach neuen Sicherheitslücken suchen kann. Diese Automatisierung ist der Schlüssel, um die Zeitspanne zwischen dem Bekanntwerden einer Sicherheitslücke in einer Abhängigkeit und ihrer Behebung im Endprodukt drastisch zu verkürzen.
+Heute liegt der Fokus auf Automatisierung: Eine BOM kann nahezu kostenlos mit einer öffentlichen Sicherheitslückendatenbank abgeglichen werden, sodass eine [CI/CD-Pipeline]({{% relref "/integration/040_ci-cd" %}}) täglich nach neuen Sicherheitslücken suchen kann. Diese Automatisierung ist der Schlüssel, um die Zeitspanne zwischen dem Bekanntwerden einer Sicherheitslücke in einer Abhängigkeit und ihrer Behebung im Endprodukt drastisch zu verkürzen.
 
 Stücklisten existieren nicht nur für Software:
 - [Hardware-Stücklisten](https://cyclonedx.org/capabilities/hbom/) (HBOMs) ähneln am ehesten der klassischen Stückliste.
@@ -32,7 +32,7 @@ Diese Liste ist weitab von Vollständigkeit.
 
 Der Hauptnutzen einer Stückliste (BOM) aus Sicht der Lieferkettensicherheit liegt darin, dass sie mit Sicherheitslückendatenbanken verglichen werden kann. Um dies zu ermöglichen, benötigt jede Komponente einer Stückliste eine eindeutige, maschinenlesbare Kennung als Suchschlüssel in diesen Datenbanken. Die am weitesten verbreiteten Formate sind CPE und PURL.
 
-> Das stimmt nicht ganz: BOMnipotent kann den Namen und die Version einer Komponente verwenden, um sie CSAF-Sicherheitswarnungen [zuzuordnen](/de/client/consumer/boms/#zuordnen) und so Zugriff auf Sicherheitslücken zu erhalten, die über jene in öffentlichen Datenbanken hinausgehen.
+> Das stimmt nicht ganz: BOMnipotent kann den Namen und die Version einer Komponente verwenden, um sie CSAF-Sicherheitswarnungen [zuzuordnen]({{% relref "/client/consumer/010_boms#zuordnen" %}}) und so Zugriff auf Sicherheitslücken zu erhalten, die über jene in öffentlichen Datenbanken hinausgehen.
 
 #### CPE
 
@@ -75,7 +75,7 @@ CycloneDX ist ein Schema für JSON- oder XML-Format. Es besteht im Wesentlichen 
 
 Ein wichtiger Aspekt ist, dass alle Abschnitte der Stückliste außer den Sicherheitslücken als *statische* Informationen gelten, während die Sicherheitslücken *dynamisch* sind: Die Komponentenstruktur einer bestimmten Produktversion ändert sich nicht, während Sicherheitslücken jederzeit nach der Veröffentlichung entdeckt werden können.
 
-> Aus diesem Grund lautet der Befehl von BOMnipotent zum Erstellen einer BOM ["upload"](/de/client/manager/doc-management/boms/#hochladen), während der analoge Befehl für Sicherheitslücken ["update"](/de/client/manager/doc-management/vulnerabilities/#aktualisieren) lautet.
+> Aus diesem Grund lautet der Befehl von BOMnipotent zum Erstellen einer BOM ["upload"]({{% relref "/client/manager/doc-management/010_boms#hochladen" %}}), während der analoge Befehl für Sicherheitslücken ["update"]({{% relref "/client/manager/doc-management/020_vulnerabilities#aktualisieren" %}}) lautet.
 
 ### Umfang
 
@@ -105,9 +105,9 @@ Zusätzlich lassen sich einige Konfigurationen über Umgebungsvariablen vornehme
 
 Syft unterstützt Lockfiles, Verzeichnisse, Container-Images und weitere Zieltypen.
 
-Sobald die SBOM generiert ist, kann sie mit dem BOMnipotent Client auf dem [BOMnipotent Server hochgeladen](/de/client/manager/doc-management/boms/#hochladen) werden.
+Sobald die SBOM generiert ist, kann sie mit dem BOMnipotent Client auf dem [BOMnipotent Server hochgeladen]({{% relref "/client/manager/doc-management/010_boms#hochladen" %}}) werden.
 
-Danach können Sie Grype nutzen, um regelmäßig [nach Sicherheitslücken zu scannen](/de/integration/grype/).
+Danach können Sie Grype nutzen, um regelmäßig [nach Sicherheitslücken zu scannen]({{% relref "/integration/030_grype" %}}).
 
 ### Lockfile
 

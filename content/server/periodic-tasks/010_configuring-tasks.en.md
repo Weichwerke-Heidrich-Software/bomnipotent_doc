@@ -5,7 +5,7 @@ weight = 10
 description = "Configure BOMnipotent Server periodic tasks in Config.toml: set task name, period, scheduled, human-readable intervals and hot reloading."
 +++
 
-Beginning with version 1.4.0 of BOMnipotent Server, the parameters of periodic tasks can be configured in the [Config.toml](/server/configuration/config-file/) file. They are specified in the "[[tasks]]" sections:
+Beginning with version 1.4.0 of BOMnipotent Server, the parameters of periodic tasks can be configured in the [Config.toml]({{% relref "/server/configuration/010_config-file" %}}) file. They are specified in the "[[tasks]]" sections:
 
 ```toml
 # ... other content
@@ -32,9 +32,9 @@ The period may be specified in a human-readable format, for example "2 days" or 
 
 > BOMnipotent does not stop you from choosing a ridiculously short period like "1 ms". However, tasks are designed with periods of hours in mind, not milliseconds. There is no guarantee that a task is run exactly when it is due. Any periods below one hour will likely just unnecessarily consume power and flood the logs.
 
-Some periodic tasks are [scheduled](/server/periodic-tasks/scheduled/) by default, others are [not](/server/periodic-tasks/unscheduled/). Whether or not they are scheduled can be controlled with the "scheduled" parameter. When specifying any parameters for a task, "scheduled" defaults to true: Providing the "name" parameter alone is enough to scheduled a task that is by default not scheduled. On the other hand, only explicitly setting "scheduled" to false will prevent a default-scheduled task from running.
+Some periodic tasks are [scheduled]({{% relref "/server/periodic-tasks/scheduled" %}}) by default, others are [not]({{% relref "/server/periodic-tasks/unscheduled" %}}). Whether or not they are scheduled can be controlled with the "scheduled" parameter. When specifying any parameters for a task, "scheduled" defaults to true: Providing the "name" parameter alone is enough to scheduled a task that is by default not scheduled. On the other hand, only explicitly setting "scheduled" to false will prevent a default-scheduled task from running.
 
-[Default-scheduled](/server/periodic-tasks/scheduled/) tasks come with default parameters. If you specify parameters in the Config.toml file, the default parameters are overridden.
+[Default-scheduled]({{% relref "/server/periodic-tasks/scheduled" %}}) tasks come with default parameters. If you specify parameters in the Config.toml file, the default parameters are overridden.
 
 After a server boot or reboot, all scheduled periodic tasks are run as soon as the database is ready.
 

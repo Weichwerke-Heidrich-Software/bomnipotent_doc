@@ -5,7 +5,7 @@ weight = 20
 description = "Learn how to manage roles and permissions in BOMnipotent using role-based access control (RBAC). Modify, add, or remove roles and permissions easily."
 +++
 
-BOMnipotent uses a role-based access model (RBAC), in which users are associated with roles, and roles with permissions. While [permissions](/client/manager/access-management/permissions/) are largely hardcoded into BOMnipotent, roles can be managed (almost) freely. This section explains how to do that.
+BOMnipotent uses a role-based access model (RBAC), in which users are associated with roles, and roles with permissions. While [permissions]({{% relref "/client/manager/access-management/010_permissions" %}}) are largely hardcoded into BOMnipotent, roles can be managed (almost) freely. This section explains how to do that.
 
 > To modify or even view roles and their permissions, your user account needs the {{<role-management-en>}} permission.
 
@@ -30,7 +30,7 @@ There is a special role called "admin", which is not listed among the other role
 
 {{< example remove_admin_permission >}}
 
-The admin role has all permissions that can be granted, and then [some more](/client/manager/access-management/permissions/#special-admin-permissions).
+The admin role has all permissions that can be granted, and then [some more]({{% relref "/client/manager/access-management/010_permissions#special-admin-permissions" %}}).
 
 ## List
 

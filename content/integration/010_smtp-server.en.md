@@ -7,7 +7,7 @@ description = "Learn how to configure BOMnipotent Server for direct SMTP email d
 
 ## Direct SMTP Server Communication
 
-To let BOMnipotent Server directly communicate with your email server, set up the [smtp part](/server/configuration/required/smtp/) of your configuration file to look roughly like this:
+To let BOMnipotent Server directly communicate with your email server, set up the [smtp part]({{% relref "/server/configuration/required/040_smtp" %}}) of your configuration file to look roughly like this:
 ```toml
 [smtp]
 user = "you@yourdomain.com"

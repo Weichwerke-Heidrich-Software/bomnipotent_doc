@@ -13,9 +13,9 @@ Weichwerke Heidrich Software has created several ready-to-use GitHub A to integr
 
 ## Prerequisites
 
-This setup assumes that you have a BOMnipotent Server instance up and running. Consult the [setup instructions](/server/setup/) if that is not yet the case.
+This setup assumes that you have a BOMnipotent Server instance up and running. Consult the [setup instructions]({{% relref "/server/setup" %}}) if that is not yet the case.
 
-The pipeline further requires that the server contains an approved [robot user account](/client/manager/access-management/robot-users/) with the {{<bom-management-en>}} and {{<vuln-management-en>}} permissions.
+The pipeline further requires that the server contains an approved [robot user account]({{% relref "/client/manager/access-management/050_robot-users" %}}) with the {{<bom-management-en>}} and {{<vuln-management-en>}} permissions.
 
 ## Setup BOMnipotent Client
 
@@ -46,7 +46,7 @@ The three parameters are optional, but recommended:
 > **Caution:** Do not directly store your secret key inside the pipeline, or any other versioned file. This is what the GitHub secret mechanism is designed to handle.
 
 > [!NOTE]
-> The key of your robot user expires after some time. [Renew it](/client/manager/access-management/robot-users/#renewing-robot-keys) before that happens, and update the secret afterwards. Otherwise your pipeline loses access, and the robot user has to be removed, requested again, and granted its roles anew.
+> The key of your robot user expires after some time. [Renew it]({{% relref "/client/manager/access-management/050_robot-users#renewing-robot-keys" %}}) before that happens, and update the secret afterwards. Otherwise your pipeline loses access, and the robot user has to be removed, requested again, and granted its roles anew.
 
 After running this action, the command "bomnipotent_client.exe" (Windows) or "bomnipotent_client" (UNIX) is available for the rest of the job. Because different jobs run inside different containers, it may be necessary to call the setup action several times throughout the workflow.
 
@@ -60,7 +60,7 @@ Following the single responsibility principle, the action to upload BOMs has som
 - The BOMnipotent Client command has to be available. There is a [separate action](#setup-bomnipotent-client) that ensures just that.
 - The action requires a BOM in CycloneDX format as input, which has to be generated in an earlier step.
 
-The task of generating a BOM is highly specific to the product. The ideal tool depends on the ecosystem and how it is used. [Syft](/integration/syft/) is one tool that can assist, and that offers a ready-to-use [GitHub action](https://github.com/anchore/sbom-action). It is by far not the only option: The [CycloneDX Tool Center](https://cyclonedx.org/tool-center/) offers many alternatives.
+The task of generating a BOM is highly specific to the product. The ideal tool depends on the ecosystem and how it is used. [Syft]({{% relref "/integration/020_syft" %}}) is one tool that can assist, and that offers a ready-to-use [GitHub action](https://github.com/anchore/sbom-action). It is by far not the only option: The [CycloneDX Tool Center](https://cyclonedx.org/tool-center/) offers many alternatives.
 
 ### GitHub Action
 
@@ -88,7 +88,7 @@ After setting up BOMnipotent Client and generating the BOM, it can be uploaded w
 The action accepts several arguments:
 - bom: This is the only mandatory argument, it needs to point to an existing file containing a BOM in CycloneDX format. In this example, the bom was stored under "./bom.cdx.json".
 - name / version: The CycloneDX standard does not require a BOM to have a name or version, but BOMnipotent does. If the tool used to create the BOM does not offer to set the name and/or version, you can overwrite them via arguments. In the example above, the repository name is used as the product name, and the triggering tag as the version. You may instead also specify a path to a file: The line `version: './version.txt'` for example would tell the action to read the file "./version.txt" and use the contents as the version string.
-- tlp: You can specify a TLP label to classify the uploaded BOM. If not provided, the server's [default TLP](/server/configuration/optional/tlp-config/#default-tlp) applies.
+- tlp: You can specify a TLP label to classify the uploaded BOM. If not provided, the server's [default TLP]({{% relref "/server/configuration/optional/030_tlp-config#default-tlp" %}}) applies.
 
 A full list of arguments can be found on the [GitHub marketplace](https://github.com/marketplace/actions/upload-bom-to-bomnipotent-server).
 
@@ -155,4 +155,4 @@ fi
 ./update_vulns.sh
 ```
 
-The script internally uses [grype](/integration/grype/) to check for vulnerabilities. If you use the script directly, you will need to ensure that the program is installed.
+The script internally uses [grype]({{% relref "/integration/030_grype" %}}) to check for vulnerabilities. If you use the script directly, you will need to ensure that the program is installed.

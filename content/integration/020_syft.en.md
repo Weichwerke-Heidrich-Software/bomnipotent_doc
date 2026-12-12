@@ -19,7 +19,7 @@ In the early days, SBOMs were primarily used to ensure compliance with various l
 
 A few years later people began to recognise the huge potential of SBOMs for supply chain security: If a vulnerability in a widely used software package becomes known, one look into a thorough SBOM will suffice to tell if a product is potentially containing this vulnerability.
 
-Today all the focus is on automation: A BOM can be compared to a public vulnerability database at next to no cost, so a [pipeline](/integration/ci-cd/) can check for new vulnerabilities each day. This automation is the key to dramatically shorten the timespan between a vulnerability becoming known in a dependency, and becoming fixed in the final product.
+Today all the focus is on automation: A BOM can be compared to a public vulnerability database at next to no cost, so a [pipeline]({{% relref "/integration/040_ci-cd" %}}) can check for new vulnerabilities each day. This automation is the key to dramatically shorten the timespan between a vulnerability becoming known in a dependency, and becoming fixed in the final product.
 
 BOMs exist not only for software:
 - [Hardware Bills of Materials](https://cyclonedx.org/capabilities/hbom/) (HBOMs) most closely resemble the classical BOM.
@@ -32,7 +32,7 @@ This list is far from exhaustive.
 
 The primary value of a BOM from a supply chain security perspective is that it can be compared to vulnerability databases. In order to make that possible, any component in a BOM needs a unique, machine-readable identifier as the lookup key in said databases. The most widely supported formats are CPE and PURL.
 
-> This is not completely true: BOMnipotent can use a component's name and version to [match](/client/consumer/boms/#match) against CSAF security advisories, thus giving access to vulnerabilities beyond those listed in public databases.
+> This is not completely true: BOMnipotent can use a component's name and version to [match]({{% relref "/client/consumer/010_boms#match" %}}) against CSAF security advisories, thus giving access to vulnerabilities beyond those listed in public databases.
 
 #### CPE
 
@@ -75,7 +75,7 @@ CycloneDX is a scheme for either JSON or XML format. It mainly consists of up to
 
 An important aspect to consider is that every section of the BOM except for the vulnerabilities is considered *static* information, while the vulnerabilities are considered *dynamic*: The component structure of a specific product release does not change, while vulnerabilities may always be discovered after the release.
 
-> This is why BOMnipotent's command to create a BOM is called ["upload"](/client/manager/doc-management/boms/#uploading), while the analogous command for vulnerabilities is called ["update"](/client/manager/doc-management/vulnerabilities/#updating).
+> This is why BOMnipotent's command to create a BOM is called ["upload"]({{% relref "/client/manager/doc-management/010_boms#uploading" %}}), while the analogous command for vulnerabilities is called ["update"]({{% relref "/client/manager/doc-management/020_vulnerabilities#updating" %}}).
 
 ### Scope
 
@@ -105,9 +105,9 @@ Additionally, some configuration can be made using environment variables.
 
 Syft supports lockfiles, directories, container images and more as targets.
 
-Once your SBOM is generated, you can use BOMnipotent Client to [upload it to BOMnipotent Server](/client/manager/doc-management/boms/#uploading).
+Once your SBOM is generated, you can use BOMnipotent Client to [upload it to BOMnipotent Server]({{% relref "/client/manager/doc-management/010_boms#uploading" %}}).
 
-After that you can use Grype to periodically [scan for vulnerabilities](/integration/grype/).
+After that you can use Grype to periodically [scan for vulnerabilities]({{% relref "/integration/030_grype" %}}).
 
 ### Lockfile
 

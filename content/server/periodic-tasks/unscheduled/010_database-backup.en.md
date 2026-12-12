@@ -7,7 +7,7 @@ description = "Create a full backup of the BOMnipotent database to be able to re
 
 This task creates a full backup of the database and stores it to an SQL file.
 
-The name of this task is "database_backup", and it accepts the following [configurations](/server/periodic-tasks/configuring-tasks/):
+The name of this task is "database_backup", and it accepts the following [configurations]({{% relref "/server/periodic-tasks/010_configuring-tasks" %}}):
 ```toml
 [[tasks]]
 name = "database_backup"
@@ -37,4 +37,4 @@ services:
 ```
 From there you can synchronise the backups with your backup server.
 
-To restore a backup you can use the ["database-backup completely-restore"](/client/manager/backup-management/#completely-restore) command of BOMnipotent Client.
+To restore a backup you can use the ["database-backup completely-restore"]({{% relref "/client/manager/040_backup-management#completely-restore" %}}) command of BOMnipotent Client.

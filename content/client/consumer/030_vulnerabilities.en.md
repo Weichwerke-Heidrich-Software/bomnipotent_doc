@@ -37,13 +37,13 @@ To display only those vulnerabilities that are not yet covered by a CSAF advisor
 
 {{< example vuln_list_unassessed >}}
 
-The behaviour here is special: If there are any unassessed vulnerabilities, the client will return an error code. This is meant to ease the integration with scripts that regularly check for new vulnerabilities, as is for example described in the [section about CI/CD](/integration/ci-cd/).
+The behaviour here is special: If there are any unassessed vulnerabilities, the client will return an error code. This is meant to ease the integration with scripts that regularly check for new vulnerabilities, as is for example described in the [section about CI/CD]({{% relref "/integration/040_ci-cd" %}}).
 
 Listing only vulnerabilities that have an advisory is also possible, but does not exhibit any special client behaviour:
 
 {{< example vuln_list_unassessed_false >}}
 
-The CSAF document is a crucial part of vulnerability handling, because it tells you, the user of the product, how you should react to this supply chain vulnerability. Read the [next section](/client/consumer/csaf-docs/) to find out how to access them.
+The CSAF document is a crucial part of vulnerability handling, because it tells you, the user of the product, how you should react to this supply chain vulnerability. Read the [next section]({{% relref "/client/consumer/040_csaf-docs" %}}) to find out how to access them.
 
 ## Existence
 

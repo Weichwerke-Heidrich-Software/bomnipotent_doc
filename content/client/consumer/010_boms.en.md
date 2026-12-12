@@ -31,7 +31,7 @@ This will store the BOMs in the provided folder ("./boms", in this example). It 
 
 The client also downloads several files containing a hash and the filename of the hashed file.
 
-If [OpenPGP](/server/configuration/optional/open-pgp/) is configured on the server, the client furthermore downloads cryptographic signatures for the BOMs. They are saved in ".json.asc" files, and can for example be verified using [Sequoia-PGP](/integration/open-pgp/).
+If [OpenPGP]({{% relref "/server/configuration/optional/035_open-pgp" %}}) is configured on the server, the client furthermore downloads cryptographic signatures for the BOMs. They are saved in ".json.asc" files, and can for example be verified using [Sequoia-PGP]({{% relref "/integration/060_open-pgp" %}}).
 
 {{< example tree_boms >}}
 
@@ -55,7 +55,7 @@ You can directly display the contents of a single BOM to the console output by c
 
 {{< example bom_get >}}
 
-This is especially useful if you want to use the contents of this BOM in a script. For example, to [check for vulnerabilities](/integration/grype/) in the supply chain, you could call:
+This is especially useful if you want to use the contents of this BOM in a script. For example, to [check for vulnerabilities]({{% relref "/integration/030_grype" %}}) in the supply chain, you could call:
 
 {{< example bom_get_grype >}}
 

@@ -32,7 +32,7 @@ Dies speichert die BOMs im angegebenen Ordner ("./boms" in diesem Beispiel). Fal
 
 Der Client lädt auch mehrere Dateien herunter, die ein Hash und den Dateinamen der gehashten Datei enthalten.
 
-Falls [OpenPGP](/de/server/configuration/optional/open-pgp/) auf dem Server konfiguriert ist, lädt der Client weiterhin kryptografische Signaturen für die BOMs herunter. Diese werden in ".json.asc" Dateien gespeichert, und können zum Beispiel mit [Sequoia-PGP](/de/integration/open-pgp/) verifiziert werden.
+Falls [OpenPGP]({{% relref "/server/configuration/optional/035_open-pgp" %}}) auf dem Server konfiguriert ist, lädt der Client weiterhin kryptografische Signaturen für die BOMs herunter. Diese werden in ".json.asc" Dateien gespeichert, und können zum Beispiel mit [Sequoia-PGP]({{% relref "/integration/060_open-pgp" %}}) verifiziert werden.
 
 {{< example tree_boms >}}
 
@@ -56,7 +56,7 @@ Sie können den Inhalt einer einzelnen BOM direkt in die Konsole ausgeben lassen
 
 {{< example bom_get >}}
 
-Das ist besonders praktisch falls Sie den Inhalt der BOM in einem Skript weiterverwenden wollen. Falls sie zum Beispiel nach [Schwachstellen in der Lieferkette](/de/integration/grype/) schauen wollen, können sie folgendes ausführen:
+Das ist besonders praktisch falls Sie den Inhalt der BOM in einem Skript weiterverwenden wollen. Falls sie zum Beispiel nach [Schwachstellen in der Lieferkette]({{% relref "/integration/030_grype" %}}) schauen wollen, können sie folgendes ausführen:
 
 {{< example bom_get_grype >}}
 

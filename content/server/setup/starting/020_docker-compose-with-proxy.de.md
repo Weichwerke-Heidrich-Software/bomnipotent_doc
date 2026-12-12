@@ -5,7 +5,7 @@ weight = 20
 description = "Ein Leitfaden zur Einrichtung eines BOMnipotent-Servers mit Docker Compose und nginx Reverse-Proxy, inklusive Dateistruktur und Konfigurationsbeispielen."
 +++
 
-Diese Variante des sehr [ähnlichen Setups](/de/server/setup/starting/docker-compose/) mit [Docker Compose](https://docs.docker.com/compose/) richtet nicht nur einen laufenden BOMnipotent-Server ein, sondern auch einen [nginx](https://nginx.org/en/) Reverse-Proxy.
+Diese Variante des sehr [ähnlichen Setups]({{% relref "/server/setup/starting/010_docker-compose" %}}) mit [Docker Compose](https://docs.docker.com/compose/) richtet nicht nur einen laufenden BOMnipotent-Server ein, sondern auch einen [nginx](https://nginx.org/en/) Reverse-Proxy.
 
 ## Vorgeschlagene Dateistruktur
 
@@ -92,7 +92,7 @@ SMTP_SECRET=<Ihr-SMTP-Authentifizierungs-Geheimnis>
 
 ## config.toml
 
-BOMnipotent Server benötigt eine Konfigurationsdatei, die in [einem anderen Abschnitt](/de/server/configuration/config-file/) ausführlicher erläutert wird.
+BOMnipotent Server benötigt eine Konfigurationsdatei, die in [einem anderen Abschnitt]({{% relref "/server/configuration/010_config-file" %}}) ausführlicher erläutert wird.
 
 > Der Name der Datei ist grundsätzlich beliebig, aber der einsatzbereite Docker-Container von BOMnipotent Server ist so eingerichtet, dass er nach "config.toml" sucht.
 
@@ -138,11 +138,11 @@ contact_details = "<Bei Sicherheitsfragen kontaktieren Sie uns bitte unter...>"
 ```
 Füllen Sie die Klammern mit Ihren Daten aus.
 
-Falls Sie es bevorzugen, eine lokal laufende SMTP Relay Station zu nutzen, schauen Sie sich die [notwendigen Anpassungen](/de/integration/smtp-server/#kommunikation-über-smtp-relay) der compose Datei an.
+Falls Sie es bevorzugen, eine lokal laufende SMTP Relay Station zu nutzen, schauen Sie sich die [notwendigen Anpassungen]({{% relref "/integration/010_smtp-server#kommunikation-über-smtp-relay" %}}) der compose Datei an.
 
 Die Herausgeberdaten werden verwendet, um dem [OASIS CSAF-Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#3218-document-property---publisher) zu entsprechen.
 
-> Der [Abschnitt über Provider-Metadata](/de/server/configuration/required/provider-metadata/) enthält mehr Details dazu was die verschiedenen Felder bedeuten.
+> Der [Abschnitt über Provider-Metadata]({{% relref "/server/configuration/required/050_provider-metadata" %}}) enthält mehr Details dazu was die verschiedenen Felder bedeuten.
 
 Es wird empfohlen, Ihre config.toml-Datei in einem dedizierten Verzeichnis zu speichern, in diesem Beispiel "bomnipotent_config". Die Docker-Compose-Datei gewährt Lesezugriff auf diesen Ordner. Dieses Setup hat zwei Vorteile:
 - Im unwahrscheinlichen Fall einer Sicherheitsverletzung des BOMnipotent Server-Containers hätte ein Angreifer nur Zugriff auf Ihr Konfigurationsverzeichnis und sonst nichts auf Ihrem Server.
@@ -154,9 +154,9 @@ Nachdem Sie Ihre config.toml eingerichtet haben, möchten Sie sie möglicherweis
 
 ## open_pgp_*_key.asc
 
-OpenPGP ist ein Standard zum Verschlüsseln und Signieren von Dateien und Nachrichten. Eine [andere Seite](/de/integration/open-pgp/) dieser Dokumentation bietet einen Überblick sowie einen leichten Einstieg in das Thema.
+OpenPGP ist ein Standard zum Verschlüsseln und Signieren von Dateien und Nachrichten. Eine [andere Seite]({{% relref "/integration/060_open-pgp" %}}) dieser Dokumentation bietet einen Überblick sowie einen leichten Einstieg in das Thema.
 
-Der geheime Schlüssel wird verwendet, um heruntergeladene [BOMs](/de/client/consumer/boms/#herunterladen) und [CSAF Dokumente](/de/client/consumer/csaf-docs/#herunterladen) zu signieren.
+Der geheime Schlüssel wird verwendet, um heruntergeladene [BOMs]({{% relref "/client/consumer/010_boms#herunterladen" %}}) und [CSAF Dokumente]({{% relref "/client/consumer/040_csaf-docs#herunterladen" %}}) zu signieren.
 
 Falls Ihr geheimer Schlüssel durch eine Passphrase geschützt ist, müssen Sie diese in der [.env](#env) Datei angeben und in der [config.toml](#configtoml) verwenden. Andernfalls können Sie das Argument weglassen.
 

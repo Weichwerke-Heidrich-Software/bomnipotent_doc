@@ -5,11 +5,11 @@ weight = 70
 description = "Erfahren Sie, wie der BOMnipotent Client Lognachrichten ausgibt und die Ausgabemodi \"code\" und \"raw\" für Automatisierung und Skripte nutzt."
 +++
 
-Ohne das irgendein Ausgabemodus angegeben ist, schreibt BOMnipotent Client seine Lognachrichten entweder auf stdout, oder in eine konfigurierte [Logdatei](/de/client/basics/log-file/). Das ist großartig falls es von Menschen genutzt wird, aber nicht so praktisch für Automation. Deswegen bietet BOMnipotent Client zusätzlich die beiden Ausgabemodi ["code"](#code) und ["raw"](#raw) an. Diese modifizieren welche Ausgabe wohin geschrieben wird.
+Ohne das irgendein Ausgabemodus angegeben ist, schreibt BOMnipotent Client seine Lognachrichten entweder auf stdout, oder in eine konfigurierte [Logdatei]({{% relref "/client/basics/060_log-file" %}}). Das ist großartig falls es von Menschen genutzt wird, aber nicht so praktisch für Automation. Deswegen bietet BOMnipotent Client zusätzlich die beiden Ausgabemodi ["code"](#code) und ["raw"](#raw) an. Diese modifizieren welche Ausgabe wohin geschrieben wird.
 
 ## Ausgaben
 
-In den Ausgabemodi "code" oder "raw" wird nur der HTTP Code oder der Response Body zu stdout ausgegeben. Falls Sie [eine Logdatei konfiguriert haben](/de/client/basics/log-file/), werden alle Logs bis zu dem angegebenen [Log-Level](/de/client/basics/log-level/) dort gespeichert.
+In den Ausgabemodi "code" oder "raw" wird nur der HTTP Code oder der Response Body zu stdout ausgegeben. Falls Sie [eine Logdatei konfiguriert haben]({{% relref "/client/basics/060_log-file" %}}), werden alle Logs bis zu dem angegebenen [Log-Level]({{% relref "/client/basics/050_log-level" %}}) dort gespeichert.
 
 Falls Sie hingegen keine Logdatei angegeben haben, will BOMnipotent Sie dennoch wissen lassen, falls etwas schiefgeht. Deswegen werden in diesem Fall Lognachrichten mit den Schweregraden "error" oder "warn" zu stderr ausgegeben.
 

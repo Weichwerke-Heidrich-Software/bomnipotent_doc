@@ -7,7 +7,7 @@ description = "Erfahren Sie, wie Sie Sicherheitslücken in Ihrer Lieferkette mit
 
 Ein zentraler Bestandteil der Lieferkettensicherheit ist der Abgleich des Inhalts einer Stückliste (BOM), also aller Komponenten eines Produkts, mit Datenbanken bekannter Sicherheitslücken.
 
-> Für Sicherheitslückeninteraktionen, die über das Lesen hinausgehen, benötigen Sie die Berechtigung {{<vuln-management-de>}}. Im Abschnitt zur [Verwaltung von Zugriffsrechten](/de/client/manager/access-management/) wird beschrieben, wie diese erteilt wird.
+> Für Sicherheitslückeninteraktionen, die über das Lesen hinausgehen, benötigen Sie die Berechtigung {{<vuln-management-de>}}. Im Abschnitt zur [Verwaltung von Zugriffsrechten]({{% relref "/client/manager/access-management" %}}) wird beschrieben, wie diese erteilt wird.
 
 ## Erkennen
 
@@ -24,7 +24,7 @@ BOMnipotent unterstützt beide Arten von Quellen über unterschiedliche Mechanis
 
 ## Aktualisieren öffentlicher Sicherheitslücken
 
-Ein Tool, das in Kombination mit BOMnipotent verwendet werden kann, ist [grype](https://github.com/anchore/grype/). Es verwendet eine BOM als Eingabe und erstellt eine Liste der Sicherheitslücken als Ausgabe. Das [grype-Tutorial](/de/integration/grype/) enthält weitere Informationen zur Verwendung. Es können aber auch andere Tools verwendet werden, solange sie Output im [CycloneDX JSON Format](https://cyclonedx.org/) erstellen können.
+Ein Tool, das in Kombination mit BOMnipotent verwendet werden kann, ist [grype](https://github.com/anchore/grype/). Es verwendet eine BOM als Eingabe und erstellt eine Liste der Sicherheitslücken als Ausgabe. Das [grype-Tutorial]({{% relref "/integration/030_grype" %}}) enthält weitere Informationen zur Verwendung. Es können aber auch andere Tools verwendet werden, solange sie Output im [CycloneDX JSON Format](https://cyclonedx.org/) erstellen können.
 
 Mit dem BOMnipotent-Client können Sie den Inhalt einer BOM direkt ausgeben und an grype weiterleiten.
 
@@ -56,21 +56,21 @@ Manche Anbieter, insbesondere im Industriesektor, veröffentlichen ihre Sicherhe
 
 Der CSAF-Standard wurde entwickelt, um diesen Prozess zu automatisieren. Anbieter laden CSAF-Dokumente auf ihren CSAF-Server hoch, die dann regelmäßig von den Kunden abgefragt werden können.
 
-Ab Version 1.5.0 unterstützt BOMnipotent die zyklische Aufgabe ["download_csafs"](/de/server/periodic-tasks/unscheduled/download-csafs/). Diese lädt CSAF-Dokumente von einem externen CSAF-Anbieter herunter, gleicht sie mit den Komponenten aller gespeicherten BOMs ab und erstellt basierend auf diesen Übereinstimmungen neue Sicherheitslückeneinträge.
+Ab Version 1.5.0 unterstützt BOMnipotent die zyklische Aufgabe ["download_csafs"]({{% relref "/server/periodic-tasks/unscheduled/020_download-csafs" %}}). Diese lädt CSAF-Dokumente von einem externen CSAF-Anbieter herunter, gleicht sie mit den Komponenten aller gespeicherten BOMs ab und erstellt basierend auf diesen Übereinstimmungen neue Sicherheitslückeneinträge.
 
 CSAF-Dokumente enthalten einen Status für die betroffenen Produkte, der festlegt, ob für die jeweilige Komponente eine Sicherheitslücke erstellt werden muss. Die Status "first_affected", "last_affected", "known_affected" und "under_investigation" erzeugen einen Eintrag für eine Sicherheitslücke, während die Status "fixed", "first_fixed", "known_not_affected" und "recommended" dies nicht tun.
 
-Die resultierende Sicherheitslücke wird selbst klassifiziert. Da es sich um eine Kombination aus einer BOM- und einer CSAF-Datei handelt, die im Allgemeinen unterschiedliche Klassifizierungen aufweisen können, wird das strengere der beiden TLP-Label verwendet. Falls beide Dokumente keine Klassifizierung enthalten, wird das [Standard-TLP-Label](/de/server/configuration/optional/tlp-config/) verwendet.
+Die resultierende Sicherheitslücke wird selbst klassifiziert. Da es sich um eine Kombination aus einer BOM- und einer CSAF-Datei handelt, die im Allgemeinen unterschiedliche Klassifizierungen aufweisen können, wird das strengere der beiden TLP-Label verwendet. Falls beide Dokumente keine Klassifizierung enthalten, wird das [Standard-TLP-Label]({{% relref "/server/configuration/optional/030_tlp-config" %}}) verwendet.
 
 Die Aufgabe kann mehrfach konfiguriert werden, sodass alle verschiedenen Hersteller Ihrer verwendeten Komponenten unabhängig voneinander abgefragt werden können.
 
 ## Auflisten
 
-Der Abschnitt zum [Auflisten von Sicherheitslücken](/de/client/consumer/vulnerabilities/) in der Dokumentation für Verbraucher behandelt die meisten Aspekte der Auflistung von Sicherheitslücken.
+Der Abschnitt zum [Auflisten von Sicherheitslücken]({{% relref "/client/consumer/030_vulnerabilities" %}}) in der Dokumentation für Verbraucher behandelt die meisten Aspekte der Auflistung von Sicherheitslücken.
 
 Ein Aspekt, der dort nicht erwähnt wird, ist die Option "unassessed". Damit listet der BOMnipotent-Client nur Sicherheitslücken auf, denen kein CSAF-Dokument mit Status "final" zugeordnet ist.
 
-> Damit diese Zuordnung geschehen kann, **muss** das CSAF Dokument [Produktname und Produktversion](/de/integration/secvisogram/#zuordnung-zu-boms) für die BOM in seinen Branches enthalten.
+> Damit diese Zuordnung geschehen kann, **muss** das CSAF Dokument [Produktname und Produktversion]({{% relref "/integration/050_secvisogram#zuordnung-zu-boms" %}}) für die BOM in seinen Branches enthalten.
 
 {{< example vuln_list_unassessed >}}
 

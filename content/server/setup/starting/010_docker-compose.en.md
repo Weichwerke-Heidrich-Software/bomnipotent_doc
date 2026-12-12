@@ -5,7 +5,7 @@ weight = 10
 description = "Learn how to set up BOMnipotent Server using Docker Compose, making it directly available from the internet."
 +++
 
-The recommended and easiest setup for BOMnipotent Server uses [docker compose](https://docs.docker.com/compose/). This variant of the setup will make BOMnipotent Server directly reachable from the internet. If you want to handle traffic through a reverse proxy, check out [another setup](/server/setup/starting/docker-compose-with-proxy/) instead.
+The recommended and easiest setup for BOMnipotent Server uses [docker compose](https://docs.docker.com/compose/). This variant of the setup will make BOMnipotent Server directly reachable from the internet. If you want to handle traffic through a reverse proxy, check out [another setup]({{% relref "/server/setup/starting/020_docker-compose-with-proxy" %}}) instead.
 
 ## Suggested File Structure
 
@@ -42,7 +42,7 @@ SMTP_SECRET=<your-smtp-authentication-secret>
 
 ## config.toml
 
-BOMnipotent Server needs a configuration file, which is explained in more detail in [another section](/server/configuration/config-file/).
+BOMnipotent Server needs a configuration file, which is explained in more detail in [another section]({{% relref "/server/configuration/010_config-file" %}}).
 
 > The name of the file is arbitrary in principle, but the ready-to-deploy BOMnipotent Server docker container is set up to look for "config.toml".
 
@@ -89,13 +89,13 @@ contact_details = "<For security inquiries, please contact us at...>"
 ```
 Fill in the braces with your data.
 
-> The [section about TLS configuration](/server/configuration/required/tls-config/) contains more detailed information to avoid common pitfalls.
+> The [section about TLS configuration]({{% relref "/server/configuration/required/030_tls-config" %}}) contains more detailed information to avoid common pitfalls.
 
-If you prefer using a local smtp relay station, have a look at the [necessary adjustments](/integration/smtp-server/#communication-via-smtp-relay) to the compose file.
+If you prefer using a local smtp relay station, have a look at the [necessary adjustments]({{% relref "/integration/010_smtp-server#communication-via-smtp-relay" %}}) to the compose file.
 
 The publisher data is used to comply with the [OASIS CSAF standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#3218-document-property---publisher).
 
-> The [section about provider-metadata](/server/configuration/required/provider-metadata/) goes into more details what the fields actually mean.
+> The [section about provider-metadata]({{% relref "/server/configuration/required/050_provider-metadata" %}}) goes into more details what the fields actually mean.
 
 It is recommended to store your config.toml file inside a dedicated directory, "bomnipotent_config" in this example. The docker compose file will grant read access to this folder. This setup has two advantages:
 - In the unlikely case of a security breach of the BOMnipotent Server container, an attacker would only have access to you config directory, and nothing else on your server.
@@ -107,9 +107,9 @@ After having set up your config.toml, you may want to copy it as for example con
 
 ## open_pgp_*_key.asc
 
-OpenPGP is a standard for encrypting and signing files and messages. [Another page](/integration/open-pgp/) of this documentation contains an overview and a comprehensive introduction to the topic.
+OpenPGP is a standard for encrypting and signing files and messages. [Another page]({{% relref "/integration/060_open-pgp" %}}) of this documentation contains an overview and a comprehensive introduction to the topic.
 
-The secret key is used to sign the downloaded [BOMs](/client/consumer/boms/#herunterladen) and [CSAF documents](/client/consumer/csaf-docs/#herunterladen).
+The secret key is used to sign the downloaded [BOMs]({{% relref "/client/consumer/010_boms#herunterladen" %}}) and [CSAF documents]({{% relref "/client/consumer/040_csaf-docs#herunterladen" %}}).
 
 If your secret key is protected by a passphrase, you have to provide it in the [.env](#env) file and use it in the [config.toml](#configtoml). Otherwise you can omit this argument.
 

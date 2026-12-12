@@ -62,7 +62,7 @@ Damit werden jegliche weitere Suchen überschrieben, und das "--domain" Argument
 
 Der Client lädt auch mehrere Dateien herunter, die ein Hash und den Dateinamen der gehashten Datei enthalten.
 
-Falls [OpenPGP](/de/server/configuration/optional/open-pgp/) auf dem Server konfiguriert ist, lädt der Client weiterhin kryptografische Signaturen für die CSAF Dokumente herunter. Diese werden in ".json.asc" Dateien gespeichert, und können zum Beispiel mit [Sequoia-PGP](/de/integration/open-pgp/) verifiziert werden.
+Falls [OpenPGP]({{% relref "/server/configuration/optional/035_open-pgp" %}}) auf dem Server konfiguriert ist, lädt der Client weiterhin kryptografische Signaturen für die CSAF Dokumente herunter. Diese werden in ".json.asc" Dateien gespeichert, und können zum Beispiel mit [Sequoia-PGP]({{% relref "/integration/060_open-pgp" %}}) verifiziert werden.
 
 {{< example tree_csaf >}}
 

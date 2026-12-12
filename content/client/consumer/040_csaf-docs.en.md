@@ -62,7 +62,7 @@ This skips any further lookups, effectively ignoring the "--domain" argument.
 
 The client also downloads several files containing a hash and the filename of the hashed file.
 
-If [OpenPGP](/server/configuration/optional/open-pgp/) is configured on the server, the client furthermore downloads cryptographic signatures for the CSAF documents. They are saved in ".json.asc" files, and can for example be verified using [Sequoia-PGP](/integration/open-pgp/).
+If [OpenPGP]({{% relref "/server/configuration/optional/035_open-pgp" %}}) is configured on the server, the client furthermore downloads cryptographic signatures for the CSAF documents. They are saved in ".json.asc" files, and can for example be verified using [Sequoia-PGP]({{% relref "/integration/060_open-pgp" %}}).
 
 {{< example tree_csaf >}}
 

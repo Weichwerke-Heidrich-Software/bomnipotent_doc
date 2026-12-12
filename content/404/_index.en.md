@@ -15,4 +15,4 @@ Congratulations! You have encountered what is probably the most famous HTTP erro
 
 Because this is really not meant to happen if you follow a link, it would be very nice of you to [create an issue](https://github.com/Weichwerke-Heidrich-Software/bomnipotent_doc/issues) and report how you got here.
 
-Until then, click [here](/) to get back to the Homepage.
+Until then, click [here]({{% relref "/" %}}) to get back to the Homepage.

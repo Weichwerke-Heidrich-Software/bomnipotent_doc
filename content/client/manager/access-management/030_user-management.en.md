@@ -5,7 +5,7 @@ weight = 30
 description = "Learn how to manage users in BOMnipotent, including creating, listing, approving, denying, and deleting user accounts."
 +++
 
-The first step when creating a new user is to request a new account. This step is described [elsewhere](/client/basics/account-creation/), because it is relevant for managers and consumers alike.
+The first step when creating a new user is to request a new account. This step is described [elsewhere]({{% relref "/client/basics/020_account-creation" %}}), because it is relevant for managers and consumers alike.
 
 From BOMnipotent's point of view, a user is associated with a unique email address or username, which is used as an identifier, and a public key, which is used for authentication. This is all the data sent during the creation of a new user account.
 
@@ -23,7 +23,7 @@ You can see the email addresses or usernames of the users and their statuses.
 
 > A user that does not have the status APPROVED has no special permissions, no matter which roles they have.
 
-An expiration date is also associated with each user, which is the point in time at which the public key is considered invalid and has to be renewed. The period for which a key is considered valid can [be freely configured](/server/configuration/optional/user-expiration-period/) in the server config.
+An expiration date is also associated with each user, which is the point in time at which the public key is considered invalid and has to be renewed. The period for which a key is considered valid can [be freely configured]({{% relref "/server/configuration/optional/040_user-expiration-period" %}}) in the server config.
 
 The list of users can be filtered by username, approval status, and whether or not they are expired:
 
@@ -45,9 +45,9 @@ If the user has not yet verified their email address, the server denies the appr
 
 ### Approving Key Renewals
 
-A username can hold several keys, and every approved key gets all roles of that username. When a user [renews their key](/client/basics/account-management/#renewing-keys), the new key appears as another pending key of the same username, and needs to be approved like any other request. If the username has more than one key, you can select the one to approve with the 'key-fingerprint' option.
+A username can hold several keys, and every approved key gets all roles of that username. When a user [renews their key]({{% relref "/client/basics/080_account-management#renewing-keys" %}}), the new key appears as another pending key of the same username, and needs to be approved like any other request. If the username has more than one key, you can select the one to approve with the 'key-fingerprint' option.
 
-Starting with version 2.1.0, such a request is only accepted by the server if it was signed by a key of the same user that is approved and not expired. This key vouches for the new one. When you approve the new key, the server checks again that the vouching key is still approved, not expired, and of the same user type (human or robot). If the vouching key has expired or was revoked in the meantime, the approval fails with "409 Conflict". In that case, the user needs to follow the steps for [expired or lost keys](/client/basics/account-management/#expired-or-lost-keys).
+Starting with version 2.1.0, such a request is only accepted by the server if it was signed by a key of the same user that is approved and not expired. This key vouches for the new one. When you approve the new key, the server checks again that the vouching key is still approved, not expired, and of the same user type (human or robot). If the vouching key has expired or was revoked in the meantime, the approval fails with "409 Conflict". In that case, the user needs to follow the steps for [expired or lost keys]({{% relref "/client/basics/080_account-management#expired-or-lost-keys" %}}).
 
 Analogously, you can decide against allowing this user any special access:
 
@@ -59,7 +59,7 @@ Contrary to approval, this action does not care which status the user had before
 
 A user whose previous request for an account was denied cannot request new user accounts, unless the request is a renewal signed by another, still valid key of the same user.
 
-> Starting with version 2.1.0, setting a key to "REVOKED" also revokes every key it has vouched for, recursively. See [Revoking Keys](/client/basics/account-management/#revoking-keys).
+> Starting with version 2.1.0, setting a key to "REVOKED" also revokes every key it has vouched for, recursively. See [Revoking Keys]({{% relref "/client/basics/080_account-management#revoking-keys" %}}).
 
 ## Remove
 
@@ -69,7 +69,7 @@ If you want to get rid of a user account altogether, call:
 
 This also removes all roles associated with the user.
 
-This is also the way forward for a user who has lost access to all of their keys, or whose keys have all expired: Since expired and revoked keys cannot vouch for a new key, they cannot renew their account. After you have removed the user, they can request their username again like a new user, and you need to [grant their roles](/client/manager/access-management/role-assignment/) again after approving them.
+This is also the way forward for a user who has lost access to all of their keys, or whose keys have all expired: Since expired and revoked keys cannot vouch for a new key, they cannot renew their account. After you have removed the user, they can request their username again like a new user, and you need to [grant their roles]({{% relref "/client/manager/access-management/040_role-assignment" %}}) again after approving them.
 
 ## Existence
 

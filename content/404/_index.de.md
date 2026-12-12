@@ -15,4 +15,4 @@ Glückwunsch! Sie haben den vermutlich berühmtesten HTTP Fehlercode gefunden. D
 
 Da das wirklich nicht passieren sollte wenn Sie einem Link folgen, wäre es sehr nett, wenn Sie [das Problem melden](https://github.com/Weichwerke-Heidrich-Software/bomnipotent_doc/issues) und beschreiben könnten, wie Sie hierher gelangt sind.
 
-Bis dahin, klicken Sie [hier](/de/) um auf die Hauptseite zurückzukommen.
+Bis dahin, klicken Sie [hier]({{% relref "/" %}}) um auf die Hauptseite zurückzukommen.

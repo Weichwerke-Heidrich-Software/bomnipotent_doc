@@ -9,7 +9,7 @@ Dieser Artikel behandelt, was der OpenPGP Standard ist, und was er nicht ist. Da
 
 Falls Sie nur für den praktischen Teil hier sind, springen Sie gern [dorthin](#openpgp-nutzen) vor.
 
-> Falls Sie Ihr OpenPGP Schlüsselpaar Ihrer Instanz von BOMnipotent Server zur Verfügung stellen wollen, lesen Sie den [Abschnitt](/de/server/configuration/optional/open-pgp/) über die entsprechende Konfiguration.
+> Falls Sie Ihr OpenPGP Schlüsselpaar Ihrer Instanz von BOMnipotent Server zur Verfügung stellen wollen, lesen Sie den [Abschnitt]({{% relref "/server/configuration/optional/035_open-pgp" %}}) über die entsprechende Konfiguration.
 
 ## Was ist OpenPGP (nicht)?
 

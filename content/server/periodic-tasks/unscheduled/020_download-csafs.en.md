@@ -5,9 +5,9 @@ weight = 20
 description = "Periodically query external CSAF providers, opening up a new path to enrich BOMs with vulnerabilities."
 +++
 
-This task downloads CSAF documents from an external CSAF provider, matches them against the components of all stored BOMs, and creates new [vulnerability entries](/client/manager/doc-management/vulnerabilities/#updating-classified-vulnerabilities) based on those matches.
+This task downloads CSAF documents from an external CSAF provider, matches them against the components of all stored BOMs, and creates new [vulnerability entries]({{% relref "/client/manager/doc-management/020_vulnerabilities#updating-classified-vulnerabilities" %}}) based on those matches.
 
-The name of this task is "download_csafs", and it accepts the following [configurations](/server/periodic-tasks/configuring-tasks/):
+The name of this task is "download_csafs", and it accepts the following [configurations]({{% relref "/server/periodic-tasks/010_configuring-tasks" %}}):
 ```toml
 [[tasks]]
 name = "download_csafs"

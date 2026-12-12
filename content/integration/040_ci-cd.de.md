@@ -13,9 +13,9 @@ Weichwerke Heidrich Software hat mehrere einsatzbereite GitHub-Actions zur Integ
 
 ## Voraussetzungen
 
-Dieses Setup setzt voraus, dass Sie eine BOMnipotent-Serverinstanz installiert haben. Falls dies noch nicht der Fall ist, lesen Sie die [Setup-Anleitung](/de/server/setup/).
+Dieses Setup setzt voraus, dass Sie eine BOMnipotent-Serverinstanz installiert haben. Falls dies noch nicht der Fall ist, lesen Sie die [Setup-Anleitung]({{% relref "/server/setup" %}}).
 
-Die Pipeline erfordert außerdem, dass der Server über ein genehmigtes [Roboter-Benutzerkonto](/de/client/manager/access-management/robot-users/) mit den Berechtigungen {{<bom-management-de>}} und {{<vuln-management-de>}} verfügt.
+Die Pipeline erfordert außerdem, dass der Server über ein genehmigtes [Roboter-Benutzerkonto]({{% relref "/client/manager/access-management/050_robot-users" %}}) mit den Berechtigungen {{<bom-management-de>}} und {{<vuln-management-de>}} verfügt.
 
 ## BOMnipotent-Client einrichten
 
@@ -46,7 +46,7 @@ Die drei Parameter sind optional, werden aber empfohlen:
 > **Achtung:** Speichern Sie Ihren geheimen Schlüssel nicht direkt in der Pipeline oder einer anderen versionierten Datei. Genau dafür ist der GitHub-Secret-Mechanismus konzipiert.
 
 > [!NOTE]
-> Der Schlüssel Ihres Roboternutzers läuft nach einer gewissen Zeit ab. [Erneuern Sie ihn](/de/client/manager/access-management/robot-users/#schlüssel-von-roboternutzern-erneuern), bevor das passiert, und aktualisieren Sie anschließend das Secret. Andernfalls verliert Ihre Pipeline den Zugriff, und der Roboternutzer muss entfernt, neu beantragt und ihm seine Rollen erneut zugewiesen werden.
+> Der Schlüssel Ihres Roboternutzers läuft nach einer gewissen Zeit ab. [Erneuern Sie ihn]({{% relref "/client/manager/access-management/050_robot-users#schlüssel-von-roboternutzern-erneuern" %}}), bevor das passiert, und aktualisieren Sie anschließend das Secret. Andernfalls verliert Ihre Pipeline den Zugriff, und der Roboternutzer muss entfernt, neu beantragt und ihm seine Rollen erneut zugewiesen werden.
 
 Nach Ausführung dieser Aktion steht der Befehl "bomnipotent_client.exe" (Windows) bzw. "bomnipotent_client" (UNIX) für den Rest des Jobs zur Verfügung. Da verschiedene Jobs in unterschiedlichen Containern ausgeführt werden, kann es erforderlich sein, die Setup-Aktion im Laufe des Workflows mehrmals aufzurufen.
 
@@ -60,7 +60,7 @@ Gemäß dem Single Responsibility Prinzip sind für das Hochladen von Stücklist
 – Der BOMnipotent Client Befehl muss verfügbar sein. Es gibt eine [separate Action](#bomnipotent-client-einrichten), die genau das sicherstellt.
 – Die Action benötigt als Eingabe eine BOM im CycloneDX-Format, die zuvor generiert werden muss.
 
-Die Erstellung einer BOM ist sehr produktspezifisch. Das ideale Tool hängt vom jeweiligen Ökosystem und dessen Nutzung ab. [Syft](/de/integration/syft/) ist ein Tool, das Sie dabei unterstützen kann und eine einsatzbereite [GitHub-Action](https://github.com/anchore/sbom-action) bereitstellt. Es ist jedoch bei weitem nicht die einzige Option: Das [CycloneDX Tool Center](https://cyclonedx.org/tool-center/) bietet zahlreiche Alternativen.
+Die Erstellung einer BOM ist sehr produktspezifisch. Das ideale Tool hängt vom jeweiligen Ökosystem und dessen Nutzung ab. [Syft]({{% relref "/integration/020_syft" %}}) ist ein Tool, das Sie dabei unterstützen kann und eine einsatzbereite [GitHub-Action](https://github.com/anchore/sbom-action) bereitstellt. Es ist jedoch bei weitem nicht die einzige Option: Das [CycloneDX Tool Center](https://cyclonedx.org/tool-center/) bietet zahlreiche Alternativen.
 
 ### GitHub-Action
 
@@ -88,7 +88,7 @@ Nachdem der BOMnipotent-Client eingerichtet und die BOM generiert wurde, kann es
 Die Action akzeptiert mehrere Argumente:
 - bom: Dies ist das einzige obligatorische Argument. Es muss auf eine vorhandene Datei verweisen, die eine BOM im CycloneDX-Format enthält. In diesem Beispiel wurde die Stückliste unter "./bom.cdx.json" gespeichert.
 - name / version: Der CycloneDX-Standard erfordert für eine BOM keinen Namen und keine Version, BOMnipotent hingegen schon. Falls das zur Erstellung der Stückliste verwendete Tool die Festlegung von Name und/oder Version nicht ermöglicht, können Sie diese über Argumente überschreiben. Im obigen Beispiel wird der Repository-Name als Produktname und das auslösende Tag als Version verwendet. Alternativ können Sie auch einen Dateipfad angeben: Die Zeile `version: './version.txt'` weist die Aktion beispielsweise an, die Datei "./version.txt" zu lesen und den Inhalt als Versionszeichenfolge zu verwenden.
-- tlp: Sie können ein TLP-Label angeben, um die hochgeladene Stückliste zu klassifizieren. Falls nicht angegeben, gilt das [Default-TLP](/de/server/configuration/optional/tlp-config/#default-tlp) des Servers.
+- tlp: Sie können ein TLP-Label angeben, um die hochgeladene Stückliste zu klassifizieren. Falls nicht angegeben, gilt das [Default-TLP]({{% relref "/server/configuration/optional/030_tlp-config#default-tlp" %}}) des Servers.
 
 Eine vollständige Liste der Argumente finden Sie auf dem [GitHub Marketplace](https://github.com/marketplace/actions/upload-bom-to-bomnipotent-server).
 
@@ -155,4 +155,4 @@ fi
 ./update_vulns.sh
 ```
 
-Das Skript verwendet intern [grype](/de/integration/grype/) um auf Sicherheitslücken zu prüfen. Falls Sie das Skript direkt verwenden müssen Sie sicherstellen, dass das Programm installiert ist.
+Das Skript verwendet intern [grype]({{% relref "/integration/030_grype" %}}) um auf Sicherheitslücken zu prüfen. Falls Sie das Skript direkt verwenden müssen Sie sicherstellen, dass das Programm installiert ist.

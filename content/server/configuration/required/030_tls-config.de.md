@@ -36,7 +36,7 @@ Daher entscheidet sich der Client, dem Server zu vertrauen und eine verschlüsse
 
 ## TLS-Konfiguration
 
-Da BOMnipotent dem Secure-by-Default Prinzip folgt, fordert es von Ihnen mindestens eine Aussage zur TLS-Verschlüsselung. Der Abschnitt "tls" Ihrer [Konfigurationsdatei](/de/server/configuration/config-file/) akzeptiert die folgenden Felder:
+Da BOMnipotent dem Secure-by-Default Prinzip folgt, fordert es von Ihnen mindestens eine Aussage zur TLS-Verschlüsselung. Der Abschnitt "tls" Ihrer [Konfigurationsdatei]({{% relref "/server/configuration/010_config-file" %}}) akzeptiert die folgenden Felder:
 
 ```toml
 [tls]
@@ -51,7 +51,7 @@ Die Angabe der TLS-Zertifikatpfade ist *erforderlich*, falls HTTP nicht erlaubt 
 
 Wenn Sie dieses optionale Feld auf true setzen, lässt Ihr BOMnipotent-Server eine unverschlüsselte Verbindungen zu. Dies ist sinnvoll, falls Ihr Server hinter einem Reverse-Proxy läuft und nur über das lokale Netzwerk mit ihm kommuniziert. In diesem Setup ist der Server nicht direkt vom Internet aus erreichbar, sodass der Reverse-Proxy die Verschlüsselung für ihn übernehmen kann.
 
-> Der Default Port für HTTP ist 8080, er kann aber [frei konfiguriert](/de/server/configuration/optional/port-binding/) werden.
+> Der Default Port für HTTP ist 8080, er kann aber [frei konfiguriert]({{% relref "/server/configuration/optional/060_port-binding" %}}) werden.
 
 Bitte beachten Sie, dass der [OASIS CSAF-Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#713-requirement-3-tls) erfordert, dass der Zugriff auf Ihre CSAF-Dokumente verschlüsselt ist!
 

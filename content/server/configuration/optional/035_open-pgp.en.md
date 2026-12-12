@@ -7,7 +7,7 @@ weight = 35
 
 This section describes how you can make your OpenPGP key pair available to your instance of BOMnipotent Server. This allows it to host your public key and sign your documents, which is necessary in order to become a [CSAF Trusted Provider](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#723-role-csaf-trusted-provider).
 
-> To learn more about OpenPGP in general, and how to create a key pair for your project, read the [article](/integration/open-pgp/) dedicated to that topic.
+> To learn more about OpenPGP in general, and how to create a key pair for your project, read the [article]({{% relref "/integration/060_open-pgp" %}}) dedicated to that topic.
 
 ## OpenPGP Configuration
 
@@ -19,7 +19,7 @@ secret_key_path = "secret_key.asc"
 passphrase = "${PGP_PASSPHRASE}" # Optional
 ```
 
-The configurations "public_key_path" and "secret_key_path" need to point to files containing an ASCII-armoured public or secret OpenPGP key, respectively. If you followed the [tutorial](/integration/open-pgp/) to generate and export your keys, the server will accept them.
+The configurations "public_key_path" and "secret_key_path" need to point to files containing an ASCII-armoured public or secret OpenPGP key, respectively. If you followed the [tutorial]({{% relref "/integration/060_open-pgp" %}}) to generate and export your keys, the server will accept them.
 
 > Don't worry: If you accidentally mix the keys up, BOMnipotent will refuse to load your configuration instead of leaking your secret key.
 
@@ -37,4 +37,4 @@ Before accepting the configuration, BOMnipotent Server will check it for consist
 
 The server then offers your public key over the paths "\<your-domain\>/openpgp-key.asc" (the intuitive path) and "\<your-domain\>/.well-known/csaf/openpgp/openpgp-key.asc" (the path suggested by the [OASIS Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#7120-requirement-20-public-openpgp-key)).
 
-Finally, the server declares you a "CSAF trusted provider" in your [provider metadata](/server/configuration/required/provider-metadata/).
+Finally, the server declares you a "CSAF trusted provider" in your [provider metadata]({{% relref "/server/configuration/required/050_provider-metadata" %}}).

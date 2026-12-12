@@ -8,9 +8,9 @@ description = "Anleitung zur Verwaltung von CSAF-Dokumenten: Hochladen, Ändern 
 Ein [Common Security Advisory Framework](https://www.csaf.io/) (CSAF)-Dokument ist die Antwort eines Herstellers auf eine neu entdeckte Sicherheitslücke. Es ist ein maschinenlesbares Format, welches Informationen darüber verbreitet, wie Nutzer Ihres Produkts reagieren sollten: Muss auf eine neuere Version aktualisiert werden? Muss eine Konfiguration geändert werden? Ist Ihr Produkt überhaupt betroffen oder ruft es den betroffenen Teil der anfälligen Bibliothek möglicherweise nie auf?
 
 > [!INFO]
-> Beginnend mit Version 1.6 von BOMnipotent können Sie das Programm nutzen, um [CSAF Dokumente zu generieren](/de/client/manager/doc-management/csaf-gen/). Diese Methode bietet zwar nicht die volle Flexibilität von Secvisogram, benötigt allerdings *deutlich* weniger Eingaben und ist für die meisten Use-Cases ausreichend.
+> Beginnend mit Version 1.6 von BOMnipotent können Sie das Programm nutzen, um [CSAF Dokumente zu generieren]({{% relref "/client/manager/doc-management/040_csaf-gen" %}}). Diese Methode bietet zwar nicht die volle Flexibilität von Secvisogram, benötigt allerdings *deutlich* weniger Eingaben und ist für die meisten Use-Cases ausreichend.
 
-> Für CSAF-Interaktionen, die über das Lesen hinausgehen, benötigen Sie die Berechtigung {{<csaf-management-de>}}. Im Abschnitt über die [Verwaltung von Zugriffsrechten](/de/client/manager/access-management/) wird beschrieben, wie diese erteilt wird.
+> Für CSAF-Interaktionen, die über das Lesen hinausgehen, benötigen Sie die Berechtigung {{<csaf-management-de>}}. Im Abschnitt über die [Verwaltung von Zugriffsrechten]({{% relref "/client/manager/access-management" %}}) wird beschrieben, wie diese erteilt wird.
 
 ## Hochladen
 
@@ -40,7 +40,7 @@ Sie können das Ergebnis des Vorgangs mit
 
 Alle Daten stammen aus dem CSAF-Dokument.
 
-Falls das Dokument nicht den optionalen TLP-Labeleintrag enthält, wird es mit dem für den Server konfigurierten [Default-TLP](/de/server/configuration/optional/tlp-config/) behandelt.
+Falls das Dokument nicht den optionalen TLP-Labeleintrag enthält, wird es mit dem für den Server konfigurierten [Default-TLP]({{% relref "/server/configuration/optional/030_tlp-config" %}}) behandelt.
 
 
 ``` {wrap="false" title="Ausgabe"}

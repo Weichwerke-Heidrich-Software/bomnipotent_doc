@@ -11,7 +11,7 @@ Commercial entities like companies can acquire a subscription on [bomnipotent.de
 
 Shortly after you have acquired a subscription, you will receive an email containing your subscription key.
 
-Subscriptions can only be managed by a user with the "admin" role. [Create one](/server/setup/admin/) if you haven't already.
+Subscriptions can only be managed by a user with the "admin" role. [Create one]({{% relref "/server/setup/020_admin" %}}) if you haven't already.
 
 Logged in as that user, call
 

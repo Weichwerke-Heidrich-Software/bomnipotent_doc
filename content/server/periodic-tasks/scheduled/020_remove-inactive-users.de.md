@@ -12,7 +12,7 @@ Dies stellt sicher, dass Sie persönlich identifizierbaren Daten wie E-Mail-Adre
 > [!NOTE] Bleiben Sie konform
 > Falls Sie Ihre Dienste in der Europäischen Union anbieten müssen sie DSGVO-konform sein. Schalten sie diese zyklische Aufgabe nicht aus, ohne einen anderen Prozess zu haben um Ihre Datenbank aufzuräumen.
 
-Der Name dieser Aufgabe ist "remove_inactive_users". Sie akzeptiert die folgenden [Konfigurationen](/de/server/periodic-tasks/configuring-tasks/):
+Der Name dieser Aufgabe ist "remove_inactive_users". Sie akzeptiert die folgenden [Konfigurationen]({{% relref "/server/periodic-tasks/010_configuring-tasks" %}}):
 ```toml
 [[tasks]]
 name = "remove_inactive_users"
@@ -20,4 +20,4 @@ period = "1 day" # Optional
 scheduled = true # Optional
 ```
 
-Die Zeit bis ein abgelaufener Nutzer entfernt wird kann im Abschnitt ["[user]"](/server/configuration/optional/user-expiration-period/#removal-period) konfiguriert werden.
+Die Zeit bis ein abgelaufener Nutzer entfernt wird kann im Abschnitt ["[user]"]({{% relref "/server/configuration/optional/040_user-expiration-period#löschzeitraum" %}}) konfiguriert werden.

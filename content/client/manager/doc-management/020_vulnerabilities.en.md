@@ -7,7 +7,7 @@ description = "Learn how to manage and update vulnerabilities in your BOM using 
 
 An activity at the core of supply chain security is to compare the contents of a BOM, meaning all components of a product, to databases of known vulnerabilities.
 
-> For vulnerability interactions beyond reading, you need the {{<vuln-management-en>}} permission. The section about [Access Management](/client/manager/access-management/) describes how it is granted.
+> For vulnerability interactions beyond reading, you need the {{<vuln-management-en>}} permission. The section about [Access Management]({{% relref "/client/manager/access-management" %}}) describes how it is granted.
 
 ## Detecting
 
@@ -26,7 +26,7 @@ BOMnipotent supports both kinds of sources via different mechanisms.
 
 Several good tools exist to collect vulnerabilities from public databases. BOMnipotent currently does not reimplement their functionality, but instead accepts their output.
 
-One tool that can be used in combination with BOMnipotent is [grype](https://github.com/anchore/grype/), which takes a BOM as input and produces a list of public vulnerabilities as output. The [grype tutorial](/integration/grype/) contains some additional information on its usage. Other tools can be used as long as they provide output in [CycloneDX JSON format](https://cyclonedx.org/).
+One tool that can be used in combination with BOMnipotent is [grype](https://github.com/anchore/grype/), which takes a BOM as input and produces a list of public vulnerabilities as output. The [grype tutorial]({{% relref "/integration/030_grype" %}}) contains some additional information on its usage. Other tools can be used as long as they provide output in [CycloneDX JSON format](https://cyclonedx.org/).
 
 Using the BOMnipotent Client, you can directly print the contents of a BOM and pipe it to grype.
 
@@ -58,21 +58,21 @@ Some vendors, especially in the industry sector, do not typically make their vul
 
 The CSAF standard was developed to automate this process. Vendors upload CSAF documents on their CSAF server, which can then be periodically queried by the customers.
 
-Beginning with version 1.5.0, BOMnipotent supports the ["download_csafs"](/server/periodic-tasks/unscheduled/download-csafs/) periodic task. It downloads CSAF documents from an external CSAF provider, matches them against the components of all stored BOMs, and creates new vulnerability entries based on those matches.
+Beginning with version 1.5.0, BOMnipotent supports the ["download_csafs"]({{% relref "/server/periodic-tasks/unscheduled/020_download-csafs" %}}) periodic task. It downloads CSAF documents from an external CSAF provider, matches them against the components of all stored BOMs, and creates new vulnerability entries based on those matches.
 
 CSAF documents contain an affection status for their products, which determines whether or not a vulnerability has to be created for the component. The statuses "first_affected", "last_affected", "known_affected" and "under_investigation" create a vulnerability entry, while the statuses "fixed", "first_fixed", "known_not_affected" and "recommended" do not.
 
-The resulting vulnerability is itself classified. Because it is a combination of a BOM and a CSAF document, which may in general have different classifications, the stricter of the two TLP labels is used. If both documents do not provide a classification, the [default TLP Label](/server/configuration/optional/tlp-config/) is used.
+The resulting vulnerability is itself classified. Because it is a combination of a BOM and a CSAF document, which may in general have different classifications, the stricter of the two TLP labels is used. If both documents do not provide a classification, the [default TLP Label]({{% relref "/server/configuration/optional/030_tlp-config" %}}) is used.
 
 The task can be configured several times, allowing to independently query all distinct vendors of your used components.
 
 ## Listing
 
-The section about [listing vulnerabilities](/client/consumer/vulnerabilities/) in the documentation for consumers covers most aspects of listing vulnerabilities.
+The section about [listing vulnerabilities]({{% relref "/client/consumer/030_vulnerabilities" %}}) in the documentation for consumers covers most aspects of listing vulnerabilities.
 
 One aspect not mentioned there is the "unassessed" option. With it, BOMnipotent Client lists only those vulnerabilities that do not have a CSAF document with status "final" associated with it.
 
-> For this association to work, the CSAF document **must** contain [product_name and product_version](/integration/secvisogram/#association-with-boms) entries for the BOM in its branches.
+> For this association to work, the CSAF document **must** contain [product_name and product_version]({{% relref "/integration/050_secvisogram#association-with-boms" %}}) entries for the BOM in its branches.
 
 {{< example vuln_list_unassessed >}}
 

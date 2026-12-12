@@ -7,7 +7,7 @@ description = "Verwalten Sie Benutzerrollen im BOMnipotent-Server: Rollen auflis
 
 Rollen verbinden Benutzer mit Berechtigungen. Das Hinzufügen oder Entfernen von Rollen steuert indirekt, in welchem ​​Umfang Benutzer mit Ihrer BOMnipotent Server Instanz interagieren können.
 
-Zu Ihrer Bequemlichkeit werden beim ersten Start des BOMnipotent-Servers mehrere [Standardrollen](/de/client/manager/access-management/role-management/#standardrollen) angelegt. BOMnipotent kennt außerdem die [Administratorrolle](/de/client/manager/access-management/role-management/#admin-rolle), die eine besondere Behandlung erhält.
+Zu Ihrer Bequemlichkeit werden beim ersten Start des BOMnipotent-Servers mehrere [Standardrollen]({{% relref "/client/manager/access-management/020_role-management#standardrollen" %}}) angelegt. BOMnipotent kennt außerdem die [Administratorrolle]({{% relref "/client/manager/access-management/020_role-management#admin-rolle" %}}), die eine besondere Behandlung erhält.
 
 > Um Benutzerrollen zu ändern oder anzuzeigen, benötigt Ihr Benutzerkonto die Berechtigung {{<user-management-de>}}.
 
@@ -29,7 +29,7 @@ Um einem Benutzer eine neue Rolle hinzuzufügen, rufen Sie
 
 Der Benutzeraccount muss zu diesem Zeitpunkt bereits auf dem Server existieren, die Rolle jedoch nicht.
 
-> Nur Benutzer mit der [Admin-Rolle](/de/client/manager/access-management/role-management/#admin-rolle) können anderen Benutzern die Admin-Rolle zuweisen.
+> Nur Benutzer mit der [Admin-Rolle]({{% relref "/client/manager/access-management/020_role-management#admin-rolle" %}}) können anderen Benutzern die Admin-Rolle zuweisen.
 
 Falls Sie einem Nutzer eine Rolle hinzufügen, die mit keinen Berechtigungen assoziiert ist, wird eine Warnung ausgegeben:
 
@@ -45,7 +45,7 @@ Wenn eine der beiden Rollen nicht vorhanden ist, wird ein Fehler angezeigt:
 
 {{< example user_role_remove_wrong >}}
 
-> Nur Benutzer mit der [Admin-Rolle](/de/client/manager/access-management/role-management/#admin-rolle) können die Admin-Rolle von anderen Benutzern entfernen.
+> Nur Benutzer mit der [Admin-Rolle]({{% relref "/client/manager/access-management/020_role-management#admin-rolle" %}}) können die Admin-Rolle von anderen Benutzern entfernen.
 
 ## Existenz
 

@@ -7,7 +7,7 @@ description = "Erstellen Sie eine vollständige Sicherung ihrer BOMnipotent Date
 
 Diese Aufgabe erstellt eine vollständige Sicherung der Datenbank und speichert sie als SQL Datei.
 
-Der Name dieser Aufgabe lautet "database_backup". Sie akzeptiert die folgenden [Konfigurationen](/de/server/periodic-tasks/configuring-tasks/):
+Der Name dieser Aufgabe lautet "database_backup". Sie akzeptiert die folgenden [Konfigurationen]({{% relref "/server/periodic-tasks/010_configuring-tasks" %}}):
 ```toml
 [[tasks]]
 name = "database_backup"
@@ -37,4 +37,4 @@ services:
 ```
 Von dort können Sie die Sicherung mit Ihrem Sicherungsserver synchronisieren.
 
-Um eine Sicherung wiederherzustellen können Sie den ["database-backup completely-restore"](/de/client/manager/backup-management/#completely-restore) Befehl von BOMnipotent Client verwenden.
+Um eine Sicherung wiederherzustellen können Sie den ["database-backup completely-restore"]({{% relref "/client/manager/040_backup-management#completely-restore" %}}) Befehl von BOMnipotent Client verwenden.

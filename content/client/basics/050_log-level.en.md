@@ -18,7 +18,7 @@ They can be selected via:
 
 This defines the minimum severity level for a message to be logged: Choosing log level debug makes BOMnipotent print all messages of severity error, warn, info and debug, but not trace.
 
-By default, BOMnipotent Client logs messages to stdout, regardless of severity level. You can instruct it to [log to a file](/client/basics/log-file/) instead.
+By default, BOMnipotent Client logs messages to stdout, regardless of severity level. You can instruct it to [log to a file]({{% relref "/client/basics/060_log-file" %}}) instead.
 
 ## Info, Warn and Error
 

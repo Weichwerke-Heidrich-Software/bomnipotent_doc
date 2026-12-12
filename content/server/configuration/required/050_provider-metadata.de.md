@@ -33,7 +33,7 @@ In diesem Feld müssen Sie den Namen Ihres Unternehmens, Ihrer Organisation oder
 
 Während das Feld "name" in erster Linie für Menschen gedacht ist, wird der "namespace" von Maschinen verwendet, um Ihre Organisation in verschiedenen Sicherheitsdokumenten zu identifizieren. Er muss im URI-Format vorliegen, einschließlich Protokoll, Domäne und Top-Level-Domäne. Da er sich auf Ihre gesamte Organisation bezieht, sollte er keine Subdomäne enthalten.
 
-> Das ist, was das Feld "provider_metadata.publisher.namespace" von der Konfiguration ["domain"](/de/server/configuration/required/domain/) unterscheidet: Letztere verweist auf Ihre Instanz von BOMnipotent Server, während Erstere viel allgemeiner ist.
+> Das ist, was das Feld "provider_metadata.publisher.namespace" von der Konfiguration ["domain"]({{% relref "/server/configuration/required/020_domain" %}}) unterscheidet: Letztere verweist auf Ihre Instanz von BOMnipotent Server, während Erstere viel allgemeiner ist.
 
 #### Kategorie
 
@@ -106,7 +106,7 @@ Das Feld "last_updated" wird aus dem letzten Modifizierungszeitstempel Ihrer Kon
 
 BOMnipotent geht davon aus, dass Sie Ihre CSAF-Dokumente auf öffentlich verfügbaren Repositorien aufgelistet und gespiegelt haben möchten. Dies betrifft nur die mit {{<tlp-white>}} / {{<tlp-clear>}} gekennzeichneten Dokumente! Die Aggregatoren haben keinen Zugriff auf anderweitig klassifizierte Dokumente.
 
-BOMnipotent erfüllt nun alle Anforderungen, damit Sie ein [CSAF Provider](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#722-role-csaf-provider) gemäß dem OASIS-Standard sind. Falls Sie zusätzlich eine [OpenPGP Konfiguration](/de/server/configuration/optional/open-pgp/) angeben, macht BOMnipotent Sie stattdessen zum [CSAF Trusted Provider](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#723-role-csaf-trusted-provider).
+BOMnipotent erfüllt nun alle Anforderungen, damit Sie ein [CSAF Provider](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#722-role-csaf-provider) gemäß dem OASIS-Standard sind. Falls Sie zusätzlich eine [OpenPGP Konfiguration]({{% relref "/server/configuration/optional/035_open-pgp" %}}) angeben, macht BOMnipotent Sie stattdessen zum [CSAF Trusted Provider](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#723-role-csaf-trusted-provider).
 
 ## Dateipfad angeben
 

@@ -5,7 +5,7 @@ weight = 20
 description = "Verwalten Sie Rollen und Berechtigungen in BOMnipotent mit einem rollenbasierten Zugriffsmodell (RBAC). Erfahren Sie, wie Sie Standardrollen anpassen."
 +++
 
-BOMnipotent verwendet ein rollenbasiertes Zugriffsmodell (RBAC), bei dem Benutzer Rollen und Rollen Berechtigungen zugeordnet werden. Während [Berechtigungen](/de/client/manager/access-management/permissions/) in BOMnipotent größtenteils fest kodiert sind, können Rollen (fast) frei verwaltet werden. Dieser Abschnitt erklärt, wie das geht.
+BOMnipotent verwendet ein rollenbasiertes Zugriffsmodell (RBAC), bei dem Benutzer Rollen und Rollen Berechtigungen zugeordnet werden. Während [Berechtigungen]({{% relref "/client/manager/access-management/010_permissions" %}}) in BOMnipotent größtenteils fest kodiert sind, können Rollen (fast) frei verwaltet werden. Dieser Abschnitt erklärt, wie das geht.
 
 > Um Rollen und ihre Berechtigungen zu ändern oder anzuzeigen, benötigt Ihr Benutzerkonto die Berechtigung {{<role-management-de>}}.
 
@@ -30,7 +30,7 @@ Es gibt eine spezielle Rolle namens "admin", die nicht in den anderen Rollen auf
 
 {{< example remove_admin_permission >}}
 
-Die Administratorrolle verfügt über alle Berechtigungen, die erteilt werden können, und dann noch [einige weitere](/de/client/manager/access-management/permissions/#sonderberechtigungen-für-administratoren).
+Die Administratorrolle verfügt über alle Berechtigungen, die erteilt werden können, und dann noch [einige weitere]({{% relref "/client/manager/access-management/010_permissions#sonderberechtigungen-für-administratoren" %}}).
 
 ## Auflisten
 

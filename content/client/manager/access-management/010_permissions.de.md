@@ -5,9 +5,9 @@ weight = 10
 description = "Erfahren Sie, wie Berechtigungen in BOMnipotent verwaltet werden, einschließlich Rollenverknüpfungen und spezifischer Zugriffsrechte für Konsumenten und Manager."
 +++
 
-In BOMnipotent sind Berechtigungen nicht direkt mit Benutzerkonten, sondern mit Rollen verknüpft. Der Abschnitt zur [Rollenverwaltung](/de/client/manager/access-management/role-management/) beschreibt, wie diese Verknüpfung verwaltet wird, und der Abschnitt zur [Rollenzuweisung](/de/client/manager/access-management/role-assignment/) erläutert, wie Rollen (und damit letztlich Berechtigungen) Benutzern zugewiesen werden.
+In BOMnipotent sind Berechtigungen nicht direkt mit Benutzerkonten, sondern mit Rollen verknüpft. Der Abschnitt zur [Rollenverwaltung]({{% relref "/client/manager/access-management/020_role-management" %}}) beschreibt, wie diese Verknüpfung verwaltet wird, und der Abschnitt zur [Rollenzuweisung]({{% relref "/client/manager/access-management/040_role-assignment" %}}) erläutert, wie Rollen (und damit letztlich Berechtigungen) Benutzern zugewiesen werden.
 
-Der Server verfügt über mehrere Berechtigungen im Code, von denen einige fest programmiert, andere konfigurierbar sind. Alle werden hier erläutert. Informationen zum Erstellen einer Berechtigung, die einer Rolle zugeordnet ist, finden Sie im entsprechenden [Abschnitt](/de/client/manager/access-management/role-management/).
+Der Server verfügt über mehrere Berechtigungen im Code, von denen einige fest programmiert, andere konfigurierbar sind. Alle werden hier erläutert. Informationen zum Erstellen einer Berechtigung, die einer Rolle zugeordnet ist, finden Sie im entsprechenden [Abschnitt]({{% relref "/client/manager/access-management/020_role-management" %}}).
 
 Die Berechtigungen lassen sich gedanklich in Berechtigungen für [Konsumenten](#berechtigungen-für-konsumenten), [Manager](#berechtigungen-für-manager) und einige [Sonderberechtigungen](#sonderberechtigungen-für-administratoren) für Administratoren unterteilen.
 
@@ -31,27 +31,27 @@ Für Dokumentmanager ist die Situation in der Regel umgekehrt: Sie benötigen di
 
 ### BOM_MANAGEMENT
 
-Diese Berechtigung ermöglicht das [Hochladen, Ändern und Löschen](/de/client/manager/doc-management/boms/) von Stücklisten (BOMs). Sie gewährt automatisch auch die Berechtigung zur Anzeige aller gehosteten Stücklisten.
+Diese Berechtigung ermöglicht das [Hochladen, Ändern und Löschen]({{% relref "/client/manager/doc-management/010_boms" %}}) von Stücklisten (BOMs). Sie gewährt automatisch auch die Berechtigung zur Anzeige aller gehosteten Stücklisten.
 
 ### VULN_MANAGEMENT
 
-Diese Berechtigung ermöglicht das [Aktualisieren und Anzeigen](/de/client/manager/doc-management/vulnerabilities/) der Liste der Schwachstellen, die mit einer BOM verknüpft sind.
+Diese Berechtigung ermöglicht das [Aktualisieren und Anzeigen]({{% relref "/client/manager/doc-management/020_vulnerabilities" %}}) der Liste der Schwachstellen, die mit einer BOM verknüpft sind.
 
 ### CSAF_MANAGEMENT
 
-Diese Berechtigung ermöglicht das [Hochladen, Ändern und Löschen](/de/client/manager/doc-management/csaf-docs/) von CSAF-Dokumenten (Common Security Advisory Framework). Sie gewährt außerdem automatisch Anzeigeberechtigungen für alle gehosteten CSAF-Dokumente.
+Diese Berechtigung ermöglicht das [Hochladen, Ändern und Löschen]({{% relref "/client/manager/doc-management/030_csaf-docs" %}}) von CSAF-Dokumenten (Common Security Advisory Framework). Sie gewährt außerdem automatisch Anzeigeberechtigungen für alle gehosteten CSAF-Dokumente.
 
 ### ROLE_MANAGEMENT
 
-Mit dieser Berechtigung kann ein Benutzer die [Berechtigungen von Rollen ändern](/de/client/manager/access-management/role-management/). Dies kann weitreichende Folgen haben, da die Änderungen potenziell viele Benutzer betreffen.
+Mit dieser Berechtigung kann ein Benutzer die [Berechtigungen von Rollen ändern]({{% relref "/client/manager/access-management/020_role-management" %}}). Dies kann weitreichende Folgen haben, da die Änderungen potenziell viele Benutzer betreffen.
 
 ### USER_MANAGEMENT
 
-Diese Berechtigung ist erforderlich, um [Benutzer anzuzeigen, oder ihre Anfragen zur Kontoerstellung zu gewähren oder abzulehnen](/de/client/manager/access-management/user-management/). Sie wird auch benötigt, um Nutzern [Rollen zuzuweisen](/de/client/manager/access-management/role-assignment/).
+Diese Berechtigung ist erforderlich, um [Benutzer anzuzeigen, oder ihre Anfragen zur Kontoerstellung zu gewähren oder abzulehnen]({{% relref "/client/manager/access-management/030_user-management" %}}). Sie wird auch benötigt, um Nutzern [Rollen zuzuweisen]({{% relref "/client/manager/access-management/040_role-assignment" %}}).
 
 ## Sonderberechtigungen für Administratoren
 
 BOMnipotent kennt die feststehende Rolle "admin". Diese Rolle verfügt stets über alle Berechtigungen, die Benutzern erteilt werden können. Darüber hinaus gibt es einige Aufgaben, die nur von Benutzern mit der Administratorrolle ausgeführt werden können:
-– Nur Administratoren können die Administratorrolle anderen Benutzern [zuweisen oder entziehen](/de/client/manager/access-management/role-assignment/). Ein [spezieller temporärer Administratormechanismus](/de/server/setup/admin/) ermöglicht die Erstellung des ersten Administrators für einen neu erstellten BOMnipotent Server.
-– Nur Administratoren können den Abonnementschlüssel für eine BOMnipotent Server Instanz [(de)aktivieren](/de/client/manager/subscription/).
-- Nur Administratoren können [Sicherungen der Datenbank](/de/client/manager/backup-management/) erstellen und wiederherstellen.
+– Nur Administratoren können die Administratorrolle anderen Benutzern [zuweisen oder entziehen]({{% relref "/client/manager/access-management/040_role-assignment" %}}). Ein [spezieller temporärer Administratormechanismus]({{% relref "/server/setup/020_admin" %}}) ermöglicht die Erstellung des ersten Administrators für einen neu erstellten BOMnipotent Server.
+– Nur Administratoren können den Abonnementschlüssel für eine BOMnipotent Server Instanz [(de)aktivieren]({{% relref "/client/manager/010_subscription" %}}).
+- Nur Administratoren können [Sicherungen der Datenbank]({{% relref "/client/manager/040_backup-management" %}}) erstellen und wiederherstellen.

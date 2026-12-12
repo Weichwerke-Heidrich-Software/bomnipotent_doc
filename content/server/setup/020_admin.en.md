@@ -8,7 +8,7 @@ description = "Learn how to create an admin in BOMnipotent, including user creat
 Several interactions with BOMnipotent require a user with admin rights. One of these is granting a new user admin rights. This means that some kind of bootstrapping mechanism is required.
 
 ## Step 1: Create User
-First, you will need to [create a user account](/client/basics/account-creation/):
+First, you will need to [create a user account]({{% relref "/client/basics/020_account-creation" %}}):
 
 {{< example admin_user_request >}}
 
@@ -16,7 +16,7 @@ Once you have verified your email address, it will show up in the logs:
 
 {{< example admin_email_verification >}}
 
-To make things a little less verbose, let's store the domain of your server and your email address in a [user session](/client/basics/user-session/):
+To make things a little less verbose, let's store the domain of your server and your email address in a [user session]({{% relref "/client/basics/040_user-session" %}}):
 
 {{< example admin_session_login >}}
 
@@ -54,4 +54,4 @@ The stat of being a temporary admin is intended to be, well, temporary. The serv
 
 But now that you have successfully made yourself a permanent admin, you can and should remove the "tmp_admin" field from the configuration file again.
 
-You are now ready to [activate your subscription](/server/setup/subscription/).
+You are now ready to [activate your subscription]({{% relref "/server/setup/030_subscription" %}}).

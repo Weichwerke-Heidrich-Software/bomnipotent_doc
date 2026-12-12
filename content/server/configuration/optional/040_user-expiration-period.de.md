@@ -5,7 +5,7 @@ weight = 40
 description = "Konfigurieren Sie den Ablaufzeitraum von Benutzerschlüsseln, sowie den Zeitraum, nach dem abgelaufene Nutzer aus der Datenbank gelöscht werden."
 +++
 
-Wenn eine Anfrage für ein neues [Benutzerkonto](/de/client/basics/account-creation/) gestellt wird, wird ein öffentlicher Schlüssel in der Datenbank hinterlegt.
+Wenn eine Anfrage für ein neues [Benutzerkonto]({{% relref "/client/basics/020_account-creation" %}}) gestellt wird, wird ein öffentlicher Schlüssel in der Datenbank hinterlegt.
 
 Dieser Schlüssel hat ein Ablaufdatum, nach dem er nicht mehr akzeptiert wird. Dieses können Sie sich anzeigen lassen:
 {{< example user_list >}}
@@ -48,11 +48,11 @@ expiration_period = "5 days"
 
 Das Ändern dieser Konfiguration **hat keine** Auswirkungen auf die Ablaufdaten bestehender Benutzer! Es beeinflusst nur, wie viel Zeit neu angeforderten Benutzern eingeräumt wird.
 
-Nutzer müssen ihre [Schlüssel erneuern](/de/client/basics/account-management/#schlüssel-erneuern), bevor diese ablaufen. Ab Version 2.1.0 kann ein abgelaufener Schlüssel nicht mehr für einen neuen Schlüssel bürgen, sodass ein Nutzer, dessen Schlüssel alle abgelaufen sind, entfernt werden und den Zugang neu beantragen muss.
+Nutzer müssen ihre [Schlüssel erneuern]({{% relref "/client/basics/080_account-management#schlüssel-erneuern" %}}), bevor diese ablaufen. Ab Version 2.1.0 kann ein abgelaufener Schlüssel nicht mehr für einen neuen Schlüssel bürgen, sodass ein Nutzer, dessen Schlüssel alle abgelaufen sind, entfernt werden und den Zugang neu beantragen muss.
 
 ## Löschzeitraum
 
-Um Ihre Datenbank sauber und Ihr System DSGVO-konform zu halten, werden Nutzer, die für mehr als 30 Tage abgelaufen sind, von der zyklischen Aufgabe ["remove_inactive_users"](/de/server/periodic-tasks/scheduled/remove-inactive-users/) ganz aus der Datenbank entfernt.
+Um Ihre Datenbank sauber und Ihr System DSGVO-konform zu halten, werden Nutzer, die für mehr als 30 Tage abgelaufen sind, von der zyklischen Aufgabe ["remove_inactive_users"]({{% relref "/server/periodic-tasks/scheduled/020_remove-inactive-users" %}}) ganz aus der Datenbank entfernt.
 
 Dieser Zeitraum lässt sich über den "removal_period" Parameter anpassen, welcher ebenfalls unter "[user]" zu finden ist:
 ```toml

@@ -5,11 +5,11 @@ weight = 70
 description = "Learn about BOMnipotent Client's output modes \"code\" and \"raw\", to optimise log message handling for automation and script integration."
 +++
 
-Without any specifications of the output-mode, BOMnipotent Client prints its log messages either to stdout, or to a configured [log-file](/client/basics/log-file/). This is great if it used by humans, but not so useful for automation. This is why BOMnipotent Client offers the two additional output-modes ["code"](#code) and ["raw"](#raw). They modify which output is printed where.
+Without any specifications of the output-mode, BOMnipotent Client prints its log messages either to stdout, or to a configured [log-file]({{% relref "/client/basics/060_log-file" %}}). This is great if it used by humans, but not so useful for automation. This is why BOMnipotent Client offers the two additional output-modes ["code"](#code) and ["raw"](#raw). They modify which output is printed where.
 
 ## Output Streams
 
-In output-modes "code" or "raw", only the HTTP code or the response body are printed to stdout. If you [configure a log-file](/client/basics/log-file/), any logs up to the specified [log-level](/client/basics/log-level/) will be stored there.
+In output-modes "code" or "raw", only the HTTP code or the response body are printed to stdout. If you [configure a log-file]({{% relref "/client/basics/060_log-file" %}}), any logs up to the specified [log-level]({{% relref "/client/basics/050_log-level" %}}) will be stored there.
 
 If on the other hand you do not specify a log-file, BOMnipotent still wants you to know if something goes wrong. This is why, in this case, logs of severity "error" or "warn" are printed to stderr.
 

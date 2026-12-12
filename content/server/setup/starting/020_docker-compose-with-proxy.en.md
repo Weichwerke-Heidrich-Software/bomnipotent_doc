@@ -5,7 +5,7 @@ weight = 20
 description = "Learn how to set up a BOMnipotent Server with Docker Compose and an Nginx reverse proxy, including configuration, .env, and compose.yaml files."
 +++
 
-This variant of the very [similar setup](/server/setup/starting/docker-compose/) with [docker compose](https://docs.docker.com/compose/) not only sets up a running BOMnipotent Server, but also an [nginx](https://nginx.org/en/) reverse proxy.
+This variant of the very [similar setup]({{% relref "/server/setup/starting/010_docker-compose" %}}) with [docker compose](https://docs.docker.com/compose/) not only sets up a running BOMnipotent Server, but also an [nginx](https://nginx.org/en/) reverse proxy.
 
 ## Suggested File Structure
 
@@ -91,7 +91,7 @@ SMTP_SECRET=<your-smtp-authentication-secret>
 
 ## config.toml
 
-BOMnipotent Server needs a configuration file, which is explained in more detail in [another section](/server/configuration/config-file/).
+BOMnipotent Server needs a configuration file, which is explained in more detail in [another section]({{% relref "/server/configuration/010_config-file" %}}).
 
 > The name of the file is arbitrary in principle, but the ready-to-deploy BOMnipotent Server docker container is set up to look for "config.toml".
 
@@ -137,11 +137,11 @@ contact_details = "<For security inquiries, please contact us at...>"
 ```
 Fill in the braces with your data.
 
-If you prefer using a local smtp relay station, have a look at the [necessary adjustments](/integration/smtp-server/#communication-via-smtp-relay) to the compose file.
+If you prefer using a local smtp relay station, have a look at the [necessary adjustments]({{% relref "/integration/010_smtp-server#communication-via-smtp-relay" %}}) to the compose file.
 
 The publisher data is used to comply with the [OASIS CSAF standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#3218-document-property---publisher).
 
-> The [section about provider-metadata](/server/configuration/required/provider-metadata/) goes into more details what the fields actually mean.
+> The [section about provider-metadata]({{% relref "/server/configuration/required/050_provider-metadata" %}}) goes into more details what the fields actually mean.
 
 It is recommended to store your config.toml file inside a dedicated directory, "bomnipotent_config" in this example. The docker compose file will grant read access to this folder. This setup has two advantages:
 - In the unlikely case of a security breach of the BOMnipotent Server container, an attacker would only have access to you config directory, and nothing else on your server.
@@ -153,9 +153,9 @@ After having set up your config.toml, you may want to copy it as for example con
 
 ## open_pgp_*_key.asc
 
-OpenPGP is a standard for encrypting and signing files and messages. [Another page](/integration/open-pgp/) of this documentation contains an overview and a comprehensive introduction to the topic.
+OpenPGP is a standard for encrypting and signing files and messages. [Another page]({{% relref "/integration/060_open-pgp" %}}) of this documentation contains an overview and a comprehensive introduction to the topic.
 
-The secret key is used to sign the downloaded [BOMs](/client/consumer/boms/#herunterladen) and [CSAF documents](/client/consumer/csaf-docs/#herunterladen).
+The secret key is used to sign the downloaded [BOMs]({{% relref "/client/consumer/010_boms#herunterladen" %}}) and [CSAF documents]({{% relref "/client/consumer/040_csaf-docs#herunterladen" %}}).
 
 If your secret key is protected by a passphrase, you have to provide it in the [.env](#env) file and use it in the [config.toml](#configtoml). Otherwise you can omit this argument.
 

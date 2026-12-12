@@ -9,7 +9,7 @@ This article covers what the OpenPGP standard is and is not, and then goes into 
 
 If you are only here for the practical part, feel free to [skip ahead](#using-openpgp).
 
-> If you are looking to include your OpenPGP key pair in your instance of BOMnipotent Server, read the [section](/server/configuration/optional/open-pgp/) about the corresponding configuration.
+> If you are looking to include your OpenPGP key pair in your instance of BOMnipotent Server, read the [section]({{% relref "/server/configuration/optional/035_open-pgp" %}}) about the corresponding configuration.
 
 ## What is OpenPGP (not)?
 

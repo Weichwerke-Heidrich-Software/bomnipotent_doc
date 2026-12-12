@@ -7,7 +7,7 @@ description = "Erfahren Sie, wie Sie Stücklisten (BOMs) in BOMnipotent hochlade
 
 Stücklisten (Bills of Materials, BOMs) stehen im Mittelpunkt der Funktionalität und des Namens von BOMnipotents. Eine BOM ist eine Liste aller Komponenten, aus denen ein Produkt besteht. Im Kontext der Cybersicherheit ist die Software-BOM (SBOM) die bekannteste Variante, BOMs ermöglichen aber auch allgemeinere Überlegungen.
 
-> Für BOM-Interaktionen, die über das Lesen hinausgehen, benötigen Sie die Berechtigung {{<bom-management-de>}}. Im Abschnitt zur [Verwaltung von Zugriffsrechten](/de/client/manager/access-management/) wird beschrieben, wie diese erteilt wird.
+> Für BOM-Interaktionen, die über das Lesen hinausgehen, benötigen Sie die Berechtigung {{<bom-management-de>}}. Im Abschnitt zur [Verwaltung von Zugriffsrechten]({{% relref "/client/manager/access-management" %}}) wird beschrieben, wie diese erteilt wird.
 
 ## Hochladen
 
@@ -17,11 +17,11 @@ Um eine BOM hochzuladen, rufen Sie Folgendes auf:
 
 BOMnipotent erwartet seine BOM im strukturierten [CycloneDX](https://cyclonedx.org/) JSON-Format.
 
-> Im [Syft-Tutorial](/de/integration/syft/) erfahren Sie, wie Sie eine BOM für Ihr Produkt erstellen.
+> Im [Syft-Tutorial]({{% relref "/integration/020_syft" %}}) erfahren Sie, wie Sie eine BOM für Ihr Produkt erstellen.
 
 Der BOMnipotent Client ließt die Datei unter dem angegebenen Pfad und lädt ihren Inhalt hoch. Die BOM kann dann von Konsumenten mit entsprechenden Berechtigungen eingesehen werden.
 
-> [BOMs für Konsumenten](/de/client/consumer/boms/) beschreibt, wie die BOMs auf dem Server aufgelistet und heruntergeladen werden.
+> [BOMs für Konsumenten]({{% relref "/client/consumer/010_boms" %}}) beschreibt, wie die BOMs auf dem Server aufgelistet und heruntergeladen werden.
 
 Um eine BOM zur Datenbank hinzuzufügen, benötigt der BOMnipotent Client einige zusätzliche Informationen: einen Namen, eine Version und optional ein TLP-Label. Name und Version können entweder abgeleitet (empfohlen) oder wie unten beschrieben überschrieben werden.
 
@@ -33,7 +33,7 @@ BOMnipotent verwendet Name und Version zur Identifizierung einer Stückliste. Di
 
 Wenn keine Version angegeben ist, verwendet BOMnipotent stattdessen das Datum von "metadata.timestamp", sofern verfügbar.
 
-Um Komplikationen zu vermeiden, wird empfohlen, beim Generieren der Stückliste Name und Version anzugeben, wie im [Syft-Tutorial](/de/integration/syft/) beschrieben.
+Um Komplikationen zu vermeiden, wird empfohlen, beim Generieren der Stückliste Name und Version anzugeben, wie im [Syft-Tutorial]({{% relref "/integration/020_syft" %}}) beschrieben.
 
 #### Überschreiben (nicht besonders empfohlen)
 
@@ -43,7 +43,7 @@ Falls Ihrer BOM aus irgendeinem Grund ein Name oder eine Version fehlt oder dies
 
 **Wichtig:** Der BOMnipotent Client **ändert in diesem Fall die Daten**, bevor sie an den Server gesendet werden. Die lokale Datei wird nicht geändert, da dies zu weit gehen würde. Das bedeutet, dass Ihre lokale Datei und die Daten auf dem Server nicht mehr synchron sind. Schlimmer noch: Falls Sie Ihre BOM signiert haben, ist Ihre Signatur nun ungültig.
 
-Falls Sie diese Option nutzen, wird daher empfehlen, die BOM umgehend vom Server herunterzuladen (wie in [BOMs für Verbraucher](/de/client/consumer/boms/) beschrieben) und Ihre lokale Datei durch das Ergebnis zu ersetzen.
+Falls Sie diese Option nutzen, wird daher empfehlen, die BOM umgehend vom Server herunterzuladen (wie in [BOMs für Verbraucher]({{% relref "/client/consumer/010_boms" %}}) beschrieben) und Ihre lokale Datei durch das Ergebnis zu ersetzen.
 
 ### TLP-Klassifizierung
 
@@ -51,7 +51,7 @@ Für Konsumenten verwaltet BOMnipotent den Datenzugriff über das [Traffic Light
 [CycloneDX-Format](https://cyclonedx.org/) unterstützt derzeit keine Dokumentklassifizierung.
 
 Um BOMnipotent mitzuteilen, wie ein Dokument klassifiziert werden soll, haben Sie zwei Möglichkeiten:
-1. Legen Sie in der Serverkonfiguration ein [Default-TLP-Label](/de/server/configuration/optional/tlp-config/) fest. Dieses wird dann für alle BOMs ohne weitere Spezifikationen verwendet.
+1. Legen Sie in der Serverkonfiguration ein [Default-TLP-Label]({{% relref "/server/configuration/optional/030_tlp-config" %}}) fest. Dieses wird dann für alle BOMs ohne weitere Spezifikationen verwendet.
 2. Geben Sie eine TLP-Klassifizierung per Kommandozeilenargument an:
 
 {{< example bom_upload_tlp >}}
@@ -90,7 +90,7 @@ Wenn sich der Inhalt der Stückliste nicht geändert hat und Sie nur das TLP-Lab
 
 {{< example bom_modify_only_tlp >}}
 
-Wenn Sie als TLP-Label "none", "default" oder "unlabelled" angeben, wird jede vorhandene Klassifizierung entfernt und der Server greift auf das [Default-TLP-Label](/de/server/configuration/optional/tlp-config/) der Serverkonfiguration zurück:
+Wenn Sie als TLP-Label "none", "default" oder "unlabelled" angeben, wird jede vorhandene Klassifizierung entfernt und der Server greift auf das [Default-TLP-Label]({{% relref "/server/configuration/optional/030_tlp-config" %}}) der Serverkonfiguration zurück:
 
 {{< example bom_modify_remove_tlp >}}
 

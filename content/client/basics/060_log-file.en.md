@@ -19,4 +19,4 @@ If an existing file does not look like a log-file, BOMnipotent gets cautious and
 
 {{< example log_file_abort >}}
 
-Because the commands ["bom get"](/client/consumer/boms/#get) / ["csaf get"](/client/consumer/csaf-docs/#get) as well as the "fetch" command are meant for machine-processing, they print their output to stdout **even if a log-file is configured**. This separation of outputs makes it possible to simultaneously process the data and store potential error messages.
+Because the commands ["bom get"]({{% relref "/client/consumer/010_boms#get" %}}) / ["csaf get"]({{% relref "/client/consumer/040_csaf-docs#get" %}}) as well as the "fetch" command are meant for machine-processing, they print their output to stdout **even if a log-file is configured**. This separation of outputs makes it possible to simultaneously process the data and store potential error messages.
