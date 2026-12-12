@@ -2,7 +2,7 @@ baseURL = 'https://doc.bomnipotent.de/'
 canonifyURLs = true
 copyright = "© {currentYear} Weichwerke Heidrich Software"
 enableRobotsTXT = true
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'BOMnipotent Documentation'
 theme = 'relearn'
 uglyURLs = false
@@ -38,13 +38,13 @@ defaultContentLanguage = 'en'
 
 [languages]
   [languages.en]
-    languageCode = 'en'
-    languageName = 'English'
+    locale = 'en'
+    label = 'English'
     weight = 1 # Default language needs to be the first in the list
 
   [languages.de]
-    languageCode = 'de'
-    languageName = 'Deutsch'
+    locale = 'de'
+    label = 'Deutsch'
 
 [[languages.en.menu.shortcuts]]
   pre = '<i class="fa-solid fa-download"></i> '
