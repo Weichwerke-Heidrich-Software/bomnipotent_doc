@@ -36,7 +36,7 @@ Daher entscheidet sich der Client, dem Server zu vertrauen und eine verschlüsse
 
 ## TLS-Konfiguration
 
-Da BOMnipotent dem Secure-by-Default Prinzip folgt, fordert es von Ihnen mindestens eine Aussage zur TLS-Verschlüsselung. Der Abschnitt "tls" Ihrer [Konfigurationsdatei]({{% relref "/server/configuration/010_config-file" %}}) akzeptiert die folgenden Felder:
+Da BOMnipotent dem Secure-by-Default Prinzip folgt, fordert es von Ihnen mindestens eine Aussage zur TLS-Verschlüsselung. Der Abschnitt `tls` Ihrer [Konfigurationsdatei]({{% relref "/server/configuration/010_config-file" %}}) akzeptiert die folgenden Felder:
 
 ```toml
 [tls]
@@ -57,12 +57,12 @@ Bitte beachten Sie, dass der [OASIS CSAF-Standard](https://docs.oasis-open.org/c
 
 ### secret_key_path
 
-Der Wert von "secret_key_path" muss auf eine Datei verweisen, die für den BOMnipotent-Server erreichbar ist. Ein gängiger Wert ist:
+Der Wert von `secret_key_path` muss auf eine Datei verweisen, die für den BOMnipotent-Server erreichbar ist. Ein gängiger Wert ist:
 ```toml
 secret_key_path = "/etc/ssl/private/<Ihre-Domain>_private_key.key"
 ```
 
-> Wenn Ihr BOMnipotent-Server in einem Docker Container ausgeführt wird, möchten Sie vermutlich das Containerverzeichnis "/etc/ssl" an das gleichnamige Verzeichnis auf dem Host binden.
+> Wenn Ihr BOMnipotent-Server in einem Docker Container ausgeführt wird, möchten Sie vermutlich das Containerverzeichnis `/etc/ssl` an das gleichnamige Verzeichnis auf dem Host binden.
 
 Die Datei muss ein [ASCII-geschützter](https://openpgp.dev/book/armor.html) geheimer Schlüssel im [PEM-Format](https://de.wikipedia.org/wiki/Privacy_Enhanced_Mail) sein. Glücklicherweise ist dies das Format, in dem TLS Zertifikate üblicherweise ausgestellt werden.
 
@@ -77,7 +77,7 @@ MC4CAQAwBQYDK2VwBCIEIHru40FLuqgasPSWDuZhc5b2EhCGGcVC+j3DuAqiw0/m
 
 ### certificate_chain_path
 
-Ebenso muss der "certificate_chain_path" auf eine Datei verweisen, die durch BOMnipotent Server gelesen werden kann. Ein typischer Speicherort ist:
+Ebenso muss der `certificate_chain_path` auf eine Datei verweisen, die durch BOMnipotent Server gelesen werden kann. Ein typischer Speicherort ist:
 ```toml
 certificate_chain_path = "/etc/ssl/certs/<Ihre-Domain>-fullchain.crt"
 ```
@@ -111,6 +111,6 @@ SgRVZT4wBQYDK2VwA0EARYL+v9oDGjaSW5MhjjpQUFXnAVMFayaKFfsfbbkmTkv4
 -----END CERTIFICATE-----
 ```
 
-Das erste Zertifikat ("MIIB8j...") authentifiziert den Server, das zweite ("MIIBaz...") ist das der Stammzertifizierungsstelle.
+Das erste Zertifikat (`MIIB8j...`) authentifiziert den Server, das zweite (`MIIBaz...`) ist das der Stammzertifizierungsstelle.
 
 > Eine Zwischenzertifizierungsstelle gibt es hier nicht, da sie für die Tests nicht benötigt wird. In Ihrer Produktivumgebung mit echten Zertifikaten müssen Sie höchstwahrscheinlich ein Zwischenzertifikat in der Mitte einfügen.

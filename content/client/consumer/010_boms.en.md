@@ -15,7 +15,7 @@ Running the following command will list all BOMs accessible to you:
 
 BOMs with label {{<tlp-white>}} / {{<tlp-clear>}} are visible to everyone. In this example, your account has access to one BOM with label {{<tlp-amber>}}.
 
-The command accepts the optional filters "name" and "version":
+The command accepts the optional filters `name` and `version`:
 
 {{< example bom_filtered_list >}}
 
@@ -25,13 +25,13 @@ To create a local copy of all boms the server exposes to you, run:
 
 {{< example bom_download >}}
 
-This will store the BOMs in the provided folder ("./boms", in this example). It will create the folder structure if it does not already exist. The BOMs are stored in files following the naming scheme `{product name}_{product version}.cdx.json`.
+This will store the BOMs in the provided folder (`./boms`, in this example). It will create the folder structure if it does not already exist. The BOMs are stored in files following the naming scheme `{product name}_{product version}.cdx.json`.
 
 > To avoid inconsistent behaviour across operating systems, the name and version of the product are converted into lowercase, and most special characters are replaced by an underscore '_'. This means that, in principle, different products could lead to the same filename. In that case, BOMnipotent will display a warning instead of silently overwriting a file.
 
 The client also downloads several files containing a hash and the filename of the hashed file.
 
-If [OpenPGP]({{% relref "/server/configuration/optional/035_open-pgp" %}}) is configured on the server, the client furthermore downloads cryptographic signatures for the BOMs. They are saved in ".json.asc" files, and can for example be verified using [Sequoia-PGP]({{% relref "/integration/060_open-pgp" %}}).
+If [OpenPGP]({{% relref "/server/configuration/optional/035_open-pgp" %}}) is configured on the server, the client furthermore downloads cryptographic signatures for the BOMs. They are saved in `.json.asc` files, and can for example be verified using [Sequoia-PGP]({{% relref "/integration/060_open-pgp" %}}).
 
 {{< example tree_boms >}}
 
@@ -41,11 +41,11 @@ BOMnipotent **does not** automatically replace existing files, even if they have
 
 {{< example bom_download_warn >}}
 
-You can tell BOMnipotent that you really want this file overwritten by using the "overwrite" flag:
+You can tell BOMnipotent that you really want this file overwritten by using the `overwrite` flag:
 
 {{< example bom_download_overwrite >}}
 
-Analogously to the [list](#list) command, the download command accepts the filters "name" and "version", to only download a subset of BOMs:
+Analogously to the [list](#list) command, the download command accepts the filters `name` and `version`, to only download a subset of BOMs:
 
 {{< example bom_filtered_download >}}
 
@@ -67,7 +67,7 @@ This is especially useful if you want to use the contents of this BOM in a scrip
 
 ## Match
 
-To find out if the server hosts any CSAF documents that concern any component of your assets, you can call the "bom match" command and provide one or more paths to BOM documents. BOMnipotent then requests all accessible CSAF documents from the server and matches them against all components in all provided BOMs:
+To find out if the server hosts any CSAF documents that concern any component of your assets, you can call the `bom match` command and provide one or more paths to BOM documents. BOMnipotent then requests all accessible CSAF documents from the server and matches them against all components in all provided BOMs:
 
 {{< example "bom_match" "1.2.0" >}}
 
@@ -79,10 +79,10 @@ The CSAF standard makes several suggestions where the provider metadata should b
 
 {{< example "bom_match_metadata" "1.4.0" >}}
 
-This skips any further lookups, effectively ignoring the "--domain" argument.
+This skips any further lookups, effectively ignoring the `--domain` argument.
 
 ## Analyze
 
-Running the command "bom analyze" and providing it with one or more file paths to valid CycloneDX files displays the metadata of these BOMs:
+Running the command `bom analyze` and providing it with one or more file paths to valid CycloneDX files displays the metadata of these BOMs:
 
 {{< example "bom_analyze" "1.2.0" >}}

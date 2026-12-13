@@ -36,7 +36,7 @@ Thus, the client decides to trust the server and establish an encrypted connecti
 
 ## TLS Configuration
 
-Because BOMnipotent is secure-by-default, it requires you to make at least one statement about TLS encryption. The "tls" section of your [configuration file]({{% relref "/server/configuration/010_config-file" %}}) accepts the following fields:
+Because BOMnipotent is secure-by-default, it requires you to make at least one statement about TLS encryption. The `tls` section of your [configuration file]({{% relref "/server/configuration/010_config-file" %}}) accepts the following fields:
 
 ```toml
 [tls]
@@ -57,12 +57,12 @@ Please note that the [OASIS CSAF Standard](https://docs.oasis-open.org/csaf/csaf
 
 ### secret_key_path
 
-The value of "secret_key_path" needs to point to a file that is reachable for BOMnipotent server. One common value is:
+The value of `secret_key_path` needs to point to a file that is reachable for BOMnipotent server. One common value is:
 ```toml
 secret_key_path = "/etc/ssl/private/<yourdomain>_private_key.key"
 ```
 
-> If your BOMnipotent Server is running inside a docker container, you may want to bind mount the container directory "/etc/ssl" to the directory with the same name on the host.
+> If your BOMnipotent Server is running inside a docker container, you may want to bind mount the container directory `/etc/ssl` to the directory with the same name on the host.
 
 The file needs to be an [ASCII-armoured](https://openpgp.dev/book/armor.html) secret key in [PEM-Format](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail). Luckily, this is the format you typically receive when obtaining a TLS certificate.
 
@@ -77,7 +77,7 @@ MC4CAQAwBQYDK2VwBCIEIHru40FLuqgasPSWDuZhc5b2EhCGGcVC+j3DuAqiw0/m
 
 ### certificate_chain_path
 
-Likewise, the "certificate_chain_path" needs to point to a file reachable by BOMnipotent Server. A typical location is:
+Likewise, the `certificate_chain_path` needs to point to a file reachable by BOMnipotent Server. A typical location is:
 ```toml
 certificate_chain_path = "/etc/ssl/certs/<yourdomain>-fullchain.crt"
 ```
@@ -111,6 +111,6 @@ SgRVZT4wBQYDK2VwA0EARYL+v9oDGjaSW5MhjjpQUFXnAVMFayaKFfsfbbkmTkv4
 -----END CERTIFICATE-----
 ```
 
-The first certificate ("MIIB8j...") authenticates the server, the second one ("MIIBaz...") is that of the root CA.
+The first certificate (`MIIB8j...`) authenticates the server, the second one (`MIIBaz...`) is that of the root CA.
 
 > There is no intermediate certificate authority here because it is not required for the tests. In your productive environment with real certificates you will most likely need to add an intermediate certificate in the middle.

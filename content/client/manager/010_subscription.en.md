@@ -13,7 +13,7 @@ Commercial entities like companies can acquire a subscription on [bomnipotent.de
 
 Shortly after you have acquired a subscription, you will receive an email containing your subscription key.
 
-> Subscriptions can only be managed by a user with the "admin" role.
+> Subscriptions can only be managed by a user with the `admin` role.
 
 ## Activating
 

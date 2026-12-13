@@ -19,7 +19,7 @@ If you call this for the first time, it will create a new [key pair](https://en.
 
 > The secret key is more commonly called "private key", but the author believes that "secret" is a more apt description and reduces the chance to confuse it with the public key.
 
-The public key can, in principle, be shared with anyone. The "user request" call sends it to the BOMnipotent server. The secret key however should be treated like a password!
+The public key can, in principle, be shared with anyone. The `user request` call sends it to the BOMnipotent server. The secret key however should be treated like a password!
 
 Subsequent calls to BOMnipotent Client will reuse an existing key pair.
 

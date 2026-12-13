@@ -30,13 +30,13 @@ unknown field `starlight_throughput`, expected one of `allow_http`, `allow_tlp2`
 
 > Wenn beim Laden der Konfiguration während des Serverstarts ein Fehler auftritt, wird der Vorgang abgebrochen. Wenn die Konfiguration für einen bereits laufenden Server nicht neu geladen werden kann, bleibt die letzte gültige Konfiguration unverändert.
 
-Das offizielle [BOMnipotent Server-Docker-Image](https://hub.docker.com/r/wwhsoft/bomnipotent_server) sucht im Container unter dem Pfad "/etc/bomnipotent_server/configs/config.toml" nach der Konfigurationsdatei. Es wird empfohlen, den Containerpfad "/etc/bomnipotent_server/configs/" mit nur Leserechten an ein Verzeichnis Ihrer Wahl auf dem Hostcomputer zu binden.
+Das offizielle [BOMnipotent Server-Docker-Image](https://hub.docker.com/r/wwhsoft/bomnipotent_server) sucht im Container unter dem Pfad `/etc/bomnipotent_server/configs/config.toml` nach der Konfigurationsdatei. Es wird empfohlen, den Containerpfad `/etc/bomnipotent_server/configs/` mit nur Leserechten an ein Verzeichnis Ihrer Wahl auf dem Hostcomputer zu binden.
 
 > **Wichtig:** Damit das Hot Reloading funktioniert, muss Ihr Docker Volume an das **Verzeichnis** gebunden sein, in dem sich die Konfigurationsdatei befindet, **nicht an die Datei selbst**. Bei einer direkten Dateibindung empfängt BOMnipotent keine Dateiereignisse und kann die Konfiguration daher bei Änderungen nicht neu laden.
 
 ## Umgebungsvariablen
 
-In Ihren Konfigurationsdateien können Sie auf Umgebungsvariablen verweisen. Verwenden Sie dazu einfach `${<irgendeine-Umbgeunsvariable>}` irgendwo in der Datei, wobei "\<irgendeine-Umbgeunsvariable\>" durch den Namen der Variable ersetzt wird.
+In Ihren Konfigurationsdateien können Sie auf Umgebungsvariablen verweisen. Verwenden Sie dazu einfach `${<irgendeine-Umbgeunsvariable>}` irgendwo in der Datei, wobei `<irgendeine-Umbgeunsvariable>` durch den Namen der Variable ersetzt wird.
 
 Wenn Sie beispielsweise Folgendes angeben:
 {{< tabs >}}
@@ -73,6 +73,6 @@ db_url = "postgres://bomnipotent_user:${BOMNIPOTENT_DB_PW}@bomnipotent_db:5432/b
 
 > Sie würden dieses öffentlich verfügbare Beispielpasswort doch nicht wirklich verwenden, oder?
 
-BOMnipotent Server unterstützt das Lesen von Variablen aus einer .env Datei. Wenn sich eine Datei mit genau diesem Namen, ".env", neben Ihrer Konfigurationsdatei befindet, versucht der Server, sie auszuwerten, bevor die Konfiguration geladen wird.
+BOMnipotent Server unterstützt das Lesen von Variablen aus einer .env Datei. Wenn sich eine Datei mit genau diesem Namen, `.env`, neben Ihrer Konfigurationsdatei befindet, versucht der Server, sie auszuwerten, bevor die Konfiguration geladen wird.
 
-Das Ändern der .env-Datei während der Ausführung des BOMnipotent-Servers löst ein Hot Reloading und eine Neuauswertung sowohl der .env- als auch der Konfigurationsdatei aus. Da das Hot Reloading allerdings auf der Serialisierung der finalen Konfiguration basiert, und da Geheimnisse wie Passwörter als "***" serialisiert werden, löst das Ändern eines Geheimnisses *kein* Hot Reloading aus.
+Das Ändern der .env-Datei während der Ausführung des BOMnipotent-Servers löst ein Hot Reloading und eine Neuauswertung sowohl der .env- als auch der Konfigurationsdatei aus. Da das Hot Reloading allerdings auf der Serialisierung der finalen Konfiguration basiert, und da Geheimnisse wie Passwörter als `***` serialisiert werden, löst das Ändern eines Geheimnisses *kein* Hot Reloading aus.

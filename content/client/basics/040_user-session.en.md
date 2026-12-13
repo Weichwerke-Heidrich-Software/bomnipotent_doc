@@ -29,11 +29,11 @@ This can also be used to remove parameters, simply by not providing them:
 
 ## Status
 
-To print the current parameters of your session, call "session status". The output is in [TOML format](https://toml.io/en/) (which is also how it is stored on your filesystem):
+To print the current parameters of your session, call `session status`. The output is in [TOML format](https://toml.io/en/) (which is also how it is stored on your filesystem):
 
 {{< example session_status >}}
 
-If you prefer JSON, merely append the "json" option:
+If you prefer JSON, merely append the `json` option:
 
 {{< example session_status_json >}}
 
@@ -43,7 +43,7 @@ If you are not logged in, you get an informational log and an empty TOML/JSON ou
 
 {{< example session_status_not_logged_in_json >}}
 
-If you would like to use this command to programmatically check if session data exists, you can for example use the "raw" output mode to avoid the info trace, and check if the return value is empty:
+If you would like to use this command to programmatically check if session data exists, you can for example use the `raw` output mode to avoid the info trace, and check if the return value is empty:
 
 {{< tabs >}}
 {{% tab title="bash" %}}

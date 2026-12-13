@@ -44,7 +44,7 @@ Die meisten Felder erlauben Platzhalterzeichen '*', die alle Ergebnisse des jewe
 ```
 cpe:2.3:a:Weichwerke Heidrich Software:BOMnipotent:1.3.0:*:*:*:*:*:*:*
 ```
-Die wichtigsten Bestandteile der CPE sind "product" und "version", da diese von den meisten Algorithmen als Suchschlüssel für Sicherheitslücken verwendet werden.
+Die wichtigsten Bestandteile der CPE sind `product` und `version`, da diese von den meisten Algorithmen als Suchschlüssel für Sicherheitslücken verwendet werden.
 
 #### PURL
 
@@ -75,7 +75,7 @@ CycloneDX ist ein Schema für JSON- oder XML-Format. Es besteht im Wesentlichen 
 
 Ein wichtiger Aspekt ist, dass alle Abschnitte der Stückliste außer den Sicherheitslücken als *statische* Informationen gelten, während die Sicherheitslücken *dynamisch* sind: Die Komponentenstruktur einer bestimmten Produktversion ändert sich nicht, während Sicherheitslücken jederzeit nach der Veröffentlichung entdeckt werden können.
 
-> Aus diesem Grund lautet der Befehl von BOMnipotent zum Erstellen einer BOM ["upload"]({{% relref "/client/manager/doc-management/010_boms#hochladen" %}}), während der analoge Befehl für Sicherheitslücken ["update"]({{% relref "/client/manager/doc-management/020_vulnerabilities#aktualisieren" %}}) lautet.
+> Aus diesem Grund lautet der Befehl von BOMnipotent zum Erstellen einer BOM [`upload`]({{% relref "/client/manager/doc-management/010_boms#hochladen" %}}), während der analoge Befehl für Sicherheitslücken [`update`]({{% relref "/client/manager/doc-management/020_vulnerabilities#aktualisieren" %}}) lautet.
 
 ### Umfang
 
@@ -93,7 +93,7 @@ Syft ist ein Kommandozeilen-Tool zur Generierung einer Software Stückliste (SBO
 
 Das offizielle [Syft GitHub Repository](https://github.com/anchore/syft?tab=readme-ov-file#installation) enthält Installationsanweisungen. Die Installation ist über ein Shell-Skript oder verschiedene Paketmanager möglich.
 
-Auf manchen Linux-Systemen sollten Sie den Installationspfad (das letzte Argument des Shell-Befehls) auf "~/.local/bin" ändern, da für Änderungen an "/usr/local/bin" Root-Rechte erforderlich sind.
+Auf manchen Linux-Systemen sollten Sie den Installationspfad (das letzte Argument des Shell-Befehls) auf `~/.local/bin` ändern, da für Änderungen an `/usr/local/bin` Root-Rechte erforderlich sind.
 
 {{< example install_syft >}}
 

@@ -19,14 +19,14 @@ Zugängliche CSAF-Dokumente sind diejenigen, die entweder mit {{<tlp-white>}}/{{
 
 ### Filtern
 
-Der "csaf list" Befehl erlaubt eine große Anzahl an Filtern, um nur manche der CSAF Dokumente anzuzeigen:
+Der `csaf list` Befehl erlaubt eine große Anzahl an Filtern, um nur manche der CSAF Dokumente anzuzeigen:
 - *id*: Die ID eines CSAF Dokuments ist eindeutig, sodass dieser Filter höchstens ein Ergebnis liefern kann.
 - *filename*: Laut dem [OASIS Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#51-filename) erlauben CSAF IDs mehr Zeichen als deren Dateinamen. Aus diesem Grund ist der Dateiname eines CSAF Dokuments nicht zwingend eindeutig.
-- *before*: Zeigt nur CSAF Dokumente, deren initiales Veröffentlichungsdatum vor einem bestimmten Zeitpunkt liegen. Die Eingabe kann in den Formaten "YYYY", "YYYY-MM", "YYYY-MM-DD", "YYYY-MM-DD HH", "YYYY-MM-DD HH:MM" oder "YYYY-MM-DD HH:MM:SS" erfolgen. Falls die Eingabe weniger als auf die Sekunde genau ist, wird der *niedrigste* Wert angenommen. Dies bedeutet, dass "before 2025-08" nach Dokumenten filtert, die vor 2025-08-01 00:00:00 veröffentlicht wurden. Als Zeitzone wird UTC angenommen, es sei denn sie spezifizieren eine andere, indem Sie einen Offset (z.B. "+02:00") an den Input anfügen.
-- *after*: Zeigt nur CSAF Dokumente, deren initiales Veröffentlichungsdatum hinter einem bestimmten Zeitpunkt liegen. Falls die Eingabe weniger als auf die Sekunde genau ist, wie der *höchste* Wert angenommen. Dies bedeutet, dass "after 2025-08" nach Dokumenten filtert, die nach 2025-08-31 13:59:59 veröffentlicht wurden.
+- *before*: Zeigt nur CSAF Dokumente, deren initiales Veröffentlichungsdatum vor einem bestimmten Zeitpunkt liegen. Die Eingabe kann in den Formaten `YYYY`, `YYYY-MM`, `YYYY-MM-DD`, `YYYY-MM-DD HH`, `YYYY-MM-DD HH:MM` oder `YYYY-MM-DD HH:MM:SS` erfolgen. Falls die Eingabe weniger als auf die Sekunde genau ist, wird der *niedrigste* Wert angenommen. Dies bedeutet, dass `before 2025-08` nach Dokumenten filtert, die vor 2025-08-01 00:00:00 veröffentlicht wurden. Als Zeitzone wird UTC angenommen, es sei denn sie spezifizieren eine andere, indem Sie einen Offset (z.B. `+02:00`) an den Input anfügen.
+- *after*: Zeigt nur CSAF Dokumente, deren initiales Veröffentlichungsdatum hinter einem bestimmten Zeitpunkt liegen. Falls die Eingabe weniger als auf die Sekunde genau ist, wie der *höchste* Wert angenommen. Dies bedeutet, dass `after 2025-08` nach Dokumenten filtert, die nach 2025-08-31 13:59:59 veröffentlicht wurden.
 - *year*: Zeigt nur CSAF Dokumente, deren initiales Veröffentlichungsdatum in einem gegebenen Jahr liegen.
 - *status*: Filtert nach Dokumentenstatus. Der [OASIS standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#321127-document-property---tracking---status) listet alle erlaubten Werte.
-- *tlp*: Zeigt nur CSAF Dokumente mit einer gewissen [TLP](https://www.first.org/tlp/) Klassifizierung. Zusätzlich zu den TLP1 und TLP2 Labeln sind auch "default", "none", "unclassified" und "unlabeled" hier valide Eingaben (welche alle dasselbe meinen).
+- *tlp*: Zeigt nur CSAF Dokumente mit einer gewissen [TLP](https://www.first.org/tlp/) Klassifizierung. Zusätzlich zu den TLP1 und TLP2 Labeln sind auch `default`, `none`, `unclassified` und `unlabeled` hier valide Eingaben (welche alle dasselbe meinen).
 
 {{< example csaf_filtered_list >}}
 
@@ -38,7 +38,7 @@ Um alle für Sie zugänglichen CSAF-Dokumente lokal zu spiegeln, führen Sie den
 
 {{< example csaf_download >}}
 
-Dies speichert die CSAF-Dokumente im angegebenen Ordner ("/home/csaf"in diesem Beispiel). Falls der Ordner noch nicht existiert, wird die Verzeichnisstruktur automatisch erstellt. Die CSAF-Dokumente werden in Dateipfaden abgelegt, die dem Namensschema "{tlp}/{initial_release_year}/{csaf_id}.json".
+Dies speichert die CSAF-Dokumente im angegebenen Ordner ("/home/csaf"in diesem Beispiel). Falls der Ordner noch nicht existiert, wird die Verzeichnisstruktur automatisch erstellt. Die CSAF-Dokumente werden in Dateipfaden abgelegt, die dem Namensschema `{tlp}/{initial_release_year}/{csaf_id}.json`.
 
 Beginnend mit Version 1.3.0 kann hierfür ein beliebiger Server angegeben werden, welcher als [CSAF Provider](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#722-role-csaf-provider) agiert.
 
@@ -56,13 +56,13 @@ Der CSAF Standard macht mehrere Vorschläge, wo die Provider Metadata gehostet w
 
 {{< example "csaf_download_metadata" "1.4.0" >}}
 
-Damit werden jegliche weitere Suchen überschrieben, und das "--domain" Argument somit effektiv ignoriert.
+Damit werden jegliche weitere Suchen überschrieben, und das `--domain` Argument somit effektiv ignoriert.
 
 > Die Dateinamen der CSAF-Dokumente folgen einem vom [OASIS Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#51-filename) vorgegebenen Namensschema: Die IDs werden in Kleinbuchstaben umgewandelt, und die meisten Sonderzeichen werden durch einen Unterstrich '_' ersetzt. Das bedeutet, dass theoretisch verschiedene CSAF-Dokumente zum selben Dateipfad führen könnten. In einem solchen Fall zeigt BOMnipotent einen Fehler an, anstatt eine Datei stillschweigend zu überschreiben.
 
 Der Client lädt auch mehrere Dateien herunter, die ein Hash und den Dateinamen der gehashten Datei enthalten.
 
-Falls [OpenPGP]({{% relref "/server/configuration/optional/035_open-pgp" %}}) auf dem Server konfiguriert ist, lädt der Client weiterhin kryptografische Signaturen für die CSAF Dokumente herunter. Diese werden in ".json.asc" Dateien gespeichert, und können zum Beispiel mit [Sequoia-PGP]({{% relref "/integration/060_open-pgp" %}}) verifiziert werden.
+Falls [OpenPGP]({{% relref "/server/configuration/optional/035_open-pgp" %}}) auf dem Server konfiguriert ist, lädt der Client weiterhin kryptografische Signaturen für die CSAF Dokumente herunter. Diese werden in `.json.asc` Dateien gespeichert, und können zum Beispiel mit [Sequoia-PGP]({{% relref "/integration/060_open-pgp" %}}) verifiziert werden.
 
 {{< example tree_csaf >}}
 
@@ -76,7 +76,7 @@ BOMnipotent überschreibt existierende Dateien **nicht**, selbst falls sie sich 
 
 {{< example csaf_download_warn >}}
 
-Sie können BOMnipotent mitteilen, dass Sie die Datei wirklich gern überschrieben hätten, indem Sie die "overwrite" flag nutzen:
+Sie können BOMnipotent mitteilen, dass Sie die Datei wirklich gern überschrieben hätten, indem Sie die `overwrite` flag nutzen:
 
 {{< example csaf_download_overwrite >}}
 
@@ -98,13 +98,13 @@ Das ist besonders praktisch falls Sie den Inhalt des CSAF Dokuments in einem Skr
 
 ## Zuordnen
 
-Um Herauszufinden, ob der Server BOM Dokumente hostet, welche Komponenten enthalten, die von lokal verfügbaren Advisories betroffen sind, können Sie den "csaf match" Befehl ausführen und einen oder mehr Pfade zu CSAF Dokumenten übergeben. BOMnipotent erfragt daraufhin alle BOM Dokumente vom Server und vergleicht deren Komponenten mit allen übergebenen CSAF Dokumenten:
+Um Herauszufinden, ob der Server BOM Dokumente hostet, welche Komponenten enthalten, die von lokal verfügbaren Advisories betroffen sind, können Sie den `csaf match` Befehl ausführen und einen oder mehr Pfade zu CSAF Dokumenten übergeben. BOMnipotent erfragt daraufhin alle BOM Dokumente vom Server und vergleicht deren Komponenten mit allen übergebenen CSAF Dokumenten:
 
 {{< example "csaf_match" "1.2.0" >}}
 
 ## Analysieren
 
-Das Ausführen des Befehls "csaf analyze" mit einem oder mehreren Dateipfaden zu gültigen CSAF Dateien stellt die Metadaten dieser Dokumente tabellarisch dar:
+Das Ausführen des Befehls `csaf analyze` mit einem oder mehreren Dateipfaden zu gültigen CSAF Dateien stellt die Metadaten dieser Dokumente tabellarisch dar:
 
 {{< example "csaf_analyze" "1.2.0" >}}
 

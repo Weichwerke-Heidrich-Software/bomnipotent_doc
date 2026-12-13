@@ -15,7 +15,7 @@ The more current TLP v2.0 standard replaces {{<tlp-white>}} with {{<tlp-clear>}}
 
 > Documents hosted by BOMnipotent Server that are classified as {{<tlp-white>}} or {{<tlp-clear>}} are visible to **everyone**, be they admin, completely unauthenticated user or crawler bot!
 
-The "tlp" section of your configuration file may contain the following fields:
+The `tlp` section of your configuration file may contain the following fields:
 ```toml
 [tlp]
 allow_tlp2 = true # Default is false
@@ -26,7 +26,7 @@ default_tlp = "amber+strict" # Default is "red"
 
 The current [OASIS CSAF Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#32152-document-property---distribution---tlp) requires documents to be classified with TLP v1.0 labels. However, many companies would prefer to use the {{<tlp-amber-strict>}} classification from the TLP v2.0 standard for their documents. Furthermore, the TLP v2.0 standard [will become mandatory](https://github.com/oasis-tcs/csaf/pull/720) once the CSAF standard 2.1 is released.
 
-To be fully compliant with the CSAF standard, BOMnipotent does not allow TLP v2.0 labels by default. You can, however, set the field "allow_tlp2" to true in the "tlp" section of your config file:
+To be fully compliant with the CSAF standard, BOMnipotent does not allow TLP v2.0 labels by default. You can, however, set the field `allow_tlp2` to true in the `tlp` section of your config file:
 ```toml
 [tlp]
 allow_tlp2 = true
@@ -46,7 +46,7 @@ It is good practice to define a TLP classification that BOMnipotent can fall bac
 default_tlp = "amber"
 ```
 
-> The deserialisation gives you some leeway: It does not consider the casing, and the "TLP:" prefix is optional. The values "amber", "AMBER", "tlp:amber" and "TLP:AMBER" are all recognised as {{<tlp-amber>}}.
+> The deserialisation gives you some leeway: It does not consider the casing, and the `TLP:` prefix is optional. The values `amber`, `AMBER`, `tlp:amber` and `TLP:AMBER` are all recognised as {{<tlp-amber>}}.
 
 If you do not provide a default TLP label, and BOMnipotent encounters an unlabelled document, it will default to {{<tlp-red>}} and log a warning.
 

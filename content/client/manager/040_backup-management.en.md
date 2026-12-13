@@ -31,7 +31,7 @@ The resulting file is stored to the directory configured for the [periodic backu
 
 > Only users with the admin role can restore backups.
 
-If you need to reset your database to an earlier state, either because it has been corrupted or because you are recreating your server setup from scratch, you can use the "database-backup completely-restore" command:
+If you need to reset your database to an earlier state, either because it has been corrupted or because you are recreating your server setup from scratch, you can use the `database-backup completely-restore` command:
 
 {{< example "database_backup_restore" "1.4.0" >}}
 

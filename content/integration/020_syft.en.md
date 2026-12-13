@@ -75,7 +75,7 @@ CycloneDX is a scheme for either JSON or XML format. It mainly consists of up to
 
 An important aspect to consider is that every section of the BOM except for the vulnerabilities is considered *static* information, while the vulnerabilities are considered *dynamic*: The component structure of a specific product release does not change, while vulnerabilities may always be discovered after the release.
 
-> This is why BOMnipotent's command to create a BOM is called ["upload"]({{% relref "/client/manager/doc-management/010_boms#uploading" %}}), while the analogous command for vulnerabilities is called ["update"]({{% relref "/client/manager/doc-management/020_vulnerabilities#updating" %}}).
+> This is why BOMnipotent's command to create a BOM is called [`upload`]({{% relref "/client/manager/doc-management/010_boms#uploading" %}}), while the analogous command for vulnerabilities is called [`update`]({{% relref "/client/manager/doc-management/020_vulnerabilities#updating" %}}).
 
 ### Scope
 
@@ -93,7 +93,7 @@ Syft is a command line tool for generating an SBOM. Especially for software proj
 
 The official [Syft GitHub repo](https://github.com/anchore/syft?tab=readme-ov-file#installation) contains installation instructions. It is available via a shell script or via various package managers.
 
-On some linux systems you may want to change the install path (the very last argument to the shell command) to "~/.local/bin", because "/usr/local/bin" requires root permissions to modify.
+On some linux systems you may want to change the install path (the very last argument to the shell command) to `~/.local/bin`, because `/usr/local/bin` requires root permissions to modify.
 
 {{< example install_syft >}}
 

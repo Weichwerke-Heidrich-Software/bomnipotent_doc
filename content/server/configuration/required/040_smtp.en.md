@@ -28,11 +28,11 @@ The SMTP user is the email address you use when authenticating with your mail se
 
 The SMTP endpoint tells BOMnipotent where to send the data to. It can point directly to your mail server, or to an SMTP relay.
 
-If the endpoint begins with the "smtp://" marker, BOMnipotent Server will try to directly connect to that URL. This is typically what you want when connecting to a locally running relay. Otherwise, it will connect to an external relay.
+If the endpoint begins with the `smtp://` marker, BOMnipotent Server will try to directly connect to that URL. This is typically what you want when connecting to a locally running relay. Otherwise, it will connect to an external relay.
 
 #### Secret
 
-When directly communicating with your mail server, you have to authenticate. The secret will either be your password, or an API key if your mail provider offers one. In the example above, the secret is read from an environment variable called "SMTP_SECRET", which could for example come from a .env file.
+When directly communicating with your mail server, you have to authenticate. The secret will either be your password, or an API key if your mail provider offers one. In the example above, the secret is read from an environment variable called `SMTP_SECRET`, which could for example come from a .env file.
 
 A locally running SMTP relay does not necessarily require a password to accept mails, which is why this field is optional.
 

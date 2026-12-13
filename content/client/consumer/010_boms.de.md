@@ -16,7 +16,7 @@ Das Ausführen des folgenden Befehls listet alle für Sie zugänglichen BOMs auf
 
 BOMs mit der Klassifizierung {{<tlp-white>}} / {{<tlp-clear>}} sind für alle sichtbar. In diesem Beispiel hat Ihr Konto Zugriff auf eine BOM mit dem Label {{<tlp-amber>}}.
 
-Der Befehlt akzeptiert die optionalen Filter "name" und "version":
+Der Befehlt akzeptiert die optionalen Filter `name` und `version`:
 
 {{< example bom_filtered_list >}}
 
@@ -26,13 +26,13 @@ Um eine lokale Kopie aller BOMs zu erstellen, die der Server für Sie bereitstel
 
 {{< example bom_download >}}
 
-Dies speichert die BOMs im angegebenen Ordner ("./boms" in diesem Beispiel). Falls der Ordner noch nicht existiert, wird er automatisch erstellt. Die BOMs werden in Dateien gespeichert, die folgendem Namensschema folgen: `{Produktname}_{Produktversion}.cdx.json`.
+Dies speichert die BOMs im angegebenen Ordner (`./boms` in diesem Beispiel). Falls der Ordner noch nicht existiert, wird er automatisch erstellt. Die BOMs werden in Dateien gespeichert, die folgendem Namensschema folgen: `{Produktname}_{Produktversion}.cdx.json`.
 
 > Um inkonsistentes Verhalten zwischen verschiedenen Betriebssystemen zu vermeiden, werden der Name und die Version des Produkts in Kleinbuchstaben umgewandelt, und die meisten Sonderzeichen durch einen Unterstrich '_' ersetzt. Dadurch könnte es theoretisch vorkommen, dass verschiedene Produkte zum selben Dateinamen führen. In einem solchen Fall zeigt BOMnipotent eine Warnung an, anstatt die Datei stillschweigend zu überschreiben.
 
 Der Client lädt auch mehrere Dateien herunter, die ein Hash und den Dateinamen der gehashten Datei enthalten.
 
-Falls [OpenPGP]({{% relref "/server/configuration/optional/035_open-pgp" %}}) auf dem Server konfiguriert ist, lädt der Client weiterhin kryptografische Signaturen für die BOMs herunter. Diese werden in ".json.asc" Dateien gespeichert, und können zum Beispiel mit [Sequoia-PGP]({{% relref "/integration/060_open-pgp" %}}) verifiziert werden.
+Falls [OpenPGP]({{% relref "/server/configuration/optional/035_open-pgp" %}}) auf dem Server konfiguriert ist, lädt der Client weiterhin kryptografische Signaturen für die BOMs herunter. Diese werden in `.json.asc` Dateien gespeichert, und können zum Beispiel mit [Sequoia-PGP]({{% relref "/integration/060_open-pgp" %}}) verifiziert werden.
 
 {{< example tree_boms >}}
 
@@ -42,11 +42,11 @@ BOMnipotent überschreibt existierende Dateien **nicht**, selbst falls sie sich 
 
 {{< example bom_download_warn >}}
 
-Sie können BOMnipotent mitteilen, dass Sie die Datei wirklich gern überschrieben hätten, indem Sie die "overwrite" flag nutzen:
+Sie können BOMnipotent mitteilen, dass Sie die Datei wirklich gern überschrieben hätten, indem Sie die `overwrite` flag nutzen:
 
 {{< example bom_download_overwrite >}}
 
-Analog zum [list](#auflisten) Befehl akzeptiert der download Befehl die Filter "name" und "version", sodass nur ein Teil der BOMs heruntergeladen wird:
+Analog zum [list](#auflisten) Befehl akzeptiert der download Befehl die Filter `name` und `version`, sodass nur ein Teil der BOMs heruntergeladen wird:
 
 {{< example bom_filtered_download >}}
 
@@ -68,7 +68,7 @@ Das ist besonders praktisch falls Sie den Inhalt der BOM in einem Skript weiterv
 
 ## Zuordnen
 
-Um Herauszufinden, ob der Server CSAF Dokumente hostet, welche Komponenten in Ihren Assets betreffen, können Sie den "bom match" Befehl ausführen und einen oder mehr Pfade zu BOM Dokumenten übergeben. BOMnipotent erfragt daraufhin alle CSAF Dokumente vom Server und vergleicht diese mit allen Komponenten in allen übergebenen BOMs:
+Um Herauszufinden, ob der Server CSAF Dokumente hostet, welche Komponenten in Ihren Assets betreffen, können Sie den `bom match` Befehl ausführen und einen oder mehr Pfade zu BOM Dokumenten übergeben. BOMnipotent erfragt daraufhin alle CSAF Dokumente vom Server und vergleicht diese mit allen Komponenten in allen übergebenen BOMs:
 
 {{< example "bom_match" "1.2.0" >}}
 
@@ -80,10 +80,10 @@ Der CSAF Standard macht mehrere Vorschläge, wo die Provider Metadata gehostet w
 
 {{< example "bom_match_metadata" "1.4.0" >}}
 
-Damit werden jegliche weitere Suchen überschrieben, und das "--domain" Argument somit effektiv ignoriert.
+Damit werden jegliche weitere Suchen überschrieben, und das `--domain` Argument somit effektiv ignoriert.
 
 ## Analysieren
 
-Das Ausführen des Befehls "bom analyze" mit einem oder mehreren Dateipfaden zu gültigen CycloneDX Dateien stellt die Metadaten dieser BOMs tabellarisch dar:
+Das Ausführen des Befehls `bom analyze` mit einem oder mehreren Dateipfaden zu gültigen CycloneDX Dateien stellt die Metadaten dieser BOMs tabellarisch dar:
 
 {{< example "bom_analyze" "1.2.0" >}}

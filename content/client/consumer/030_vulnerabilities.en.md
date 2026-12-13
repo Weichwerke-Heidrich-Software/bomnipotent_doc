@@ -11,7 +11,7 @@ To display a list of known vulnerabilities accessible to you, call:
 
 {{< example vuln_list >}}
 
-For even more details, add the "--full" flag:
+For even more details, add the `--full` flag:
 
 {{< example "vuln_list_full" "1.5.0" >}}
 
@@ -53,6 +53,6 @@ The CSAF document is a crucial part of vulnerability handling, because it tells 
 
 ## Analyze
 
-Running the command "vulnerability analyze" and providing it with one or more file paths to valid CycloneDX files displays the (combined) vulnerabilities of these BOMs:
+Running the command `vulnerability analyze` and providing it with one or more file paths to valid CycloneDX files displays the (combined) vulnerabilities of these BOMs:
 
 {{< example "vuln_analyze" "1.2.0" >}}

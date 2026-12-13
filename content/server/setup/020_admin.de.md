@@ -52,6 +52,6 @@ Der Status eines temporären Administrators soll, nun ja, temporär sein. Der Se
 
 {{< example tmp_admin_warn >}}
 
-Aber nachdem Sie sich nun erfolgreich zum permanenten Admin gemacht haben, können und sollten Sie das Feld "tmp_admin" wieder aus der Konfigurationsdatei entfernen.
+Aber nachdem Sie sich nun erfolgreich zum permanenten Admin gemacht haben, können und sollten Sie das Feld `tmp_admin` wieder aus der Konfigurationsdatei entfernen.
 
 Sie sind nun bereit, [Ihr Abonnement zu aktivieren]({{% relref "/server/setup/030_subscription" %}}).

@@ -10,7 +10,7 @@ Wenn eine Anfrage für ein neues [Benutzerkonto]({{% relref "/client/basics/020_
 Dieser Schlüssel hat ein Ablaufdatum, nach dem er nicht mehr akzeptiert wird. Dieses können Sie sich anzeigen lassen:
 {{< example user_list >}}
 
-Standardmäßig ist der Schlüssel nach der Anforderung etwas mehr als ein Jahr lang gültig. Diese Zeit kann mit dem Parameter "expiration_period" konfiguriert werden, welche sich unter "[user]" befindet. Als Werte akzeptiert er einen Zeitraum im menschenlesbaren Format "\<Zahl\> \<Einheit\>", wobei "\<Einheit\>" die englische Zeitangabe "year", "month", "week", "day" oder deren Pluralvarianten sein kann.
+Standardmäßig ist der Schlüssel nach der Anforderung etwas mehr als ein Jahr lang gültig. Diese Zeit kann mit dem Parameter `expiration_period` konfiguriert werden, welche sich unter `[user]` befindet. Als Werte akzeptiert er einen Zeitraum im menschenlesbaren Format `<Zahl> <Einheit>`, wobei `<Einheit>` die englische Zeitangabe `year`, `month`, `week`, `day` oder deren Pluralvarianten sein kann.
 {{< tabs >}}
 {{% tab title="Default" %}}
 ```toml
@@ -44,7 +44,7 @@ expiration_period = "5 days"
 {{% /tab %}}
 {{< /tabs >}}
 
-> Falls Sie Ihre Benutzer wirklich hassen, können Sie auch "hours", "minutes", seconds", "ms", "us" oder "ns" als Einheit verwenden. BOMnipotent stellt nicht in Frage, wie realistisch Ihre Erwartungen sind.
+> Falls Sie Ihre Benutzer wirklich hassen, können Sie auch `hours`, `minutes`, `seconds`, `ms`, `us` oder `ns` als Einheit verwenden. BOMnipotent stellt nicht in Frage, wie realistisch Ihre Erwartungen sind.
 
 Das Ändern dieser Konfiguration **hat keine** Auswirkungen auf die Ablaufdaten bestehender Benutzer! Es beeinflusst nur, wie viel Zeit neu angeforderten Benutzern eingeräumt wird.
 
@@ -52,9 +52,9 @@ Nutzer müssen ihre [Schlüssel erneuern]({{% relref "/client/basics/080_account
 
 ## Löschzeitraum
 
-Um Ihre Datenbank sauber und Ihr System DSGVO-konform zu halten, werden Nutzer, die für mehr als 30 Tage abgelaufen sind, von der zyklischen Aufgabe ["remove_inactive_users"]({{% relref "/server/periodic-tasks/scheduled/020_remove-inactive-users" %}}) ganz aus der Datenbank entfernt.
+Um Ihre Datenbank sauber und Ihr System DSGVO-konform zu halten, werden Nutzer, die für mehr als 30 Tage abgelaufen sind, von der zyklischen Aufgabe [`remove_inactive_users`]({{% relref "/server/periodic-tasks/scheduled/020_remove-inactive-users" %}}) ganz aus der Datenbank entfernt.
 
-Dieser Zeitraum lässt sich über den "removal_period" Parameter anpassen, welcher ebenfalls unter "[user]" zu finden ist:
+Dieser Zeitraum lässt sich über den `removal_period` Parameter anpassen, welcher ebenfalls unter `[user]` zu finden ist:
 ```toml
 [user]
 removal_period = "5 days"

@@ -13,7 +13,7 @@ Jeder Schlüssel [läuft]({{% relref "/server/configuration/optional/040_user-ex
 
 Ab Version 2.1.0 akzeptiert BOMnipotent Server eine Anfrage für einen Nutzernamen, der bereits Schlüssel hat, nur dann, wenn sie mit einem Schlüssel desselben Nutzernamens signiert ist. Dieser Schlüssel muss genehmigt und darf nicht abgelaufen sein. Er "bürgt" für den neuen Schlüssel. So wird sichergestellt, dass niemand anderes seinen Schlüssel zu Ihrem Konto hinzufügen und damit Ihre Rollen erhalten kann.
 
-BOMnipotent Client signiert automatisch jede Anfrage, sofern Nutzername und geheimer Schlüssel bekannt sind, entweder über eine [Nutzersession]({{% relref "/client/basics/040_user-session" %}}) oder über die globalen Optionen "user" und "secret-key". Das Erneuern eines Schlüssels funktioniert daher so:
+BOMnipotent Client signiert automatisch jede Anfrage, sofern Nutzername und geheimer Schlüssel bekannt sind, entweder über eine [Nutzersession]({{% relref "/client/basics/040_user-session" %}}) oder über die globalen Optionen `user` und `secret-key`. Das Erneuern eines Schlüssels funktioniert daher so:
 
 1. Während Sie noch mit Ihrem alten, gültigen Schlüssel eingeloggt sind, beantragen Sie einen neuen Schlüssel für **denselben** Nutzernamen. Geben Sie als positionelles Argument einen Pfad an, an dem noch kein Schlüssel existiert. BOMnipotent Client generiert dann ein neues Schlüsselpaar und [speichert es dort]({{% relref "/client/basics/020_account-creation#schlüssel-an-beliebiger-stelle-speichern" %}}):
 
@@ -37,11 +37,11 @@ BOMnipotent Client signiert automatisch jede Anfrage, sofern Nutzername und gehe
 
 Pro Nutzername kann immer nur ein Schlüssel gleichzeitig ausstehend (beantragt oder verifiziert) sein.
 
-Der neue Schlüssel muss denselben Nutzertyp haben wie der Schlüssel, der für ihn bürgt: Ein menschlicher Nutzer kann nicht zu einem Roboternutzer erneuern, und umgekehrt. Der Server beantwortet eine solche Anfrage mit "422 Unprocessable Entity".
+Der neue Schlüssel muss denselben Nutzertyp haben wie der Schlüssel, der für ihn bürgt: Ein menschlicher Nutzer kann nicht zu einem Roboternutzer erneuern, und umgekehrt. Der Server beantwortet eine solche Anfrage mit `422 Unprocessable Entity`.
 
 ## Abgelaufene oder verlorene Schlüssel
 
-Wenn Sie eine Anfrage für einen existierenden Nutzernamen ohne Signatur schicken, oder signiert mit einem Schlüssel, der abgelaufen, widerrufen, nicht genehmigt ist oder einem anderen Nutzer gehört, lehnt der Server sie mit "409 Conflict" ab:
+Wenn Sie eine Anfrage für einen existierenden Nutzernamen ohne Signatur schicken, oder signiert mit einem Schlüssel, der abgelaufen, widerrufen, nicht genehmigt ist oder einem anderen Nutzer gehört, lehnt der Server sie mit `409 Conflict` ab:
 
 ```
 The username 'user@example.com' is already taken. To add a key to this user, sign the request with a valid key of this user. Whoever has lost access to all keys of this user must ask a user manager to remove the user, and then request it again.
@@ -57,15 +57,15 @@ Abgelaufene und widerrufene Schlüssel können niemals für einen neuen Schlüss
 
 In einer idealen Welt würde ein Schlüssel, der mit einem Nutzerkonto verknüpft ist, genutzt werden, bis er abläuft. Es kann jedoch durch ein Missgeschick passieren, dass der Schlüssel kompromittiert wird. In diesem Fall muss er widerrufen werden.
 
-Um einen Schlüssel zu widerrufen, benutzen Sie den "user revoke key" Befehl:
+Um einen Schlüssel zu widerrufen, benutzen Sie den `user revoke key` Befehl:
 
 {{< example "user_revoke_key" "1.3.0" >}}
 
-Dies setzt den Status des aktuell genutzten Schlüssels auf "REVOKED". Er kann nicht weiter genutzt werden.
+Dies setzt den Status des aktuell genutzten Schlüssels auf `REVOKED`. Er kann nicht weiter genutzt werden.
 
 {{< example "whoami_revoked_key" "1.3.0" >}}
 
-Ab Version 2.1.0 widerruft das Widerrufen eines Schlüssels auch rekursiv alle Schlüssel, für die er [gebürgt](#schlüssel-erneuern) hat. Das gilt sowohl, wenn Sie Ihren eigenen Schlüssel widerrufen, als auch, wenn ein Nutzermanager seinen Status auf "REVOKED" setzt. Die Antwort listet dann die zusätzlich widerrufenen Fingerabdrücke auf ("Also revoked the keys it had vouched for: ..."). Ein widerrufener Schlüssel gilt als kompromittiert. Dies verhindert also, dass ein Dieb auf seinen eigenen Schlüssel erneuert, um den Widerruf zu überstehen.
+Ab Version 2.1.0 widerruft das Widerrufen eines Schlüssels auch rekursiv alle Schlüssel, für die er [gebürgt](#schlüssel-erneuern) hat. Das gilt sowohl, wenn Sie Ihren eigenen Schlüssel widerrufen, als auch, wenn ein Nutzermanager seinen Status auf `REVOKED` setzt. Die Antwort listet dann die zusätzlich widerrufenen Fingerabdrücke auf (`Also revoked the keys it had vouched for: ...`). Ein widerrufener Schlüssel gilt als kompromittiert. Dies verhindert also, dass ein Dieb auf seinen eigenen Schlüssel erneuert, um den Widerruf zu überstehen.
 
 > [!WARNING]
 > Widerrufen Sie folglich nicht Ihren alten Schlüssel, nachdem Sie ihn erneuert haben, denn dies widerruft auch Ihren neuen Schlüssel. Lassen Sie den alten Schlüssel stattdessen ablaufen.

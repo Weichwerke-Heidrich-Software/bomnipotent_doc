@@ -17,13 +17,13 @@ Your customers are typically associated with one or more of your products. They 
 
 ### PRODUCT_ACCESS
 
-A permission with the value "PRODUCT_ACCESS(\<PRODUCT\>)" grants read permissions to any document associated with "\<PRODUCT\>". This includes any BOM for that product, any vulnerabilities associated with these BOMs, and any CSAF documents covering this product.
+A permission with the value `PRODUCT_ACCESS(<PRODUCT>)` grants read permissions to any document associated with `<PRODUCT>`. This includes any BOM for that product, any vulnerabilities associated with these BOMs, and any CSAF documents covering this product.
 
-For example, a role with the "PRODUCT_ACCESS(BOMnipotent)" could view (and only view) all documents associated with BOMnipotent.
+For example, a role with the `PRODUCT_ACCESS(BOMnipotent)` could view (and only view) all documents associated with BOMnipotent.
 
-It is possible to use the asterisk operator "\*" to glob product names. In that case, the asterisk matches an arbitrary number of symbols. For example, the permission "PRODUCT_ACCESS(BOM\*ent)" would match "BOMnipotent" as well as the (fictional) products "BOMent" and "BOM-burárum-ent", but not "BOMtastic" (because the latter does not end on "ent").
+It is possible to use the asterisk operator `*` to glob product names. In that case, the asterisk matches an arbitrary number of symbols. For example, the permission `PRODUCT_ACCESS(BOM*ent)` would match `BOMnipotent` as well as the (fictional) products `BOMent` and `BOM-burárum-ent`, but not `BOMtastic` (because the latter does not end on `ent`).
 
-Consequently, "PRODUCT_ACCESS(\*)" allows the viewing of all documents.
+Consequently, `PRODUCT_ACCESS(*)` allows the viewing of all documents.
 
 ## Manager Permissions
 
@@ -51,7 +51,7 @@ This permission is required to [approve, deny or view]({{% relref "/client/manag
 
 ## Special Admin permissions
 
-BOMnipotent knows one hardcoded special role called "admin". This role always has all permissions that can be given to users. Additionally, there are some tasks that can only be done by a user with the admin role:
+BOMnipotent knows one hardcoded special role called `admin`. This role always has all permissions that can be given to users. Additionally, there are some tasks that can only be done by a user with the admin role:
 - Only admins can [give or remove]({{% relref "/client/manager/access-management/040_role-assignment" %}}) the admin role to or from other users. A special [tmp admin mechanism]({{% relref "/server/setup/020_admin" %}}) exists to create the first admin for a freshly created BOMnipotent Server.
 - Only admins can [(de)activate the subscription key]({{% relref "/client/manager/010_subscription" %}}) for a BOMnipotent Server instances.
 - Only admins can create and restore [database backups]({{% relref "/client/manager/040_backup-management" %}}).

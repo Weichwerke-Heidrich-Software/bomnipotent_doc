@@ -15,7 +15,7 @@ Der aktuellere TLP v2.0-Standard ersetzt {{<tlp-white>}} durch {{<tlp-clear>}} u
 
 > Von BOMnipotent Server gehostete Dokumente, die als {{<tlp-white>}} oder {{<tlp-clear>}} klassifiziert sind, sind für **jeden** sichtbar, egal ob Administrator, völlig unauthentifizierter Benutzer oder Crawler-Bot!
 
-Der Abschnitt "tlp" Ihrer Konfigurationsdatei kann die folgenden Felder enthalten:
+Der Abschnitt `tlp` Ihrer Konfigurationsdatei kann die folgenden Felder enthalten:
 ```toml
 [tlp]
 allow_tlp2 = true # Der Default ist false
@@ -26,7 +26,7 @@ default_tlp = "amber+strict" # Der Default ist "red"
 
 Der aktuelle [OASIS CSAF-Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#32152-document-property---distribution---tlp) erfordert, dass Dokumente mit einem TLP v1.0 Label klassifiziert werden. Viele Unternehmen würden jedoch lieber die {{<tlp-amber-strict>}} Klassifizierung aus dem TLP v2.0 Standard für ihre Dokumente verwenden. Darüber hinaus wird der TLP v2.0-Standard [verbindlich](https://github.com/oasis-tcs/csaf/pull/720), sobald der CSAF-Standard 2.1 veröffentlicht wird.
 
-Um vollständig mit dem CSAF-Standard kompatibel zu sein, lässt BOMnipotent standardmäßig keine TLP v2.0 Beschriftungen zu. Sie können jedoch das Feld "allow_tlp2" im Abschnitt "tlp" Ihrer Konfigurationsdatei auf "true" setzen:
+Um vollständig mit dem CSAF-Standard kompatibel zu sein, lässt BOMnipotent standardmäßig keine TLP v2.0 Beschriftungen zu. Sie können jedoch das Feld `allow_tlp2` im Abschnitt `tlp` Ihrer Konfigurationsdatei auf `true` setzen:
 ```toml
 [tlp]
 allow_tlp2 = true
@@ -46,7 +46,7 @@ Es empfiehlt sich, eine TLP-Klassifizierung zu definieren, auf die BOMnipotent f
 default_tlp = "amber"
 ```
 
-> Die Deserialisierung gibt Ihnen etwas Spielraum: Sie berücksichtigt die Groß-/Kleinschreibung nicht und das Präfix "TLP:" ist optional. Die Werte "amber", "AMBER", "tlp:amber" und "TLP:AMBER" werden alle als {{<tlp-amber>}} erkannt.
+> Die Deserialisierung gibt Ihnen etwas Spielraum: Sie berücksichtigt die Groß-/Kleinschreibung nicht und das Präfix `TLP:` ist optional. Die Werte `amber`, `AMBER`, `tlp:amber` und `TLP:AMBER` werden alle als {{<tlp-amber>}} erkannt.
 
 Wenn Sie kein Standard-TLP-Label angeben und BOMnipotent auf ein unbeschriftetes Dokument stößt, wird standardmäßig {{<tlp-red>}} verwendet und eine Warnung ausgegeben.
 

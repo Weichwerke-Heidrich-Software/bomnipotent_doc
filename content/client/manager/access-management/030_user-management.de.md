@@ -21,7 +21,7 @@ Um alle Benutzer in Ihrer Datenbank aufzulisten, rufen Sie
 
 So können Sie die E-Mail-Adressen und die Status der Benutzer einsehen.
 
-> Ein Benutzer ohne den Status "APPROVED" hat keine besonderen Berechtigungen, unabhängig von zugewiesenen Rollen.
+> Ein Benutzer ohne den Status `APPROVED` hat keine besonderen Berechtigungen, unabhängig von zugewiesenen Rollen.
 
 Jedem Benutzer ist außerdem ein Ablaufdatum zugeordnet. Ab diesem Zeitpunkt wird der öffentliche Schlüssel ungültig und muss erneuert werden. Die Gültigkeitsdauer eines Schlüssels kann in der Serverkonfiguration [frei konfiguriert]({{% relref "/server/configuration/optional/040_user-expiration-period" %}}) werden.
 
@@ -29,7 +29,7 @@ Die Liste der Nutzer kann nach Nutzername oder Genehmigungsstatus gefiltert werd
 
 {{< example user_filtered_list >}}
 
-Das "true" Argument für den "expired" Filter ist optional:
+Das `true` Argument für den `expired` Filter ist optional:
 
 {{< example user_list_expired >}}
 
@@ -47,7 +47,7 @@ Falls der Nutzer noch nicht bestätigt hat, Zugriff auf die Email Adresse zu hab
 
 Ein Nutzername kann mehrere Schlüssel haben, und jeder genehmigte Schlüssel erhält alle Rollen dieses Nutzernamens. Wenn ein Nutzer [seinen Schlüssel erneuert]({{% relref "/client/basics/080_account-management#schlüssel-erneuern" %}}), erscheint der neue Schlüssel als weiterer ausstehender Schlüssel desselben Nutzernamens, und muss wie jede andere Anfrage genehmigt werden. Hat der Nutzername mehr als einen Schlüssel, können Sie den zu genehmigenden mit der 'key-fingerprint' Option auswählen.
 
-Ab Version 2.1.0 akzeptiert der Server eine solche Anfrage nur, wenn sie mit einem genehmigten und nicht abgelaufenen Schlüssel desselben Nutzers signiert wurde. Dieser Schlüssel bürgt für den neuen. Wenn Sie den neuen Schlüssel genehmigen, prüft der Server erneut, ob der bürgende Schlüssel noch genehmigt, nicht abgelaufen und vom selben Nutzertyp (Mensch oder Roboter) ist. Ist der bürgende Schlüssel inzwischen abgelaufen oder wurde er widerrufen, schlägt die Genehmigung mit "409 Conflict" fehl. In diesem Fall muss der Nutzer den Schritten für [abgelaufene oder verlorene Schlüssel]({{% relref "/client/basics/080_account-management#abgelaufene-oder-verlorene-schlüssel" %}}) folgen.
+Ab Version 2.1.0 akzeptiert der Server eine solche Anfrage nur, wenn sie mit einem genehmigten und nicht abgelaufenen Schlüssel desselben Nutzers signiert wurde. Dieser Schlüssel bürgt für den neuen. Wenn Sie den neuen Schlüssel genehmigen, prüft der Server erneut, ob der bürgende Schlüssel noch genehmigt, nicht abgelaufen und vom selben Nutzertyp (Mensch oder Roboter) ist. Ist der bürgende Schlüssel inzwischen abgelaufen oder wurde er widerrufen, schlägt die Genehmigung mit `409 Conflict` fehl. In diesem Fall muss der Nutzer den Schritten für [abgelaufene oder verlorene Schlüssel]({{% relref "/client/basics/080_account-management#abgelaufene-oder-verlorene-schlüssel" %}}) folgen.
 
 Analog dazu können Sie diesem Benutzer stattdessen keinen Zugriff gewähren:
 
@@ -59,7 +59,7 @@ Im Gegensatz zum Genehmigen ist es dieser Aktion egal, welchen Status das Konto 
 
 Ein Nutzer, dessen vorherige Anfrage für einen Nutzeraccount abgelehnt wurde, kann keine weiteren Nutzeraccounts anfragen, es sei denn, die Anfrage ist eine Erneuerung, die mit einem anderen, noch gültigen Schlüssel desselben Nutzers signiert ist.
 
-> Ab Version 2.1.0 widerruft das Setzen eines Schlüssels auf "REVOKED" rekursiv auch alle Schlüssel, für die er gebürgt hat. Siehe [Schlüssel widerrufen]({{% relref "/client/basics/080_account-management#schlüssel-widerrufen" %}}).
+> Ab Version 2.1.0 widerruft das Setzen eines Schlüssels auf `REVOKED` rekursiv auch alle Schlüssel, für die er gebürgt hat. Siehe [Schlüssel widerrufen]({{% relref "/client/basics/080_account-management#schlüssel-widerrufen" %}}).
 
 ## Entfernen
 

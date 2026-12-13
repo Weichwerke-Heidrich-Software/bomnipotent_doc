@@ -13,7 +13,7 @@ Gewerbliche Unternehmen wie Firmen können ein Abonnement auf [bomnipotent.de](h
 
 Kurz nach Abschluss Ihres Abonnements erhalten Sie eine E-Mail mit Ihrem Abonnementschlüssel.
 
-> Abonnements können nur von Benutzern mit der Rolle "Administrator" verwaltet werden.
+> Abonnements können nur von Benutzern mit der Rolle `admin` verwaltet werden.
 
 ## Aktivieren
 

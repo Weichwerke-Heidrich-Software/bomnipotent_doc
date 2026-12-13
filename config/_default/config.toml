@@ -20,6 +20,7 @@ author.name = 'Weichwerke Heidrich Software'
 author.emailname = 'info@wwh-soft.com'
 collapsibleMenu = true # Display icon next to expandable menu items
 disableExplicitIndexURLs = true
+disableInlineCopyToClipBoard = true # No copy button for inline code
 themeVariantAuto = ['wwh-light', 'wwh-dark']
 titleSeparator = '|'
 

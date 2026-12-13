@@ -26,7 +26,7 @@ CSAF Dokumente werden durch ihren, nun ja, Identifikator identifiziert, welcher 
 
 {{< example csaf_upload_err_on_existing >}}
 
-Sie können dieses Verhalten mit der "on-existing" Option überschreiben, und BOMnipotent anweisen, Dokumente im Konfliktfall entweder zu überspringen oder zu ersetzen:
+Sie können dieses Verhalten mit der `on-existing` Option überschreiben, und BOMnipotent anweisen, Dokumente im Konfliktfall entweder zu überspringen oder zu ersetzen:
 
 {{< example csaf_upload_skip_existing >}}
 

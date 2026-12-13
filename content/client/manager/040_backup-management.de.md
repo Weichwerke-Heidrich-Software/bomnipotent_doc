@@ -31,7 +31,7 @@ Die resultierende Datei wird in dem Ordner gespeichert, welcher für die [zyklis
 
 > Nur Nutzer mit der Administrator Rolle können Sicherungen wiederherstellen.
 
-Falls Sie Ihre Datenbank auf einen früheren Zustand zurücksetzen müssen, entweder weil sie korrumpiert wurde oder weil Sie Ihre Server Setup komplett neu aufsetzen, dann können Sie dazu den "database-backup completely-restore" Befehl nutzen:
+Falls Sie Ihre Datenbank auf einen früheren Zustand zurücksetzen müssen, entweder weil sie korrumpiert wurde oder weil Sie Ihre Server Setup komplett neu aufsetzen, dann können Sie dazu den `database-backup completely-restore` Befehl nutzen:
 
 {{< example "database_backup_restore" "1.4.0" >}}
 

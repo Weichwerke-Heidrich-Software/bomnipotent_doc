@@ -13,7 +13,7 @@ Each key [expires]({{% relref "/server/configuration/optional/040_user-expiratio
 
 Starting with version 2.1.0, BOMnipotent Server only accepts a request for a username that already has keys if the request is signed by a key of that same username. That key has to be approved and not yet expired. It "vouches" for the new key. This makes sure that nobody else can add their key to your account and thus obtain your roles.
 
-BOMnipotent Client automatically signs every request if a username and secret key are known, either via a [user session]({{% relref "/client/basics/040_user-session" %}}) or via the global "user" and "secret-key" options. Renewing a key thus works like this:
+BOMnipotent Client automatically signs every request if a username and secret key are known, either via a [user session]({{% relref "/client/basics/040_user-session" %}}) or via the global `user` and `secret-key` options. Renewing a key thus works like this:
 
 1. While still logged in with your old, valid key, request a new key for the **same** username. As positional argument, provide a path where no key exists yet. BOMnipotent Client then generates a new key pair and [stores it there]({{% relref "/client/basics/020_account-creation#storing-keys-at-custom-location" %}}):
 
@@ -37,11 +37,11 @@ BOMnipotent Client automatically signs every request if a username and secret ke
 
 Only one key per username can be pending (requested or verified) at a time.
 
-The new key must have the same user type as the key vouching for it: A human user cannot renew into a robot user or vice versa. The server answers such a request with "422 Unprocessable Entity".
+The new key must have the same user type as the key vouching for it: A human user cannot renew into a robot user or vice versa. The server answers such a request with `422 Unprocessable Entity`.
 
 ## Expired or lost Keys
 
-If you send a request for an existing username without a signature, or signed with a key that is expired, revoked, not approved, or belongs to a different user, the server rejects it with "409 Conflict":
+If you send a request for an existing username without a signature, or signed with a key that is expired, revoked, not approved, or belongs to a different user, the server rejects it with `409 Conflict`:
 
 ```
 The username 'user@example.com' is already taken. To add a key to this user, sign the request with a valid key of this user. Whoever has lost access to all keys of this user must ask a user manager to remove the user, and then request it again.
@@ -57,15 +57,15 @@ Expired and revoked keys can never vouch for a new key. If all your keys have ex
 
 In an ideal world, the key associated with a user account is used until it expires. However, by some mishap, the secret key might get compromised. It then needs to be revoked.
 
-To revoke a key, call the "user revoke key" command:
+To revoke a key, call the `user revoke key` command:
 
 {{< example "user_revoke_key" "1.3.0" >}}
 
-This sets the status of the key currently to "REVOKED". It can no longer be used.
+This sets the status of the key currently to `REVOKED`. It can no longer be used.
 
 {{< example "whoami_revoked_key" "1.3.0" >}}
 
-Starting with version 2.1.0, revoking a key also revokes every key it has [vouched for](#renewing-keys), recursively. This applies both when you revoke your own key, and when a user manager sets its status to "REVOKED". The response then lists the additionally revoked fingerprints ("Also revoked the keys it had vouched for: ..."). A revoked key is considered compromised, so this prevents a thief from renewing to their own key in order to survive the revocation.
+Starting with version 2.1.0, revoking a key also revokes every key it has [vouched for](#renewing-keys), recursively. This applies both when you revoke your own key, and when a user manager sets its status to `REVOKED`. The response then lists the additionally revoked fingerprints (`Also revoked the keys it had vouched for: ...`). A revoked key is considered compromised, so this prevents a thief from renewing to their own key in order to survive the revocation.
 
 > [!WARNING]
 > Consequently, do not revoke your old key after having renewed it, because this also revokes your new key. Let the old key expire instead.

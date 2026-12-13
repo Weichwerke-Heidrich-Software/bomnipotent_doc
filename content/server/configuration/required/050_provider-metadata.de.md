@@ -5,7 +5,7 @@ weight = 50
 description = "Erfahren Sie, wie Sie CSAF-Provider-Metadaten gemäß OASIS-Standard mit BOMnipotent einfach generieren oder bereitstellen können."
 +++
 
-Der [OASIS-Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#717-requirement-7-provider-metadatajson) erfordert, dass Anbieter von CSAF-Dokumenten eine "provider-metadata.json" anbieten, die einem [bestimmten Schema](https://docs.oasis-open.org/csaf/csaf/v2.0/provider_json_schema.json) folgen muss.
+Der [OASIS-Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#717-requirement-7-provider-metadatajson) erfordert, dass Anbieter von CSAF-Dokumenten eine `provider-metadata.json` anbieten, die einem [bestimmten Schema](https://docs.oasis-open.org/csaf/csaf/v2.0/provider_json_schema.json) folgen muss.
 
 BOMnipotent ist bestrebt, die Erfüllung dieser Anforderung so einfach wie möglich zu machen. Sie können entweder die Datei aus einigen wenigen Eingaben [generieren](#daten-generieren) oder eine Datei [bereitstellen](#dateipfad-angeben), welche BOMnipotent laden kann.
 
@@ -31,25 +31,25 @@ In diesem Feld müssen Sie den Namen Ihres Unternehmens, Ihrer Organisation oder
 
 #### Namespace
 
-Während das Feld "name" in erster Linie für Menschen gedacht ist, wird der "namespace" von Maschinen verwendet, um Ihre Organisation in verschiedenen Sicherheitsdokumenten zu identifizieren. Er muss im URI-Format vorliegen, einschließlich Protokoll, Domäne und Top-Level-Domäne. Da er sich auf Ihre gesamte Organisation bezieht, sollte er keine Subdomäne enthalten.
+Während das Feld `name` in erster Linie für Menschen gedacht ist, wird der `namespace` von Maschinen verwendet, um Ihre Organisation in verschiedenen Sicherheitsdokumenten zu identifizieren. Er muss im URI-Format vorliegen, einschließlich Protokoll, Domäne und Top-Level-Domäne. Da er sich auf Ihre gesamte Organisation bezieht, sollte er keine Subdomäne enthalten.
 
-> Das ist, was das Feld "provider_metadata.publisher.namespace" von der Konfiguration ["domain"]({{% relref "/server/configuration/required/020_domain" %}}) unterscheidet: Letztere verweist auf Ihre Instanz von BOMnipotent Server, während Erstere viel allgemeiner ist.
+> Das ist, was das Feld `provider_metadata.publisher.namespace` von der Konfiguration [`domain`]({{% relref "/server/configuration/required/020_domain" %}}) unterscheidet: Letztere verweist auf Ihre Instanz von BOMnipotent Server, während Erstere viel allgemeiner ist.
 
 #### Kategorie
 
-Die Herausgeberkategorie ist eine maschinenlesbare Klassifizierung Ihrer Organisation. Gemäß dem [CSAF-Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#32181-document-property---publisher---category) sind in den Herausgeberkategorien die Werte "coordinator", "discoverer", "other", "translator", "user" oder "vendor" zulässig. Als Benutzer von BOMnipotent Server sind Sie höchstwahrscheinlich ein "vendor", also ein Entwickler oder Weiterverkäufer von Produkten oder Dienstleistungen.
+Die Herausgeberkategorie ist eine maschinenlesbare Klassifizierung Ihrer Organisation. Gemäß dem [CSAF-Standard](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#32181-document-property---publisher---category) sind in den Herausgeberkategorien die Werte `coordinator`, `discoverer`, `other`, `translator`, `user` oder `vendor` zulässig. Als Benutzer von BOMnipotent Server sind Sie höchstwahrscheinlich ein `vendor`, also ein Entwickler oder Weiterverkäufer von Produkten oder Dienstleistungen.
 
 #### Issuing Authority / Ausstellerinformation
 
-Das optionale Feld "issuing_authority" kann verwendet werden, um Ihre Verbindung zu den gehosteten Dokumenten zu verdeutlichen. Sind Sie der Entwickler? Sind Sie ein Händler? Die Eingabe ist in freier Form.
+Das optionale Feld `issuing_authority` kann verwendet werden, um Ihre Verbindung zu den gehosteten Dokumenten zu verdeutlichen. Sind Sie der Entwickler? Sind Sie ein Händler? Die Eingabe ist in freier Form.
 
 #### Kontaktdaten
 
-In dem optionalen Feld "contact_details" können Sie Kontaktdaten für allgemeine oder Sicherheitsanfragen angeben. Die Eingabe ist in freier Form.
+In dem optionalen Feld `contact_details` können Sie Kontaktdaten für allgemeine oder Sicherheitsanfragen angeben. Die Eingabe ist in freier Form.
 
 ### Generiertes Dokument
 
-Sobald Sie die Daten bereitgestellt und den Server gestartet haben, wird das generierte Dokument unter "\<Ihre-Domain\>/.well-known/csaf/provider-metadata.json" gehostet. Sie können [hier](https://bomnipotent.wwh-soft.com/.well-known/csaf/provider-metadata.json) ein Live-Beispiel und hier ein statisches Beispiel sehen:
+Sobald Sie die Daten bereitgestellt und den Server gestartet haben, wird das generierte Dokument unter `<Ihre-Domain>/.well-known/csaf/provider-metadata.json` gehostet. Sie können [hier](https://bomnipotent.wwh-soft.com/.well-known/csaf/provider-metadata.json) ein Live-Beispiel und hier ein statisches Beispiel sehen:
 ```json {wrap="false" title="provider-metadata.json"}
 {
     "canonical_url": "https://bomnipotent.wwh-soft.com/.well-known/csaf/provider-metadata.json",
@@ -102,7 +102,7 @@ Sobald Sie die Daten bereitgestellt und den Server gestartet haben, wird das gen
 
 Diese Datei enthält einen [ROLIE-Feed](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#7115-requirement-15-rolie-feed) für alle Ihre CSAF-Dokumente, was wahrscheinlich der Hauptgrund ist, warum Sie dieses Dokument nicht von Hand erstellen möchten.
 
-Das Feld "last_updated" wird aus dem letzten Modifizierungszeitstempel Ihrer Konfigurationsdatei generiert.
+Das Feld `last_updated` wird aus dem letzten Modifizierungszeitstempel Ihrer Konfigurationsdatei generiert.
 
 BOMnipotent geht davon aus, dass Sie Ihre CSAF-Dokumente auf öffentlich verfügbaren Repositorien aufgelistet und gespiegelt haben möchten. Dies betrifft nur die mit {{<tlp-white>}} / {{<tlp-clear>}} gekennzeichneten Dokumente! Die Aggregatoren haben keinen Zugriff auf anderweitig klassifizierte Dokumente.
 

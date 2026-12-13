@@ -20,7 +20,7 @@ In order not to have to fish the generated keys from the somewhat hidden user fo
 
 {{< example "user_request_store_custom" "1.1.0" >}}
 
-Now the robot requires permissions to upload BOMs, update vulnerabilities and to read but not modify CSAF documents Beginning with version 1.4.0, a convenience role "robot" grants these permissions:
+Now the robot requires permissions to upload BOMs, update vulnerabilities and to read but not modify CSAF documents Beginning with version 1.4.0, a convenience role `robot` grants these permissions:
 
 {{< example "add_robot_role" "1.4.0" >}}
 

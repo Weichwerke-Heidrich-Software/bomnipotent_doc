@@ -19,7 +19,7 @@ Auf den gängigsten Distributionen wird PostgreSQL als Paket angeboten. Sie kön
 ```
 sudo apt-get install postgresql postgresql-contrib
 ```
-PostgreSQL läuft nun als Dienst. Um weitere Anpassungen vorzunehmen, müssen Sie sich als Systembenutzer "postgres" anmelden:
+PostgreSQL läuft nun als Dienst. Um weitere Anpassungen vorzunehmen, müssen Sie sich als Systembenutzer `postgres` anmelden:
 ```
 sudo -i -u postgres
 ```
@@ -27,14 +27,14 @@ Sie können nun die interaktive PostgreSQL-Shell öffnen:
 ```
 psql
 ```
-In der Shell müssen Sie den Benutzer "bomnipotent_user" und ein Passwort hinzufügen und die Datenbank "bomnipotent_db" erstellen:
+In der Shell müssen Sie den Benutzer `bomnipotent_user` und ein Passwort hinzufügen und die Datenbank `bomnipotent_db` erstellen:
 ``` sql
 CREATE USER bomnipotent_user WITH PASSWORD 'Ihr Passwort';
 CREATE DATABASE bomnipotent_db OWNER bomnipotent_user;
 GRANT ALL PRIVILEGES ON DATABASE bomnipotent_db TO bomnipotent_user;
 \q
 ```
-> Sie können andere Namen für Benutzer und Datenbank verwenden, müssen dann aber den Eintrag "db_url" in Ihrer [Konfigurationsdatei](#configtoml) entsprechend anpassen.
+> Sie können andere Namen für Benutzer und Datenbank verwenden, müssen dann aber den Eintrag `db_url` in Ihrer [Konfigurationsdatei](#configtoml) entsprechend anpassen.
 
 Starten Sie PostgreSQL anschließend neu und wechseln Sie zurück zu Ihrem regulären Benutzer:
 ```
@@ -50,14 +50,14 @@ Nach Abschluss des Installationsvorgangs wird PostgreSQL als Dienst ausgeführt.
 ```
 psql -U postgres
 ```
-In der Shell müssen Sie den Benutzer "bomnipotent_user" hinzufügen, ein Passwort vergeben und die Datenbank "bomnipotent_db" erstellen:
+In der Shell müssen Sie den Benutzer `bomnipotent_user` hinzufügen, ein Passwort vergeben und die Datenbank `bomnipotent_db` erstellen:
 ``` sql
 CREATE USER bomnipotent_user WITH PASSWORD 'Ihr Passwort';
 CREATE DATABASE bomnipotent_db OWNER bomnipotent_user;
 GRANT ALL PRIVILEGES ON DATABASE bomnipotent_db TO bomnipotent_user;
 \q
 ```
-> Sie können andere Namen für Benutzer und Datenbank verwenden, müssen dann aber den Eintrag "db_url" in Ihrer [Konfigurationsdatei](#configtoml) entsprechend anpassen.
+> Sie können andere Namen für Benutzer und Datenbank verwenden, müssen dann aber den Eintrag `db_url` in Ihrer [Konfigurationsdatei](#configtoml) entsprechend anpassen.
 {{% /tab %}}
 {{% tab title="Docker" %}}
 Wenn Sie nur BOMnipotent Server als eigenständige Anwendung ausführen, aber dennoch PostgreSQL in einem Container laufen lassen möchten, können Sie letzteren wie folgt starten:
@@ -70,9 +70,9 @@ docker run --name bomnipotent_db \
   -v pgdata:/var/lib/postgresql \
   -d postgres:latest
 ```
-Dadurch wird ein Container namens "bomnipotent_db" mit der ebenso benannten Datenbank "bomnipotent_db", dem Benutzer "bomnipotent_user" und einem Passwort erstellt. Der Befehl stellt Port 5432 des Containers bereit, speichert die Daten in einem Docker-Volume und startet das Image "postgres:latest" im losgelösten Modus.
+Dadurch wird ein Container namens `bomnipotent_db` mit der ebenso benannten Datenbank `bomnipotent_db`, dem Benutzer `bomnipotent_user` und einem Passwort erstellt. Der Befehl stellt Port 5432 des Containers bereit, speichert die Daten in einem Docker-Volume und startet das Image `postgres:latest` im losgelösten Modus.
 
-> Sie können andere Namen für Benutzer und Datenbank verwenden, müssen dann aber den Eintrag "db_url" in Ihrer [Konfigurationsdatei](#configtoml) entsprechend anpassen.
+> Sie können andere Namen für Benutzer und Datenbank verwenden, müssen dann aber den Eintrag `db_url` in Ihrer [Konfigurationsdatei](#configtoml) entsprechend anpassen.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -98,7 +98,7 @@ BOMnipotent-Server benötigt einige geschützte Informationen. Dazu gehören die
 
 Es empfiehlt sich, diese Passwörter in einer separaten .env-Datei zu speichern, anstatt direkt im compose.yaml.
 
-> Der Name der Datei muss ".env" lauten, ansonsten erkennt Docker sie nicht.
+> Der Name der Datei muss `.env` lauten, ansonsten erkennt Docker sie nicht.
 
 Ihre .env-Datei sollte so aussehen:
 ```
@@ -108,7 +108,7 @@ SMTP_SECRET=<Ihr-SMTP-Authentifizierungs-Geheimnis>
 ```
 
 > [!NOTE]
-> Falls Sie ein Versionierungssystem zum Speichern Ihres Setups verwenden, vergessen Sie nicht, ".env" zu Ihrer .gitignore oder analogen Ignore-Datei hinzuzufügen!
+> Falls Sie ein Versionierungssystem zum Speichern Ihres Setups verwenden, vergessen Sie nicht, `.env` zu Ihrer .gitignore oder analogen Ignore-Datei hinzuzufügen!
 
 ## config.toml
 
@@ -173,7 +173,7 @@ Die Publisher-Daten werden verwendet, um den [OASIS CSAF-Standard](https://docs.
 
 > Der [Abschnitt über Provider-Metadaten]({{% relref "/server/configuration/required/050_provider-metadata" %}}) beschreibt die Bedeutung der Felder im Detail.
 
-Es wird empfohlen, die Datei config.toml in einem dedizierten Verzeichnis (in diesem Beispiel "bomnipotent_config") zu speichern. BOMnipotent Server überwacht das Verzeichnis auf Änderungen. Je weniger Dateien sich im Ordner befinden, desto weniger muss er überwachen. Der Server versucht, die Konfigurationsdatei und die .env-Datei neu zu laden, sobald sich eine davon ändert.
+Es wird empfohlen, die Datei config.toml in einem dedizierten Verzeichnis (in diesem Beispiel `bomnipotent_config`) zu speichern. BOMnipotent Server überwacht das Verzeichnis auf Änderungen. Je weniger Dateien sich im Ordner befinden, desto weniger muss er überwachen. Der Server versucht, die Konfigurationsdatei und die .env-Datei neu zu laden, sobald sich eine davon ändert.
 
 > Viele Konfigurationseinstellungen unterstützen Hot Reloading, d. h. sie können ohne Serverneustart geändert werden.
 
@@ -187,7 +187,7 @@ Der geheime Schlüssel wird verwendet, um heruntergeladene [BOMs]({{% relref "/c
 
 Falls Ihr geheimer Schlüssel durch eine Passphrase geschützt ist, müssen Sie diese in der [.env](#env) Datei angeben und in der [config.toml](#configtoml) verwenden. Andernfalls können Sie das Argument weglassen.
 
-Der öffentliche Schlüssel wird von den Verwendern Ihres Servers benötigt, um die Signatur zu überprüfen. Er ist deswegen unter der URL "\<Ihre-Domain\>/openpgp-key.asc" zu finden.
+Der öffentliche Schlüssel wird von den Verwendern Ihres Servers benötigt, um die Signatur zu überprüfen. Er ist deswegen unter der URL `<Ihre-Domain>/openpgp-key.asc` zu finden.
 
 > BOMnipotent Server bemerkt, falls Sie aus Versehen öffentlichen und geheimen Schlüssel vertauschen, oder falls diese nicht zusammenpassen.
 
@@ -209,7 +209,7 @@ Grundsätzlich benötigt BOMnipotent Server lediglich den Pfad zu seiner Konfigu
 >
 > Falls Sie sicher sind, dass es das nicht ist, benötigen Sie diese Anleitung wahrscheinlich nicht.
 
-Erstellen Sie die Datei "/etc/systemd/system/bomnipotent.service" mit folgendem Inhalt:
+Erstellen Sie die Datei `/etc/systemd/system/bomnipotent.service` mit folgendem Inhalt:
 ``` php
 [Unit]
 Description=BOMnipotent Server
@@ -237,7 +237,7 @@ sudo systemctl enable --now bomnipotent.service
 Klicken Sie im rechten Bereich auf "Aufgabe erstellen".
 
 Im Reiter "Allgemein":
-- Benennen Sie die Aufgabe "BOMnipotent Server".
+- Benennen Sie die Aufgabe `BOMnipotent Server`.
 - Wählen Sie "Ausführen, unabhängig davon, ob der Benutzer angemeldet ist oder nicht".
 
 Im Reiter "Trigger":
@@ -245,8 +245,8 @@ Im Reiter "Trigger":
 
 Im Reiter "Aktionen":
 - Klicken Sie auf "Neu" und legen Sie die Aktion auf "Programm starten" fest.
-- Wählen Sie unter "Programm/Skript" "C:\Pfad\zu\bomnipotent_server.exe" (entsprechend anpassen).
-- Geben Sie unter "Argumente hinzufügen (optional)" "C:\Pfad\zu\bomnipotent_config\config.toml" ein (entsprechend anpassen).
+- Wählen Sie unter "Programm/Skript" `C:\Pfad\zu\bomnipotent_server.exe` (entsprechend anpassen).
+- Geben Sie unter "Argumente hinzufügen (optional)" `C:\Pfad\zu\bomnipotent_config\config.toml` ein (entsprechend anpassen).
 
 Klicken Sie auf "OK", um die Aufgabe zu speichern.
 {{% /tab %}}

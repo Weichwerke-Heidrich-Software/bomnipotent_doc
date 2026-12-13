@@ -34,6 +34,6 @@ chmod +x bomnipotent_client
 {{% /tab %}}
 {{< /tabs >}}
 
-Ersetzen sie "latest" mit einem Spezifischen Versionstag, zum Beispiel "v1.0.0", um diese statt der neuesten herunterzuladen.
+Ersetzen sie `latest` mit einem Spezifischen Versionstag, zum Beispiel `v1.0.0`, um diese statt der neuesten herunterzuladen.
 
 Um von überall im System auf BOMnipotent Client zugreifen zu können, verschieben Sie es in einen Ordner der in ihrer PATH Umgebungsvariable enthalten ist. Dieser Schritt ist jedoch optional.

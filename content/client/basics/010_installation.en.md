@@ -34,6 +34,6 @@ chmod +x bomnipotent_client
 {{% /tab %}}
 {{< /tabs >}}
 
-Replace "latest" with a specific version tag, e.g. "v1.0.0", to download that version instead of the latest.
+Replace `latest` with a specific version tag, e.g. `v1.0.0`, to download that version instead of the latest.
 
 To access BOMnipotent Client from anywhere in your system, move it into a folder that is included in your PATH environment variable. This step is optional, though.

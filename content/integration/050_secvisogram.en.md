@@ -40,7 +40,7 @@ The [Title](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#
 
 The [Publisher](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3218-document-property---publisher) section serves to uniquely identify you, the one publishing the document.
 
-It contains the required fields "name", "namespace" and "category", and the optional fields "issuing authority" and "contact details". The values you provide here should be identical to the ones in your [provider metadata]({{% relref "/server/configuration/required/050_provider-metadata#publisher-data-inputs" %}}) configuration, which is required to host CSAF documents. The documentation page contains more details on the values you should provide here.
+It contains the required fields `name`, `namespace` and `category`, and the optional fields "issuing authority" and "contact details". The values you provide here should be identical to the ones in your [provider metadata]({{% relref "/server/configuration/required/050_provider-metadata#publisher-data-inputs" %}}) configuration, which is required to host CSAF documents. The documentation page contains more details on the values you should provide here.
 
 #### Tracking
 
@@ -48,7 +48,7 @@ The [Tracking](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.ht
 
 - [ID:](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321124-document-property---tracking---id) Together with your publisher namespace, the ID is used to identify a document. It thus needs to be unique within your organisation. Apart from that, the standard only requires that the ID does not start or end with a whitespace. However, it is recommended to only use lowercase letters, digits, and the symbols '+', '-' and '_'. This is because the standard recommends that [filenames](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#51-filename) for CSAF documents follow this pattern. Deviating from it could lead to confusion and even conflicts. There is no good reason for an ID not to be identical to its filename.
 - [Initial Release Date](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321125-document-property---tracking---initial-release-date) and [Current Release Date](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321122-document-property---tracking---current-release-date) are blissfully self-explanatory fields.
-- [Status:](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321127-document-property---tracking---status) This must be one of "draft", "interim" or "final". The status serves to tell your users at which rate the document is expected to change. Before the initial release date, the status must be "draft".
+- [Status:](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321127-document-property---tracking---status) This must be one of `draft`, `interim` or `final`. The status serves to tell your users at which rate the document is expected to change. Before the initial release date, the status must be `draft`.
 - [Version:](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321128-document-property---tracking---version) You can either use [semantic versioning](https://semver.org/), or a [natural number](https://www.cuemath.com/numbers/natural-numbers/) as your document version. It is recommended to start with 1 as the (semantic) major version, or as the natural number version. Whenever you change your document, you have to increment the version. For semantic versions this means increasing at least the patch version, while for natural number versions the number needs to increase at least by 1.
 - [Revision History:](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321126-document-property---tracking---revision-history) This needs to contain one entry for every version you published, with timestamp, version, and summary.
 
@@ -75,10 +75,10 @@ Consider creating a template containing all your products (or product families, 
 [Branches](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#312-branches-type) always have exactly 3 fields: A [name](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3123-branches-type---name), a [category](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3122-branches-type---category), and then either a [product](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#313-full-product-name-type) or more branches.
 
 This recursive definition is meant to begin on a high-level overview, and then go down to individual releases. A very plausible structure is the following:
-- A top level branch with the category "vendor". The name is your organisation's name.
-- The "vendor" branch contains a branch with category "product_name" for each of your products. If they become too numerous, you may consider additionally grouping them in branches with the category "product_family".
-- Each "product_name" branch contains a branch for each "product_version". Here it is important that the name of the branch is actually a version, and not a version range. There is a separate category for that.
-- If you build for different architectures, you may want to include a sub-branch with category "architecture".
+- A top level branch with the category `vendor`. The name is your organisation's name.
+- The `vendor` branch contains a branch with category `product_name` for each of your products. If they become too numerous, you may consider additionally grouping them in branches with the category `product_family`.
+- Each `product_name` branch contains a branch for each `product_version`. Here it is important that the name of the branch is actually a version, and not a version range. There is a separate category for that.
+- If you build for different architectures, you may want to include a sub-branch with category `architecture`.
 
 Whatever branch structure you settle on in the end, the lowermost branches need to contain a product field. It needs to contain the following fields:
 - [Name:](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3131-full-product-name-type---name) A name, ideally unique, that helps human readers to identify the product. This may well just be the concatenation of all branch names leading to this point.
@@ -107,9 +107,9 @@ product_name: Umbrella
 ```
 
 Here, BOMnipotent would associate
-- the id "umbrella_1.0.0" with the BOM with name "Umbrella" and version "1.0.0".
-- the id "umbrella_1.1.0_flowersheet" with the BOM with name "Flowersheet" and version "1.1.0" ("Flowersheet" gets precedence as the product name, because it is further down the structure than "Umbrella").
-- the id "umbrella_linux" with no BOM, because it is lacking a product version.
+- the id `umbrella_1.0.0` with the BOM with name `Umbrella` and version `1.0.0`.
+- the id `umbrella_1.1.0_flowersheet` with the BOM with name `Flowersheet` and version `1.1.0` (`Flowersheet` gets precedence as the product name, because it is further down the structure than `Umbrella`).
+- the id `umbrella_linux` with no BOM, because it is lacking a product version.
 
 ### Important Vulnerabilities Entries
 
@@ -125,30 +125,30 @@ These important fields are used by machines to identify a vulnerability. Several
 
 If the vulnerability is tracked using another system, you can specify its id in the [IDs](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3236-vulnerabilities-property---ids) field. Each of its entries contains two fields:
 - System Name: Used to identify the tracking system. This could for example be "GitHub Security Advisories", but also "GitHub Issue". Only "CVE" is not allowed, because you specify CVEs via the dedicated field.
-- Text: The actual value of the id, like "GHSA-abcd-efgh-ijkl" or "Weichwerke-Heidrich-Software/bomnipotent_doc#37".
+- Text: The actual value of the id, like `GHSA-abcd-efgh-ijkl` or `Weichwerke-Heidrich-Software/bomnipotent_doc#37`.
 
 > *Note*: In Secvisogram, you need to set the "Active Relevance Level" to 4 in order to be able to enter IDs that are not CVEs.
 
 #### Notes
 
-Each vulnerability needs to have at least one [note](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#315-notes-type) attached to it. A note has a category and a content. Most of the times, it is sufficient to add a note with category "description", and copy the description of the vulnerability from the official source.
+Each vulnerability needs to have at least one [note](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#315-notes-type) attached to it. A note has a category and a content. Most of the times, it is sufficient to add a note with category `description`, and copy the description of the vulnerability from the official source.
 
-The situation is of course different if the vulnerability does not have an official description, because it originated directly from your product. In this case you should add another note with the "details" category.
+The situation is of course different if the vulnerability does not have an official description, because it originated directly from your product. In this case you should add another note with the `details` category.
 
 #### Product Status
 
 The lists of [product statuses](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3239-vulnerabilities-property---product-status) can be considered the heart of the advisory. They are machine-readable lists containing the information whether or not each product is affected by a vulnerability. It is recommended to sort all your product identifiers (meaning every version of every product) into at least the following categories:
 - Known affected: These versions are affected by the vulnerability.
 - Fixed: These versions contain a fix and are thus not affected by the ability.
-- Recommended: This is the version you recommend to use. It should ideally also appear in your "fixed" list.
+- Recommended: This is the version you recommend to use. It should ideally also appear in your `fixed` list.
 
-It is not unusual that a vulnerability in your supply chain does not actually affect your product. This may be because your product never uses the vulnerable paths. In this case you may also want to add entries to "known not affected". Otherwise, users of your product with access to your SBOM may get notified about the vulnerability and inquire whether or not they have to act.
+It is not unusual that a vulnerability in your supply chain does not actually affect your product. This may be because your product never uses the vulnerable paths. In this case you may also want to add entries to `known not affected`. Otherwise, users of your product with access to your SBOM may get notified about the vulnerability and inquire whether or not they have to act.
 
 > *Note*: In Secvisogram, you need to set the "Active Relevance Level" to 4 in order to be shown all available statuses.
 
 #### Remediations
 
 For every product that is affected (or under investigation), you are encouraged (though not required) to create at least one entry describing a [remediation](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#32312-vulnerabilities-property---remediations). It must contain:
-- a category, for example "mitigation", "workaround" or "no_fix_planned" (risk acceptance is a viable strategy).
+- a category, for example `mitigation`, `workaround` or `no_fix_planned` (risk acceptance is a viable strategy).
 - details on how the remediation is applied, or why no fix is planned.
 - a reference to at least one product id.

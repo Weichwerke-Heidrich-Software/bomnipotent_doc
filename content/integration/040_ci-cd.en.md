@@ -41,14 +41,14 @@ A typical snippet from you workflow yaml file looks like this (except for the in
 The three parameters are optional, but recommended:
 - domain: Provide the full domain (including subdomain) to your BOMnipotent Server instance. It will be stored in a session, so that you do not have to provide in subsequent calls.
 - user: Store the username of your robot user, which you have set up during the [prerequisites](#prerequisites) section.
-- secret-key: Provide a reference to the secret key used to authenticate the robot user. You can make it available to your pipeline via \<your repo\> → Settings → Secrets and variables → Actions → New repository secret. In the example above, it is named "CLIENT_SECRET_KEY".
+- secret-key: Provide a reference to the secret key used to authenticate the robot user. You can make it available to your pipeline via \<your repo\> → Settings → Secrets and variables → Actions → New repository secret. In the example above, it is named `CLIENT_SECRET_KEY`.
 
 > **Caution:** Do not directly store your secret key inside the pipeline, or any other versioned file. This is what the GitHub secret mechanism is designed to handle.
 
 > [!NOTE]
 > The key of your robot user expires after some time. [Renew it]({{% relref "/client/manager/access-management/050_robot-users#renewing-robot-keys" %}}) before that happens, and update the secret afterwards. Otherwise your pipeline loses access, and the robot user has to be removed, requested again, and granted its roles anew.
 
-After running this action, the command "bomnipotent_client.exe" (Windows) or "bomnipotent_client" (UNIX) is available for the rest of the job. Because different jobs run inside different containers, it may be necessary to call the setup action several times throughout the workflow.
+After running this action, the command `bomnipotent_client.exe` (Windows) or `bomnipotent_client` (UNIX) is available for the rest of the job. Because different jobs run inside different containers, it may be necessary to call the setup action several times throughout the workflow.
 
 ## Upload BOMs
 
@@ -86,8 +86,8 @@ After setting up BOMnipotent Client and generating the BOM, it can be uploaded w
 ```
 
 The action accepts several arguments:
-- bom: This is the only mandatory argument, it needs to point to an existing file containing a BOM in CycloneDX format. In this example, the bom was stored under "./bom.cdx.json".
-- name / version: The CycloneDX standard does not require a BOM to have a name or version, but BOMnipotent does. If the tool used to create the BOM does not offer to set the name and/or version, you can overwrite them via arguments. In the example above, the repository name is used as the product name, and the triggering tag as the version. You may instead also specify a path to a file: The line `version: './version.txt'` for example would tell the action to read the file "./version.txt" and use the contents as the version string.
+- bom: This is the only mandatory argument, it needs to point to an existing file containing a BOM in CycloneDX format. In this example, the bom was stored under `./bom.cdx.json`.
+- name / version: The CycloneDX standard does not require a BOM to have a name or version, but BOMnipotent does. If the tool used to create the BOM does not offer to set the name and/or version, you can overwrite them via arguments. In the example above, the repository name is used as the product name, and the triggering tag as the version. You may instead also specify a path to a file: The line `version: './version.txt'` for example would tell the action to read the file `./version.txt` and use the contents as the version string.
 - tlp: You can specify a TLP label to classify the uploaded BOM. If not provided, the server's [default TLP]({{% relref "/server/configuration/optional/030_tlp-config#default-tlp" %}}) applies.
 
 A full list of arguments can be found on the [GitHub marketplace](https://github.com/marketplace/actions/upload-bom-to-bomnipotent-server).

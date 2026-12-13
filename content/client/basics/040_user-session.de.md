@@ -29,11 +29,11 @@ Dies kann auch verwendet werden, um Parameter zu entfernen, indem Sie sie einfac
 
 ## Status
 
-Um die Parameter der aktuellen Sitzung auszugeben, rufen Sie "session status". Die Ausgabe ist im [TOML Format](https://toml.io/en/) (so wie die Daten auch auf Ihrem Dateisystem gespeichert sind):
+Um die Parameter der aktuellen Sitzung auszugeben, rufen Sie `session status`. Die Ausgabe ist im [TOML Format](https://toml.io/en/) (so wie die Daten auch auf Ihrem Dateisystem gespeichert sind):
 
 {{< example session_status >}}
 
-Falls Sie JSON bevorzugen, fügen Sie einfach die "json" Option hinzu:
+Falls Sie JSON bevorzugen, fügen Sie einfach die `json` Option hinzu:
 
 {{< example session_status_json >}}
 
@@ -43,7 +43,7 @@ Falls Sie nicht eingeloggt sind, erhalten sie eine informative Ausgabe und einen
 
 {{< example session_status_not_logged_in_json >}}
 
-Falls Sie diesen Befehl verwenden möchten, um programmatisch zu prüfen, ob Sitzungsdaten gespeichert sind, verwenden Sie zum Beispiel den "raw" Ausgabemodus um den Info Trace zu vermeiden, und prüfen Sie, ob die Ausgabe leer ist:
+Falls Sie diesen Befehl verwenden möchten, um programmatisch zu prüfen, ob Sitzungsdaten gespeichert sind, verwenden Sie zum Beispiel den `raw` Ausgabemodus um den Info Trace zu vermeiden, und prüfen Sie, ob die Ausgabe leer ist:
 
 {{< tabs >}}
 {{% tab title="bash" %}}

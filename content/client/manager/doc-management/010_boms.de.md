@@ -29,9 +29,9 @@ Um eine BOM zur Datenbank hinzuzufügen, benötigt der BOMnipotent Client einige
 
 #### Ableitung (empfohlen)
 
-BOMnipotent verwendet Name und Version zur Identifizierung einer Stückliste. Diese werden aus den bereitgestellten CycloneDX-JSON-Feldern "metadata.component.name" und "metadata.component.version" abgeleitet. Gemäß der [CycloneDX-Spezifikation](https://cyclonedx.org/docs/1.6/json/#metadata_component) ist das Feld "metadata.component" jedoch optional.
+BOMnipotent verwendet Name und Version zur Identifizierung einer Stückliste. Diese werden aus den bereitgestellten CycloneDX-JSON-Feldern `metadata.component.name` und `metadata.component.version` abgeleitet. Gemäß der [CycloneDX-Spezifikation](https://cyclonedx.org/docs/1.6/json/#metadata_component) ist das Feld `metadata.component` jedoch optional.
 
-Wenn keine Version angegeben ist, verwendet BOMnipotent stattdessen das Datum von "metadata.timestamp", sofern verfügbar.
+Wenn keine Version angegeben ist, verwendet BOMnipotent stattdessen das Datum von `metadata.timestamp`, sofern verfügbar.
 
 Um Komplikationen zu vermeiden, wird empfohlen, beim Generieren der Stückliste Name und Version anzugeben, wie im [Syft-Tutorial]({{% relref "/integration/020_syft" %}}) beschrieben.
 
@@ -64,7 +64,7 @@ Die Kombination aus Name und Version der Hauptkomponente einer BOM muss eindeuti
 
 {{< example bom_upload_err_on_existing >}}
 
-Sie können dieses Verhalten mit der "on-existing" Option überschreiben, und BOMnipotent anweisen, Dokumente im Konfliktfall entweder zu überspringen oder zu ersetzen:
+Sie können dieses Verhalten mit der `on-existing` Option überschreiben, und BOMnipotent anweisen, Dokumente im Konfliktfall entweder zu überspringen oder zu ersetzen:
 
 {{< example bom_upload_skip_existing >}}
 
@@ -90,7 +90,7 @@ Wenn sich der Inhalt der Stückliste nicht geändert hat und Sie nur das TLP-Lab
 
 {{< example bom_modify_only_tlp >}}
 
-Wenn Sie als TLP-Label "none", "default" oder "unlabelled" angeben, wird jede vorhandene Klassifizierung entfernt und der Server greift auf das [Default-TLP-Label]({{% relref "/server/configuration/optional/030_tlp-config" %}}) der Serverkonfiguration zurück:
+Wenn Sie als TLP-Label `none`, `default` oder `unlabelled` angeben, wird jede vorhandene Klassifizierung entfernt und der Server greift auf das [Default-TLP-Label]({{% relref "/server/configuration/optional/030_tlp-config" %}}) der Serverkonfiguration zurück:
 
 {{< example bom_modify_remove_tlp >}}
 

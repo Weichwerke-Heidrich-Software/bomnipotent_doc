@@ -11,7 +11,7 @@ Um eine Liste bekannter, Ihnen zugänglicher Sicherheitslücken anzuzeigen, rufe
 
 {{< example vuln_list >}}
 
-Um mehr Details zu sehen, fügen Sie die "--full" Flag hinzu:
+Um mehr Details zu sehen, fügen Sie die `--full` Flag hinzu:
 
 {{< example "vuln_list_full" "1.5.0" >}}
 
@@ -53,6 +53,6 @@ Das CSAF-Dokument ist ein entscheidender Bestandteil, da es Ihnen als Nutzer des
 
 ## Analysieren
 
-Das Ausführen des Befehls "vulnerability analyze" mit einem oder mehreren Dateipfaden zu gültigen CycloneDX Dateien stellt die (kombinierten) Sicherheitslücken dieser BOMs tabellarisch dar:
+Das Ausführen des Befehls `vulnerability analyze` mit einem oder mehreren Dateipfaden zu gültigen CycloneDX Dateien stellt die (kombinierten) Sicherheitslücken dieser BOMs tabellarisch dar:
 
 {{< example "vuln_analyze" "1.2.0" >}}

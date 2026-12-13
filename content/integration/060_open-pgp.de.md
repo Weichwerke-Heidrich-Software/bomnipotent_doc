@@ -109,7 +109,7 @@ Führen Sie abschließend den Befehl aus:
 
 {{< example install_sq >}}
 
-Dadurch wird Sequoia-PGP gebaut und der Befehl "sq" in Ihrem Terminal verfügbar.
+Dadurch wird Sequoia-PGP gebaut und der Befehl `sq` in Ihrem Terminal verfügbar.
 
 ### Schlüssel generieren
 
@@ -124,11 +124,11 @@ Der Befehl fordert Sie zur Eingabe eines Passworts auf. Wenn Sie dieses leer las
 
 Dadurch wird die Datei direkt Ihrem Schlüsselspeicher hinzugefügt, sodass Sequoia-PGP sie kennt. Der Schlüsselspeicher ist spezifisch für Sequoia-PGP, und unterscheidet sich leicht vom (betriebssystemweiten) Schlüsselbund.
 
-Der Parameter "shared-key" teilt dem Programm mit, dass Sie diesem Schlüssel nicht die höchste Vertrauensstufe einräumen. Der andere mögliche Parameter ist "own-key", was bedeutet, dass Sie ihm voll vertrauen. Einer der beiden muss im Befehl enthalten sein.
+Der Parameter `shared-key` teilt dem Programm mit, dass Sie diesem Schlüssel nicht die höchste Vertrauensstufe einräumen. Der andere mögliche Parameter ist `own-key`, was bedeutet, dass Sie ihm voll vertrauen. Einer der beiden muss im Befehl enthalten sein.
 
-Die Parameter "name" und "email" dienen der Identifizierung des Schlüsselinhabers. Dies zeigt nicht nur anderen, wem dieser Schlüssel gehört, sondern erleichtert Ihnen auch die Interaktion mit Ihren Schlüsseln.
+Die Parameter `name` und `email` dienen der Identifizierung des Schlüsselinhabers. Dies zeigt nicht nur anderen, wem dieser Schlüssel gehört, sondern erleichtert Ihnen auch die Interaktion mit Ihren Schlüsseln.
 
-Die Option "profile" mit dem Wert "rfc4880" weist Sequoia-PGP an, die empfohlene [Version 4 / RFC 4880](https://www.rfc-editor.org/rfc/rfc4880) des OpenPGP-Standards zu verwenden.
+Die Option `profile` mit dem Wert `rfc4880` weist Sequoia-PGP an, die empfohlene [Version 4 / RFC 4880](https://www.rfc-editor.org/rfc/rfc4880) des OpenPGP-Standards zu verwenden.
 
 Weitere Optionen finden Sie in der [Dokumentation](https://book.sequoia-pgp.org/sq_key_generation.html) oder durch Aufruf von:
 
@@ -148,7 +148,7 @@ Um einen öffentlichen Schlüssel (ein "Zertifikat") aus Ihrem Schlüsselspeiche
 
 Dieser Befehl nutzt die Tatsache, dass Sie beim [Generieren](#schlüssel-generieren) des Schlüssels eine E-Mail-Adresse angegeben haben. Andernfalls müssten Sie den Footprint herausfinden und verwenden, um den zu exportierenden öffentlichen Schlüssel zu identifizieren.
 
-Ohne die Option "output" wird der Schlüssel einfach in der Standard-Ausgabe wiedergegeben.
+Ohne die Option `output` wird der Schlüssel einfach in der Standard-Ausgabe wiedergegeben.
 
 Sie können diese Datei nun beispielsweise im Stammverzeichnis Ihres Servers hosten und im Bereich "encryption" Ihrer [security.txt](https://securitytxt.org/) darauf verweisen.
 
@@ -174,9 +174,9 @@ Signaturen können entweder *inline* sein, werden also direkt an die zu signiere
 
 #### Cleartext vs. Message
 
-Für Inline-Signaturen erkennt OpenPGP (und damit auch Sequoia-PGP) die Varianten "cleartext" ("Klartext") und "message" ("Nachricht").
+Für Inline-Signaturen erkennt OpenPGP (und damit auch Sequoia-PGP) die Varianten `cleartext` ("Klartext") und `message` ("Nachricht").
 
-Inline-signierte "cleartext" Daten sind in ihrer ursprünglichen Form in der Ausgabe enthalten. Die resultierende Struktur ist:
+Inline-signierte `cleartext` Daten sind in ihrer ursprünglichen Form in der Ausgabe enthalten. Die resultierende Struktur ist:
 
 ```
 -----BEGIN PGP SIGNED MESSAGE-----
@@ -188,7 +188,7 @@ Inline-signierte "cleartext" Daten sind in ihrer ursprünglichen Form in der Aus
 
 Dies ist nützlich, falls die Originaldaten von Menschen lesbar sind, und wird beispielsweise beim Signieren einer Security.txt empfohlen.
 
-Bei der Variante "message" werden die Daten stattdessen in Base64 kodiert und mit der Signatur kombiniert. Die Ausgabe sieht dann folgendermaßen aus:
+Bei der Variante `message` werden die Daten stattdessen in Base64 kodiert und mit der Signatur kombiniert. Die Ausgabe sieht dann folgendermaßen aus:
 
 ```
 -----BEGIN PGP MESSAGE-----
@@ -204,9 +204,9 @@ Um eine Inline-Signatur von (beispielsweise) einer Textdatei zu erstellen, rufen
 
 {{< example sq_sign_inline >}}
 
-Damit signiert Sequoia-PGP den Inhalt von "message.txt" mit dem geheimen Schlüssel in "example_secret.key" und speichert das Ergebnis in "signed_message.txt".
+Damit signiert Sequoia-PGP den Inhalt von `message.txt` mit dem geheimen Schlüssel in `example_secret.key` und speichert das Ergebnis in `signed_message.txt`.
 
-Der Parameter "cleartext" gibt an, dass die Originaldaten in ihrer ursprünglichen Form in die Ausgabe übernommen werden (siehe [oben](#cleartext-vs-message)).
+Der Parameter `cleartext` gibt an, dass die Originaldaten in ihrer ursprünglichen Form in die Ausgabe übernommen werden (siehe [oben](#cleartext-vs-message)).
 
 Wenn Sie die Daten nicht in die Ausgabe aufnehmen, sondern eine separate Signaturdatei erstellen möchten, rufen Sie Folgendes auf:
 
@@ -226,8 +226,8 @@ Die Überprüfung einer Inline-Signatur funktioniert ähnlich:
 
 {{< example sq_verify_signature_file >}}
 
-Die Option "cleartext" teilt Sequoia-PGP mit, dass die Datei signed_message.txt die Originalnachricht im Klartext enthält (siehe [oben](#cleartext-vs-message)).
+Die Option `cleartext` teilt Sequoia-PGP mit, dass die Datei signed_message.txt die Originalnachricht im Klartext enthält (siehe [oben](#cleartext-vs-message)).
 
 > Falls Ihre Annahme bezüglich des Formats falsch ist, erkennt Sequoia-PGP dies und korrigiert es für Sie. Warum wird der Parameter überhaupt benötigt, wenn alle Informationen bereits in der Nachricht gespeichert sind? Wahrscheinlich aus historischen Gründen.
 
-Der Befehl gibt die Originalmeldung auf die Standardausgabe und die Auswertung (Signatur ist gültig / ungültig) auf die Standardfehlerausgabe aus. Wenn Sie nur die Auswertung benötigen, fügen Sie dem obigen Befehl " > /dev/null" hinzu, um die Standardausgabe zu ignorieren.
+Der Befehl gibt die Originalmeldung auf die Standardausgabe und die Auswertung (Signatur ist gültig / ungültig) auf die Standardfehlerausgabe aus. Wenn Sie nur die Auswertung benötigen, fügen Sie dem obigen Befehl `> /dev/null` hinzu, um die Standardausgabe zu ignorieren.

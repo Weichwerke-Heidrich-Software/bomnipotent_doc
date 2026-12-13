@@ -46,9 +46,9 @@ Er enthält die Pflichtfelder "Name", "Namespace" und "Category" sowie die optio
 
 Der Abschnitt [Tracking](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#32112-document-property---tracking) enthält wichtige Metadaten zum Dokument. Er soll in erster Linie maschinenlesbar sein. Der erforderlichen Felder gibt es viele:
 
-- [ID:](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321124-document-property---tracking---id) Die ID dient zusammen mit Ihrem Herausgeber-Namespace zur Identifizierung eines Dokuments. Sie muss daher innerhalb Ihrer Organisation eindeutig sein. Darüber hinaus verlangt der Standard lediglich, dass die ID nicht mit einem Leerzeichen beginnt oder endet. Es wird jedoch empfohlen, nur Kleinbuchstaben, Ziffern sowie die Symbole "+", "-" und "_" zu verwenden, denn der Standard empfiehlt, dass [Dateinamen](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#51-filename) für CSAF-Dokumente diesem Muster folgen. Abweichungen davon können zu Verwirrung und sogar Konflikten führen. Es gibt keinen triftigen Grund dafür, dass eine ID nicht mit ihrem Dateinamen identisch sein sollte.
+- [ID:](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321124-document-property---tracking---id) Die ID dient zusammen mit Ihrem Herausgeber-Namespace zur Identifizierung eines Dokuments. Sie muss daher innerhalb Ihrer Organisation eindeutig sein. Darüber hinaus verlangt der Standard lediglich, dass die ID nicht mit einem Leerzeichen beginnt oder endet. Es wird jedoch empfohlen, nur Kleinbuchstaben, Ziffern sowie die Symbole `+`, `-` und `_` zu verwenden, denn der Standard empfiehlt, dass [Dateinamen](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#51-filename) für CSAF-Dokumente diesem Muster folgen. Abweichungen davon können zu Verwirrung und sogar Konflikten führen. Es gibt keinen triftigen Grund dafür, dass eine ID nicht mit ihrem Dateinamen identisch sein sollte.
 - [Initial Release Date](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321125-document-property---tracking---initial-release-date) (Erstveröffentlichungsdatum) und [Current Release Date](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321122-document-property---tracking---current-release-date) (Aktuelles Veröffentlichungsdatum) sind wunderbar selbsterklärende Felder.
-- [Status:](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321127-document-property---tracking---status) Dieser Status muss "draft" ("Entwurf"), "interim" ("Zwischenstand") oder "final" ("Endstand") sein. Der Status informiert Ihre Nutzer über die voraussichtliche Änderungsrate des Dokuments. Vor dem ursprünglichen Veröffentlichungsdatum muss der Status "draft" sein.
+- [Status:](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321127-document-property---tracking---status) Dieser Status muss `draft` ("Entwurf"), `interim` ("Zwischenstand") oder `final` ("Endstand") sein. Der Status informiert Ihre Nutzer über die voraussichtliche Änderungsrate des Dokuments. Vor dem ursprünglichen Veröffentlichungsdatum muss der Status `draft` sein.
 - [Version:](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321128-document-property---tracking---version) Sie können entweder die [semantische Versionierung](https://semver.org/) oder eine [natürliche Zahl](https://www.cuemath.com/numbers/natural-numbers/) als Dokumentversion verwenden. Es wird empfohlen, mit 1 als (semantische) Major Version oder als natürliche Zahl zu beginnen. Bei jeder Änderung Ihres Dokuments müssen Sie die Version erhöhen. Bei semantischen Versionen bedeutet dies, dass mindestens die Patch-Version erhöht werden muss, während bei natürlichen Zahlenversionen die Zahl mindestens um 1 erhöht werden muss.
 - [Revisionsverlauf:](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#321126-document-property---tracking---revision-history) Dieser muss für jede veröffentlichte Version einen Eintrag mit Zeitstempel, Version und Zusammenfassung enthalten.
 
@@ -75,10 +75,10 @@ Erstellen Sie am besten eine Vorlage mit allen Ihren Produkten (oder Produktfami
 [Branches](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#312-branches-type) (Zweige) bestehen immer aus genau drei Feldern: einem [Namen](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3123-branches-type---name), einer [Kategorie](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3122-branches-type---category) und anschließend entweder einem [Produkt](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#313-full-product-name-type) oder weiterer Zweige.
 
 Diese rekursive Definition sollte mit einem allgemeinen Überblick beginnen und dann bis zu den einzelnen Releases heruntergehen. Eine sehr plausible Struktur ist die folgende:
-- Ein oberster Zweig mit der Kategorie "vendor" ("Anbieter"). Der Name entspricht dem Namen Ihrer Organisation.
-- Der Zweig "vendor" enthält für jedes Ihrer Produkte einen Zweig mit der Kategorie "product_name" ("Produktname"). Sollten die Produkte zu zahlreich werden, können Sie sie zusätzlich in Zweigen mit der Kategorie "product_family" ("Produktfamilie") gruppieren.
-- Jeder Zweig "product_name" enthält einen Zweig für jede "product_version" ("Produktversion"). Wichtig ist, dass der Name des Zweigs tatsächlich eine Version und nicht einen Versionsbereich darstellt. Dafür gibt es eine separate Kategorie.
-Wenn Sie für verschiedene Architekturen entwickeln, empfiehlt sich die Einrichtung eines Unterzweigs mit der Kategorie "architecture".
+- Ein oberster Zweig mit der Kategorie `vendor` ("Anbieter"). Der Name entspricht dem Namen Ihrer Organisation.
+- Der Zweig `vendor` enthält für jedes Ihrer Produkte einen Zweig mit der Kategorie `product_name` ("Produktname"). Sollten die Produkte zu zahlreich werden, können Sie sie zusätzlich in Zweigen mit der Kategorie `product_family` ("Produktfamilie") gruppieren.
+- Jeder Zweig `product_name` enthält einen Zweig für jede `product_version` ("Produktversion"). Wichtig ist, dass der Name des Zweigs tatsächlich eine Version und nicht einen Versionsbereich darstellt. Dafür gibt es eine separate Kategorie.
+Wenn Sie für verschiedene Architekturen entwickeln, empfiehlt sich die Einrichtung eines Unterzweigs mit der Kategorie `architecture`.
 
 Für welche Zweigstruktur Sie sich auch entscheiden, die untersten Zweige müssen ein Produktfeld enthalten. Dieses muss die folgenden Felder enthalten:
 - [Name:](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3131-full-product-name-type---name) Ein idealerweise eindeutiger Name, der menschlichen Lesern die Identifizierung des Produkts erleichtert. Dies kann auch die Verkettung aller Zweignamen sein, die zu diesem Punkt führen.
@@ -107,9 +107,9 @@ product_name: Umbrella
 ```
 
 Hier würde BOMnipotent die folgenden Zuordnungen machen:
-- Die ID "umbrella_1.0.0" mit der BOM mit dem Namen "Umbrella" und der Version "1.0.0".
-- Die ID "umbrella_1.1.0_flowersheet" mit der BOM mit Namen "Flowersheet" und Version "1.1.0" ("Flowersheet" wird als Produktname bevorzugt, weil es weiter unten in der Baumstruktur ist als "Umbrella").
-- Die ID "umbrella_linux" mit gar keiner BOM, da sie keinen Eintrag für product_version hat.
+- Die ID `umbrella_1.0.0` mit der BOM mit dem Namen `Umbrella` und der Version `1.0.0`.
+- Die ID `umbrella_1.1.0_flowersheet` mit der BOM mit Namen `Flowersheet` und Version `1.1.0` (`Flowersheet` wird als Produktname bevorzugt, weil es weiter unten in der Baumstruktur ist als `Umbrella`).
+- Die ID `umbrella_linux` mit gar keiner BOM, da sie keinen Eintrag für product_version hat.
 
 ### Wichtige Vulnerabilities Einträge
 
@@ -125,15 +125,15 @@ Diese wichtigen Felder werden von Maschinen zur Identifizierung einer Sicherheit
 
 Wird die Sicherheitslücke über ein anderes System verfolgt, können Sie deren ID im Feld [IDs](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#3236-vulnerabilities-property---ids) angeben. Jeder Eintrag enthält zwei Felder:
 - Systemname: Dient zur Identifizierung des Tracking-Systems. Dies kann beispielsweise "GitHub Security Advisories" oder "GitHub Issue" sein. Nur "CVE" ist nicht zulässig, da CVEs über das dedizierte Feld angegeben werden.
-- Text: Der tatsächliche Wert der ID, z. B. "GHSA-abcd-efgh-ijkl" oder "Weichwerke-Heidrich-Software/bomnipotent_doc#37".
+- Text: Der tatsächliche Wert der ID, z. B. `GHSA-abcd-efgh-ijkl` oder `Weichwerke-Heidrich-Software/bomnipotent_doc#37`.
 
 > *Hinweis*: In Secvisogram müssen Sie die "Aktive Relevanzstufe" auf 4 setzen, um IDs eingeben zu können, die keine CVEs sind.
 
 #### Notes
 
-Jede Sicherheitslücke muss mindestens eine [Notiz](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#315-notes-type) enthalten. Eine Notiz hat eine Kategorie und einen Inhalt. In den meisten Fällen reicht es aus, einen Hinweis mit der Kategorie "description" ("Beschreibung") hinzuzufügen und die Beschreibung der Sicherheitslücke aus der offiziellen Quelle zu übernehmen.
+Jede Sicherheitslücke muss mindestens eine [Notiz](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#315-notes-type) enthalten. Eine Notiz hat eine Kategorie und einen Inhalt. In den meisten Fällen reicht es aus, einen Hinweis mit der Kategorie `description` ("Beschreibung") hinzuzufügen und die Beschreibung der Sicherheitslücke aus der offiziellen Quelle zu übernehmen.
 
-Anders verhält es sich natürlich, falls die Sicherheitslücke keine offizielle Beschreibung hat, weil sie direkt aus Ihrem Produkt stammt. In diesem Fall sollten Sie eine weitere Notiz mit der Kategorie "details" hinzufügen.
+Anders verhält es sich natürlich, falls die Sicherheitslücke keine offizielle Beschreibung hat, weil sie direkt aus Ihrem Produkt stammt. In diesem Fall sollten Sie eine weitere Notiz mit der Kategorie `details` hinzufügen.
 
 #### Produktstatus
 
@@ -142,13 +142,13 @@ Die Listen mit den [Produktstatus](https://docs.oasis-open.org/csaf/csaf/v2.0/cs
 - Fixed: Diese Versionen enthalten einen Fix und sind daher nicht von der Sicherheitslücke betroffen.
 - Recommended: Dies ist die Version, die Sie zur Verwendung empfehlen. Sie sollte idealerweise auch in Ihrer Liste der behobenen Probleme aufgeführt sein.
 
-Es kommt nicht selten vor, dass eine Sicherheitslücke in Ihrer Lieferkette Ihr Produkt nicht tatsächlich betrifft. Dies kann daran liegen, dass Ihr Produkt die anfälligen Pfade nie nutzt. In diesem Fall sollten Sie auch Einträge zu "known not affected" hinzufügen. Andernfalls werden Nutzer Ihres Produkts mit Zugriff auf Ihre SBOM möglicherweise über die Sicherheitslücke benachrichtigt und fragen nach, ob sie Maßnahmen ergreifen müssen.
+Es kommt nicht selten vor, dass eine Sicherheitslücke in Ihrer Lieferkette Ihr Produkt nicht tatsächlich betrifft. Dies kann daran liegen, dass Ihr Produkt die anfälligen Pfade nie nutzt. In diesem Fall sollten Sie auch Einträge zu `known not affected` hinzufügen. Andernfalls werden Nutzer Ihres Produkts mit Zugriff auf Ihre SBOM möglicherweise über die Sicherheitslücke benachrichtigt und fragen nach, ob sie Maßnahmen ergreifen müssen.
 
 > *Hinweis*: Im Secvisogram müssen Sie die "Aktive Relevanzstufe" auf 4 setzen, um alle verfügbaren Status anzuzeigen.
 
 #### Remediations
 
 Für jedes betroffene (oder aktuell untersuchte) Produkt sind Sie ermutigt (jedoch nicht verpflichtet), mindestens einen Eintrag zu erstellen, der eine [remediation](https://docs.oasis-open.org/csaf/csaf/v2.0/cs02/csaf-v2.0-cs02.html#32312-vulnerabilities-property---remediations) (Abhilfemaßnahme) beschreibt. Der Eintrag muss Folgendes enthalten:
-- eine Kategorie, zum Beispiel "mitigation", "workaround" oder "no_fix_planned" (Risikoakzeptanz ist eine valide Strategie).
+- eine Kategorie, zum Beispiel `mitigation`, `workaround` oder `no_fix_planned` (Risikoakzeptanz ist eine valide Strategie).
 - Einzelheiten zur Anwendung der Abhilfemaßnahme oder warum keine Fehlerbehebung geplant ist.
 - Ein Verweis auf mindestens eine Produkt-ID.

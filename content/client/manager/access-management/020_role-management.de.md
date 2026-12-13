@@ -12,11 +12,11 @@ BOMnipotent verwendet ein rollenbasiertes Zugriffsmodell (RBAC), bei dem Benutze
 ## Standardrollen
 
 Beim ersten Start Ihres BOMnipotent Servers werden in der Datenbank mehrere kreativ benannte Standardrollen angelegt:
-- "bom_manager" mit der Berechtigung {{<bom-management-de>}}.
-- "csaf_manager" mit der Berechtigung {{<csaf-management-de>}}.
-- "role_manager" mit der Berechtigung {{<role-management-de>}}.
-- "user_manager" mit der Berechtigung {{<user-management-de>}}.
-- "vuln_manager", mit der Berechtigung {{<vuln-management-de>}}.
+- `bom_manager` mit der Berechtigung {{<bom-management-de>}}.
+- `csaf_manager` mit der Berechtigung {{<csaf-management-de>}}.
+- `role_manager` mit der Berechtigung {{<role-management-de>}}.
+- `user_manager` mit der Berechtigung {{<user-management-de>}}.
+- `vuln_manager`, mit der Berechtigung {{<vuln-management-de>}}.
 
 Sie können diese Rollen nach Belieben ändern oder löschen; es handelt sich lediglich um Vorschläge.
 
@@ -26,7 +26,7 @@ Wenn Ihnen diese Rollen nicht gefallen, können Sie sie mit den folgenden Aufruf
 
 ## Admin-Rolle
 
-Es gibt eine spezielle Rolle namens "admin", die nicht in den anderen Rollen aufgeführt ist. Der Grund dafür ist, dass sie nicht Teil der Datenbank, sondern des BOMnipotent-Codes selbst ist. Daher kann sie nicht geändert werden.
+Es gibt eine spezielle Rolle namens `admin`, die nicht in den anderen Rollen aufgeführt ist. Der Grund dafür ist, dass sie nicht Teil der Datenbank, sondern des BOMnipotent-Codes selbst ist. Daher kann sie nicht geändert werden.
 
 {{< example remove_admin_permission >}}
 
@@ -50,7 +50,7 @@ Die Syntax zum Hinzufügen einer Berechtigung zu einer Rolle lautet:
 
 {{< example role_permission_add >}}
 
-Sie könnten beispielsweise mehrere Berechtigungen in den Rollen "doc_manager" und "access_manager" zusammenfassen:
+Sie könnten beispielsweise mehrere Berechtigungen in den Rollen `doc_manager` und `access_manager` zusammenfassen:
 
 {{< example add_doc_and_access_manager >}}
 

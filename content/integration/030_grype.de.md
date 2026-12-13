@@ -27,6 +27,6 @@ Die Syntax zum Exportieren eines Schwachstellenberichts, der von BOMnipotent ver
 
 {{< example grype_output >}}
 
-Grype lässt sich leicht mit BOMnipotent kombinieren. Sie können das "bom get" Kommando von BOMnipotent Client verwenden, um den Inhalt einer BOM direkt in die Konsole ausgeben zu lassen, und diesen dann an Grype weitergeben:
+Grype lässt sich leicht mit BOMnipotent kombinieren. Sie können das `bom get` Kommando von BOMnipotent Client verwenden, um den Inhalt einer BOM direkt in die Konsole ausgeben zu lassen, und diesen dann an Grype weitergeben:
 
 {{< example bom_get_grype_output >}}

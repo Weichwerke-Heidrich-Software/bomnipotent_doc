@@ -29,7 +29,7 @@ The list of users can be filtered by username, approval status, and whether or n
 
 {{< example user_filtered_list >}}
 
-The "true" argument for the expired filter is optional:
+The `true` argument for the expired filter is optional:
 
 {{< example user_list_expired >}}
 
@@ -47,7 +47,7 @@ If the user has not yet verified their email address, the server denies the appr
 
 A username can hold several keys, and every approved key gets all roles of that username. When a user [renews their key]({{% relref "/client/basics/080_account-management#renewing-keys" %}}), the new key appears as another pending key of the same username, and needs to be approved like any other request. If the username has more than one key, you can select the one to approve with the 'key-fingerprint' option.
 
-Starting with version 2.1.0, such a request is only accepted by the server if it was signed by a key of the same user that is approved and not expired. This key vouches for the new one. When you approve the new key, the server checks again that the vouching key is still approved, not expired, and of the same user type (human or robot). If the vouching key has expired or was revoked in the meantime, the approval fails with "409 Conflict". In that case, the user needs to follow the steps for [expired or lost keys]({{% relref "/client/basics/080_account-management#expired-or-lost-keys" %}}).
+Starting with version 2.1.0, such a request is only accepted by the server if it was signed by a key of the same user that is approved and not expired. This key vouches for the new one. When you approve the new key, the server checks again that the vouching key is still approved, not expired, and of the same user type (human or robot). If the vouching key has expired or was revoked in the meantime, the approval fails with `409 Conflict`. In that case, the user needs to follow the steps for [expired or lost keys]({{% relref "/client/basics/080_account-management#expired-or-lost-keys" %}}).
 
 Analogously, you can decide against allowing this user any special access:
 
@@ -59,7 +59,7 @@ Contrary to approval, this action does not care which status the user had before
 
 A user whose previous request for an account was denied cannot request new user accounts, unless the request is a renewal signed by another, still valid key of the same user.
 
-> Starting with version 2.1.0, setting a key to "REVOKED" also revokes every key it has vouched for, recursively. See [Revoking Keys]({{% relref "/client/basics/080_account-management#revoking-keys" %}}).
+> Starting with version 2.1.0, setting a key to `REVOKED` also revokes every key it has vouched for, recursively. See [Revoking Keys]({{% relref "/client/basics/080_account-management#revoking-keys" %}}).
 
 ## Remove
 

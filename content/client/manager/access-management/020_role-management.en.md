@@ -12,11 +12,11 @@ BOMnipotent uses a role-based access model (RBAC), in which users are associated
 ## Default Roles
 
 When you spin up your BOMnipotent Server for the first time, it creates several colourfully named default roles in the database:
-- "bom_manager", with the {{<bom-management-en>}} permission.
-- "csaf_manager", with the {{<csaf-management-en>}} permission.
-- "role_manager", with the {{<role-management-en>}} permission.
-- "user_manager", with the {{<user-management-en>}} permission.
-- "vuln_manager", with the {{<vuln-management-en>}} permission.
+- `bom_manager`, with the {{<bom-management-en>}} permission.
+- `csaf_manager`, with the {{<csaf-management-en>}} permission.
+- `role_manager`, with the {{<role-management-en>}} permission.
+- `user_manager`, with the {{<user-management-en>}} permission.
+- `vuln_manager`, with the {{<vuln-management-en>}} permission.
 
 You can modify or delete these roles at will, they are merely suggestions.
 
@@ -26,7 +26,7 @@ If you do not like these roles, use the following calls to delete them:
 
 ## Admin Role
 
-There is a special role called "admin", which is not listed among the other roles. The reason is that it is not part of the database, but of the BOMnipotent code itself. As such, it cannot be modified.
+There is a special role called `admin`, which is not listed among the other roles. The reason is that it is not part of the database, but of the BOMnipotent code itself. As such, it cannot be modified.
 
 {{< example remove_admin_permission >}}
 
@@ -50,7 +50,7 @@ The syntax to add a permission to a role is
 
 {{< example role_permission_add >}}
 
-You could for example unify several permissions into the roles "doc_manager" and "access_manager":
+You could for example unify several permissions into the roles `doc_manager` and `access_manager`:
 
 {{< example add_doc_and_access_manager >}}
 

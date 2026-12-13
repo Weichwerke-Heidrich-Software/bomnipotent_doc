@@ -30,7 +30,7 @@ Mit dem BOMnipotent-Client können Sie den Inhalt einer BOM direkt ausgeben und 
 
 {{< example bom_get_grype_output >}}
 
-Dadurch werden die Softwarekomponenten anhand mehrerer Datenbanken geprüft und die Ergebnisse in das CycloneDX eingepflegt. Anschließend werden alle Ergebnisse in einer Datei namens "vuln.cdx.json" (oder einem anderen von Ihnen angegebenen Namen) gespeichert.
+Dadurch werden die Softwarekomponenten anhand mehrerer Datenbanken geprüft und die Ergebnisse in das CycloneDX eingepflegt. Anschließend werden alle Ergebnisse in einer Datei namens `vuln.cdx.json` (oder einem anderen von Ihnen angegebenen Namen) gespeichert.
 
 > Grype hat derzeit einen kleinen [bekannten Fehler](https://github.com/anchore/grype/issues/2418), der dazu führt, dass die Version der Hauptkomponente beim Hinzufügen der Sicherheitslücken vergessen wird. Dies ist problematisch, da BOMnipotent die Version zur eindeutigen Identifizierung eines Produkts benötigt. Eine mögliche Problemumgehung besteht darin, die Version erneut zum Dokument hinzuzufügen, beispielsweise über `jq '.metadata.component.version = "<VERSION>"' "vuln.cdx.json" > "vuln_with_version.cdx.json"`. Ab BOMnipotent v0.3.1 können Sie die Version stattdessen direkt beim Hochladen der Sicherheitslücke angeben, wie unten beschrieben.
 
@@ -38,7 +38,7 @@ Der Befehl zum Aktualisieren der mit einer BOM verknüpften Sicherheitslücken l
 
 {{< example vuln_update >}}
 
-Das Argument "\<VULNERABILITIES\>" muss ein Pfad zu einer Datei im [CycloneDX JSON-Format](https://cyclonedx.org/) sein.
+Das Argument `<VULNERABILITIES>` muss ein Pfad zu einer Datei im [CycloneDX JSON-Format](https://cyclonedx.org/) sein.
 
 Idealerweise enthält diese Datei den Namen und die Version der zugehörigen BOM. In diesem Fall werden diese automatisch gelesen. Falls einer der Werte fehlt (z. B. aufgrund eines [bekannten Fehlers](https://github.com/anchore/grype/issues/2418) in grype/), können Sie ihn mit einem optionalen Argument angeben:
 
@@ -56,9 +56,9 @@ Manche Anbieter, insbesondere im Industriesektor, veröffentlichen ihre Sicherhe
 
 Der CSAF-Standard wurde entwickelt, um diesen Prozess zu automatisieren. Anbieter laden CSAF-Dokumente auf ihren CSAF-Server hoch, die dann regelmäßig von den Kunden abgefragt werden können.
 
-Ab Version 1.5.0 unterstützt BOMnipotent die zyklische Aufgabe ["download_csafs"]({{% relref "/server/periodic-tasks/unscheduled/020_download-csafs" %}}). Diese lädt CSAF-Dokumente von einem externen CSAF-Anbieter herunter, gleicht sie mit den Komponenten aller gespeicherten BOMs ab und erstellt basierend auf diesen Übereinstimmungen neue Sicherheitslückeneinträge.
+Ab Version 1.5.0 unterstützt BOMnipotent die zyklische Aufgabe [`download_csafs`]({{% relref "/server/periodic-tasks/unscheduled/020_download-csafs" %}}). Diese lädt CSAF-Dokumente von einem externen CSAF-Anbieter herunter, gleicht sie mit den Komponenten aller gespeicherten BOMs ab und erstellt basierend auf diesen Übereinstimmungen neue Sicherheitslückeneinträge.
 
-CSAF-Dokumente enthalten einen Status für die betroffenen Produkte, der festlegt, ob für die jeweilige Komponente eine Sicherheitslücke erstellt werden muss. Die Status "first_affected", "last_affected", "known_affected" und "under_investigation" erzeugen einen Eintrag für eine Sicherheitslücke, während die Status "fixed", "first_fixed", "known_not_affected" und "recommended" dies nicht tun.
+CSAF-Dokumente enthalten einen Status für die betroffenen Produkte, der festlegt, ob für die jeweilige Komponente eine Sicherheitslücke erstellt werden muss. Die Status `first_affected`, `last_affected`, `known_affected` und `under_investigation` erzeugen einen Eintrag für eine Sicherheitslücke, während die Status `fixed`, `first_fixed`, `known_not_affected` und `recommended` dies nicht tun.
 
 Die resultierende Sicherheitslücke wird selbst klassifiziert. Da es sich um eine Kombination aus einer BOM- und einer CSAF-Datei handelt, die im Allgemeinen unterschiedliche Klassifizierungen aufweisen können, wird das strengere der beiden TLP-Label verwendet. Falls beide Dokumente keine Klassifizierung enthalten, wird das [Standard-TLP-Label]({{% relref "/server/configuration/optional/030_tlp-config" %}}) verwendet.
 
@@ -68,7 +68,7 @@ Die Aufgabe kann mehrfach konfiguriert werden, sodass alle verschiedenen Herstel
 
 Der Abschnitt zum [Auflisten von Sicherheitslücken]({{% relref "/client/consumer/030_vulnerabilities" %}}) in der Dokumentation für Verbraucher behandelt die meisten Aspekte der Auflistung von Sicherheitslücken.
 
-Ein Aspekt, der dort nicht erwähnt wird, ist die Option "unassessed". Damit listet der BOMnipotent-Client nur Sicherheitslücken auf, denen kein CSAF-Dokument mit Status "final" zugeordnet ist.
+Ein Aspekt, der dort nicht erwähnt wird, ist die Option `unassessed`. Damit listet der BOMnipotent-Client nur Sicherheitslücken auf, denen kein CSAF-Dokument mit Status `final` zugeordnet ist.
 
 > Damit diese Zuordnung geschehen kann, **muss** das CSAF Dokument [Produktname und Produktversion]({{% relref "/integration/050_secvisogram#zuordnung-zu-boms" %}}) für die BOM in seinen Branches enthalten.
 

@@ -41,14 +41,14 @@ Ein ausführlicheres Beispiel finden Sie auf [GitHub](https://github.com/marketp
 Die drei Parameter sind optional, werden aber empfohlen:
 - domain: Geben Sie die vollständige Domäne (einschließlich Subdomäne) für Ihre BOMnipotent-Serverinstanz an. Diese wird in einer Sitzung gespeichert, sodass Sie sie bei nachfolgenden Aufrufen nicht erneut angeben müssen.
 - user: Speichern Sie den Benutzernamen Ihres Roboterbenutzers, den Sie im Abschnitt [Voraussetzungen](#voraussetzungen) eingerichtet haben.
-- secret-key: Geben Sie eine Referenz auf den geheimen Schlüssel an, der zur Authentifizierung des Roboterbenutzers verwendet wird. Sie können ihn Ihrer Pipeline über \<your repo\> → Einstellungen → Geheimnisse und Variablen → Aktionen → Neues Repository-Geheimnis zur Verfügung stellen. Im obigen Beispiel heißt er "CLIENT_SECRET_KEY".
+- secret-key: Geben Sie eine Referenz auf den geheimen Schlüssel an, der zur Authentifizierung des Roboterbenutzers verwendet wird. Sie können ihn Ihrer Pipeline über \<your repo\> → Einstellungen → Geheimnisse und Variablen → Aktionen → Neues Repository-Geheimnis zur Verfügung stellen. Im obigen Beispiel heißt er `CLIENT_SECRET_KEY`.
 
 > **Achtung:** Speichern Sie Ihren geheimen Schlüssel nicht direkt in der Pipeline oder einer anderen versionierten Datei. Genau dafür ist der GitHub-Secret-Mechanismus konzipiert.
 
 > [!NOTE]
 > Der Schlüssel Ihres Roboternutzers läuft nach einer gewissen Zeit ab. [Erneuern Sie ihn]({{% relref "/client/manager/access-management/050_robot-users#schlüssel-von-roboternutzern-erneuern" %}}), bevor das passiert, und aktualisieren Sie anschließend das Secret. Andernfalls verliert Ihre Pipeline den Zugriff, und der Roboternutzer muss entfernt, neu beantragt und ihm seine Rollen erneut zugewiesen werden.
 
-Nach Ausführung dieser Aktion steht der Befehl "bomnipotent_client.exe" (Windows) bzw. "bomnipotent_client" (UNIX) für den Rest des Jobs zur Verfügung. Da verschiedene Jobs in unterschiedlichen Containern ausgeführt werden, kann es erforderlich sein, die Setup-Aktion im Laufe des Workflows mehrmals aufzurufen.
+Nach Ausführung dieser Aktion steht der Befehl `bomnipotent_client.exe` (Windows) bzw. `bomnipotent_client` (UNIX) für den Rest des Jobs zur Verfügung. Da verschiedene Jobs in unterschiedlichen Containern ausgeführt werden, kann es erforderlich sein, die Setup-Aktion im Laufe des Workflows mehrmals aufzurufen.
 
 ## BOMs hochladen
 
@@ -86,8 +86,8 @@ Nachdem der BOMnipotent-Client eingerichtet und die BOM generiert wurde, kann es
 ```
 
 Die Action akzeptiert mehrere Argumente:
-- bom: Dies ist das einzige obligatorische Argument. Es muss auf eine vorhandene Datei verweisen, die eine BOM im CycloneDX-Format enthält. In diesem Beispiel wurde die Stückliste unter "./bom.cdx.json" gespeichert.
-- name / version: Der CycloneDX-Standard erfordert für eine BOM keinen Namen und keine Version, BOMnipotent hingegen schon. Falls das zur Erstellung der Stückliste verwendete Tool die Festlegung von Name und/oder Version nicht ermöglicht, können Sie diese über Argumente überschreiben. Im obigen Beispiel wird der Repository-Name als Produktname und das auslösende Tag als Version verwendet. Alternativ können Sie auch einen Dateipfad angeben: Die Zeile `version: './version.txt'` weist die Aktion beispielsweise an, die Datei "./version.txt" zu lesen und den Inhalt als Versionszeichenfolge zu verwenden.
+- bom: Dies ist das einzige obligatorische Argument. Es muss auf eine vorhandene Datei verweisen, die eine BOM im CycloneDX-Format enthält. In diesem Beispiel wurde die Stückliste unter `./bom.cdx.json` gespeichert.
+- name / version: Der CycloneDX-Standard erfordert für eine BOM keinen Namen und keine Version, BOMnipotent hingegen schon. Falls das zur Erstellung der Stückliste verwendete Tool die Festlegung von Name und/oder Version nicht ermöglicht, können Sie diese über Argumente überschreiben. Im obigen Beispiel wird der Repository-Name als Produktname und das auslösende Tag als Version verwendet. Alternativ können Sie auch einen Dateipfad angeben: Die Zeile `version: './version.txt'` weist die Aktion beispielsweise an, die Datei `./version.txt` zu lesen und den Inhalt als Versionszeichenfolge zu verwenden.
 - tlp: Sie können ein TLP-Label angeben, um die hochgeladene Stückliste zu klassifizieren. Falls nicht angegeben, gilt das [Default-TLP]({{% relref "/server/configuration/optional/030_tlp-config#default-tlp" %}}) des Servers.
 
 Eine vollständige Liste der Argumente finden Sie auf dem [GitHub Marketplace](https://github.com/marketplace/actions/upload-bom-to-bomnipotent-server).
@@ -104,7 +104,7 @@ fi
 ./upload_bom.sh <bom.cdx.json> <optional args...>
 ```
 
-Das Skript verwendet dieselben Argumente wie die Aktion, mit der Ausnahme, dass das Argument "bom" positionell ist und optionalen Argumenten ein doppelter Bindestrich vorangestellt werden muss:
+Das Skript verwendet dieselben Argumente wie die Aktion, mit der Ausnahme, dass das Argument `bom` positionell ist und optionalen Argumenten ein doppelter Bindestrich vorangestellt werden muss:
 
 ```
 ./upload_bom.sh ./bom.cdx.json --name <product-name> --version <product-version> --tlp amber

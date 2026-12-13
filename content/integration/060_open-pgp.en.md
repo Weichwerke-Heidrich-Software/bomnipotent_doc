@@ -111,7 +111,7 @@ Finally, call:
 
 {{< example install_sq >}}
 
-This will build Sequoia-PGP and make the "sq" command available in your terminal.
+This will build Sequoia-PGP and make the `sq` command available in your terminal.
 
 ### Key Generation
 
@@ -126,11 +126,11 @@ The command will prompt you for a password. If you leave it empty, the file is u
 
 This will directly add it to your keystore, meaning that Sequoia-PGP knows of it. The keystore specific to Sequoia-PGP, and it is a slightly different concept than the (operating system wide) keyring.
 
-The "shared-key" parameter tells the program that you do not have the highest level of trust in this key. The other viable parameter is "own-key", meaning you fully trust it. One of the two needs to appear in the command.
+The `shared-key` parameter tells the program that you do not have the highest level of trust in this key. The other viable parameter is `own-key`, meaning you fully trust it. One of the two needs to appear in the command.
 
-The parameters "name" and "email" are used to identify the owner of the key. This not only tells others who this key belongs to, but is also helps you when interacting with your keys.
+The parameters `name` and `email` are used to identify the owner of the key. This not only tells others who this key belongs to, but is also helps you when interacting with your keys.
 
-The option "profile" with the value "rfc4880" tell Sequoia-PGP to use the recommended [version 4 / RFC 4880](https://www.rfc-editor.org/rfc/rfc4880) of the OpenPGP standard.
+The option `profile` with the value `rfc4880` tell Sequoia-PGP to use the recommended [version 4 / RFC 4880](https://www.rfc-editor.org/rfc/rfc4880) of the OpenPGP standard.
 
 More options can be found in the [documentation](https://book.sequoia-pgp.org/sq_key_generation.html), or by calling:
 
@@ -150,7 +150,7 @@ To export a public key (a "certificate") from your keystore, call:
 
 This command leverages the fact that you specified an email address when [generating](#key-generation) the key. Otherwise you would need to lookup and use the footprint to identify the public key you want to export.
 
-Without the "output" option, the key is simply printed to the standard terminal output.
+Without the `output` option, the key is simply printed to the standard terminal output.
 
 You can now for example host this file at the root level of your server, and point to it in the encryption section of your [security.txt](https://securitytxt.org/).
 
@@ -176,9 +176,9 @@ Signatures can either be *inlined*, meaning they are directly appended to the da
 
 #### Cleartext vs. Message
 
-For inline signatures, OpenPGP (and by extension Sequoia-PGP) recognises the "cleartext" and "message" variants.
+For inline signatures, OpenPGP (and by extension Sequoia-PGP) recognises the `cleartext` and `message` variants.
 
-Inline-signed "cleartext" data is contained in the output in its original form. The resulting structure is:
+Inline-signed `cleartext` data is contained in the output in its original form. The resulting structure is:
 
 ```
 -----BEGIN PGP SIGNED MESSAGE-----
@@ -190,7 +190,7 @@ Inline-signed "cleartext" data is contained in the output in its original form. 
 
 This is useful if the original data is readable by a human, and is for example recommended when signing a Security.txt.
 
-In case of the "message" variant, the data is instead encoded in Base64 and combined with the signature. The output will then instead be of the form:
+In case of the `message` variant, the data is instead encoded in Base64 and combined with the signature. The output will then instead be of the form:
 
 ```
 -----BEGIN PGP MESSAGE-----
@@ -206,9 +206,9 @@ To create an inline signature of (for example) a text file, call:
 
 {{< example sq_sign_inline >}}
 
-This tells Sequoia-PGP to sign the contents of "message.txt", using the secret key in "example_secret.key", and storing the result in "signed_message.txt".
+This tells Sequoia-PGP to sign the contents of `message.txt`, using the secret key in `example_secret.key`, and storing the result in `signed_message.txt`.
 
-The "cleartext" parameter specifies that the original data is included in the output in its original form (see [above](#cleartext-vs-message)). 
+The `cleartext` parameter specifies that the original data is included in the output in its original form (see [above](#cleartext-vs-message)). 
 
 If you do not want to include the data in the output but instead create a separate signature file, call:
 
@@ -228,8 +228,8 @@ Verifying an inline signature works similarly:
 
 {{< example sq_verify_signature_file >}}
 
-The "cleartext" option tells Sequoia-PGP that the signed_message.txt contains the original message in clear text (see [above](#cleartext-vs-message)).
+The `cleartext` option tells Sequoia-PGP that the signed_message.txt contains the original message in clear text (see [above](#cleartext-vs-message)).
 
 > If your assumption about the format is wrong, Sequoia-PGP will notice and correct it for you. Why is the parameter still required, when all the information is already stored in the message? Probably historical reasons.
 
-The command prints the original message to the standard output, and the evaluation (signature is valid / invalid) to standard error. If you only care for the evaluation, append " > /dev/null" to the command above to ignore the standard output.
+The command prints the original message to the standard output, and the evaluation (signature is valid / invalid) to standard error. If you only care for the evaluation, append `> /dev/null` to the command above to ignore the standard output.

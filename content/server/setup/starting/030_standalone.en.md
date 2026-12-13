@@ -27,14 +27,14 @@ Now you can open the interactive PostgreSQL shell:
 ```
 psql
 ```
-Inside the shell, you need to add the user "bomnipotent_user", a password, and create a database "bomnipotent_db":
+Inside the shell, you need to add the user `bomnipotent_user`, a password, and create a database `bomnipotent_db`:
 ``` sql
 CREATE USER bomnipotent_user WITH PASSWORD 'your-password';
 CREATE DATABASE bomnipotent_db OWNER bomnipotent_user;
 GRANT ALL PRIVILEGES ON DATABASE bomnipotent_db TO bomnipotent_user;
 \q
 ```
-> You could use different names for the user and database, but would need to adjust the "db_url" entry of your [config file](#configtoml) accordingly.
+> You could use different names for the user and database, but would need to adjust the `db_url` entry of your [config file](#configtoml) accordingly.
 
 Finally, restart PostgreSQL and switch back to your regular user:
 ```
@@ -50,14 +50,14 @@ After it has completed, PostgreSQL is running as a service. Open an interactive 
 ```
 psql -U postgres
 ```
-Inside the shell, you need to add the user "bomnipotent_user", a password, and create a database "bomnipotent_db":
+Inside the shell, you need to add the user `bomnipotent_user`, a password, and create a database `bomnipotent_db`:
 ``` sql
 CREATE USER bomnipotent_user WITH PASSWORD 'your-password';
 CREATE DATABASE bomnipotent_db OWNER bomnipotent_user;
 GRANT ALL PRIVILEGES ON DATABASE bomnipotent_db TO bomnipotent_user;
 \q
 ```
-> You could use different names for the user and database, but would need to adjust the "db_url" entry of your [config file](#configtoml) accordingly.
+> You could use different names for the user and database, but would need to adjust the `db_url` entry of your [config file](#configtoml) accordingly.
 {{% /tab %}}
 {{% tab title="Docker" %}}
 If you only want to run BOMnipotent Server as a standalone application, but still want to containerise PostgreSQL, you can spin it up via:
@@ -70,9 +70,9 @@ docker run --name bomnipotent_db \
   -v pgdata:/var/lib/postgresql \
   -d postgres:latest
 ```
-This creates a container named "bomnipotent_db", with a database also called "bomnipotent_db", a user called "bomnipotent_user", and a password that you need to set. It exposes port 5432 of the container, persists the data in a docker volume, and spins up the "postgres:latest" image in detached mode.
+This creates a container named `bomnipotent_db`, with a database also called `bomnipotent_db`, a user called `bomnipotent_user`, and a password that you need to set. It exposes port 5432 of the container, persists the data in a docker volume, and spins up the `postgres:latest` image in detached mode.
 
-> You could use different names for the user and database, but would need to adjust the "db_url" entry of your [config file](#configtoml) accordingly.
+> You could use different names for the user and database, but would need to adjust the `db_url` entry of your [config file](#configtoml) accordingly.
 {{% /tab %}}
 {{< /tabs >}}
 
@@ -97,7 +97,7 @@ BOMnipotent Server requires some protected information. This includes the passwo
 
 It is best practice to store these password inside a separate .env file instead of directly in the compose.yaml.
 
-> The name of the file must be ".env", otherwise docker will not recognise it.
+> The name of the file must be `.env`, otherwise docker will not recognise it.
 
 Your .env file should look like this:
 ```
@@ -107,7 +107,7 @@ SMTP_SECRET=<your-smtp-authentication-secret>
 ```
 
 > [!NOTE]
-> If you are using a versioning system to store your setup, do not forget to add ".env" to your .gitignore or analogous ignore file!
+> If you are using a versioning system to store your setup, do not forget to add `.env` to your .gitignore or analogous ignore file!
 
 ## config.toml
 
@@ -172,7 +172,7 @@ The publisher data is used to comply with the [OASIS CSAF standard](https://docs
 
 > The [section about provider-metadata]({{% relref "/server/configuration/required/050_provider-metadata" %}}) goes into more details what the fields actually mean.
 
-It is recommended to store your config.toml file inside a dedicated directory, "bomnipotent_config" in this example. BOMnipotent Server will watch the directory for any changes, meaning that it has less to watch the less files are in the folder. The server will try to reload the configuration file and the .env file if either have changed.
+It is recommended to store your config.toml file inside a dedicated directory, `bomnipotent_config` in this example. BOMnipotent Server will watch the directory for any changes, meaning that it has less to watch the less files are in the folder. The server will try to reload the configuration file and the .env file if either have changed.
 
 > Many configuration values support hot reloading, meaning they can be modified without restarting the server.
 
@@ -186,7 +186,7 @@ The secret key is used to sign the downloaded [BOMs]({{% relref "/client/consume
 
 If your secret key is protected by a passphrase, you have to provide it in the [.env](#env) file and use it in the [config.toml](#configtoml). Otherwise you can omit this argument.
 
-The public key is required by the users of your server to verify the signature. For this reason, it is found under "\<your-domain\>/openpgp-key.asc".
+The public key is required by the users of your server to verify the signature. For this reason, it is found under `<your-domain>/openpgp-key.asc`.
 
 > BOMnipotent Server realises if you accidentally mixed up public and secret key, or if they do not fit together.
 
@@ -208,7 +208,7 @@ In principle, all BOMnipotent Server needs to run is to know the path to its con
 >
 > If you're sure that it does not, you probably don't need these instructions.
 
-Create the file "/etc/systemd/system/bomnipotent.service" with the following content:
+Create the file `/etc/systemd/system/bomnipotent.service` with the following content:
 ``` php
 [Unit]
 Description=BOMnipotent Server
@@ -236,7 +236,7 @@ Open the Task Scheduler (taskschd.msc).
 In the right panel, click Create Task.
 
 In the "General" tab:
-- Name the task as "BOMnipotent Server".
+- Name the task as `BOMnipotent Server`.
 - Choose "Run whether user is logged on or not".
 
 In the "Triggers" tab:
@@ -244,8 +244,8 @@ In the "Triggers" tab:
 
 In the "Actions" tab:
 - Click "New" and set the action to "Start a program".
-- For "Program/script", select "C:\path\to\bomnipotent_server.exe" (adjust accordingly).
-- In "Add arguments (optional)", provide "C:\path\to\bomnipotent_config\config.toml" (adjust accordingly).
+- For "Program/script", select `C:\path\to\bomnipotent_server.exe` (adjust accordingly).
+- In "Add arguments (optional)", provide `C:\path\to\bomnipotent_config\config.toml` (adjust accordingly).
 
 Click "OK" to save the task.
 {{% /tab %}}

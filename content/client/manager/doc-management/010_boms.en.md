@@ -29,9 +29,9 @@ To add a BOM to the database, the BOMnipotent Client has to have some additional
 
 #### Inference (recommended)
 
-BOMnipotent uses name and version to identify a BOM. It tries to infer these from the provided CycloneDX JSON fields "metadata.component.name" and "metadata.component.version". However, according to the [CycloneDX specification](https://cyclonedx.org/docs/1.6/json/#metadata_component), the metadata.component field is optional.
+BOMnipotent uses name and version to identify a BOM. It tries to infer these from the provided CycloneDX JSON fields `metadata.component.name` and `metadata.component.version`. However, according to the [CycloneDX specification](https://cyclonedx.org/docs/1.6/json/#metadata_component), the metadata.component field is optional.
 
-If no version is specified, BOMnipotent instead uses the date of "metadata.timestamp", if available.
+If no version is specified, BOMnipotent instead uses the date of `metadata.timestamp`, if available.
 
 To avoid any complications, it is recommended that you specify a name and version when generating the BOM, as is shown in the [Syft tutorial]({{% relref "/integration/020_syft" %}}).
 
@@ -64,7 +64,7 @@ The combination of name and version of the main component of a BOM need to be un
 
 {{< example bom_upload_err_on_existing >}}
 
-You can override this behaviour with the "on-existing" option, telling BOMnipotent to either skip or replace conflicting documents:
+You can override this behaviour with the `on-existing` option, telling BOMnipotent to either skip or replace conflicting documents:
 
 {{< example bom_upload_skip_existing >}}
 
@@ -90,7 +90,7 @@ If the contents of the BOM have not changed and you just want to modify the TLP 
 
 {{< example bom_modify_only_tlp >}}
 
-If you specify "none", "default" or "unlabelled" as the TLP label, any existing classification will be removed, and the server falls back to the [default TLP Label]({{% relref "/server/configuration/optional/030_tlp-config" %}}) of the server config:
+If you specify `none`, `default` or `unlabelled` as the TLP label, any existing classification will be removed, and the server falls back to the [default TLP Label]({{% relref "/server/configuration/optional/030_tlp-config" %}}) of the server config:
 
 {{< example bom_modify_remove_tlp >}}
 

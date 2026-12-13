@@ -26,7 +26,7 @@ CSAF documents are identified by their, well, identifier, which needs to be uniq
 
 {{< example csaf_upload_err_on_existing >}}
 
-You can override this behaviour with the "on-existing" option, telling BOMnipotent to either skip or replace conflicting documents:
+You can override this behaviour with the `on-existing` option, telling BOMnipotent to either skip or replace conflicting documents:
 
 {{< example csaf_upload_skip_existing >}}
 

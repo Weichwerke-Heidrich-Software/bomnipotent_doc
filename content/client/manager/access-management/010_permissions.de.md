@@ -17,13 +17,13 @@ Ihre Kunden sind in der Regel mit einem oder mehreren Ihrer Produkte verknüpft.
 
 ### PRODUCT_ACCESS
 
-Eine Berechtigung mit dem Wert "PRODUCT_ACCESS(\<PRODUCT\>)" gewährt Leseberechtigung für alle mit "\<PRODUCT\>" verknüpften Dokumente. Dies umfasst alle Stücklisten (BOMs) dieses Produkts, alle damit verbundenen Schwachstellen und alle CSAF-Dokumente zu diesem Produkt.
+Eine Berechtigung mit dem Wert `PRODUCT_ACCESS(<PRODUCT>)` gewährt Leseberechtigung für alle mit `<PRODUCT>` verknüpften Dokumente. Dies umfasst alle Stücklisten (BOMs) dieses Produkts, alle damit verbundenen Schwachstellen und alle CSAF-Dokumente zu diesem Produkt.
 
-Beispielsweise könnte eine Rolle mit dem Wert "PRODUCT_ACCESS(BOMnipotent)" alle mit BOMnipotent verknüpften Dokumente (und nur diese) einsehen.
+Beispielsweise könnte eine Rolle mit dem Wert `PRODUCT_ACCESS(BOMnipotent)` alle mit BOMnipotent verknüpften Dokumente (und nur diese) einsehen.
 
-Dem Sternchen-Operator "\*" kann als Globbing-Platzhalter für Produktnamen genutzt werden. Dabei entspricht das Sternchen einer beliebigen Anzahl von Symbolen. Beispielsweise würde die Berechtigung "PRODUCT_ACCESS(BOM\*ent)" sowohl auf "BOMnipotent" als auch auf die (fiktiven) Produkte "BOMent" und "BOM-burárum-ent" zutreffen, nicht jedoch auf "BOMtastic" (da letzteres nicht auf "ent" endet).
+Dem Sternchen-Operator `*` kann als Globbing-Platzhalter für Produktnamen genutzt werden. Dabei entspricht das Sternchen einer beliebigen Anzahl von Symbolen. Beispielsweise würde die Berechtigung `PRODUCT_ACCESS(BOM*ent)` sowohl auf `BOMnipotent` als auch auf die (fiktiven) Produkte `BOMent` und `BOM-burárum-ent` zutreffen, nicht jedoch auf `BOMtastic` (da letzteres nicht auf `ent` endet).
 
-Folglich ermöglicht "PRODUCT_ACCESS(\*)" die Anzeige aller Dokumente.
+Folglich ermöglicht `PRODUCT_ACCESS(*)` die Anzeige aller Dokumente.
 
 ## Berechtigungen für Manager
 
@@ -51,7 +51,7 @@ Diese Berechtigung ist erforderlich, um [Benutzer anzuzeigen, oder ihre Anfragen
 
 ## Sonderberechtigungen für Administratoren
 
-BOMnipotent kennt die feststehende Rolle "admin". Diese Rolle verfügt stets über alle Berechtigungen, die Benutzern erteilt werden können. Darüber hinaus gibt es einige Aufgaben, die nur von Benutzern mit der Administratorrolle ausgeführt werden können:
+BOMnipotent kennt die feststehende Rolle `admin`. Diese Rolle verfügt stets über alle Berechtigungen, die Benutzern erteilt werden können. Darüber hinaus gibt es einige Aufgaben, die nur von Benutzern mit der Administratorrolle ausgeführt werden können:
 – Nur Administratoren können die Administratorrolle anderen Benutzern [zuweisen oder entziehen]({{% relref "/client/manager/access-management/040_role-assignment" %}}). Ein [spezieller temporärer Administratormechanismus]({{% relref "/server/setup/020_admin" %}}) ermöglicht die Erstellung des ersten Administrators für einen neu erstellten BOMnipotent Server.
 – Nur Administratoren können den Abonnementschlüssel für eine BOMnipotent Server Instanz [(de)aktivieren]({{% relref "/client/manager/010_subscription" %}}).
 - Nur Administratoren können [Sicherungen der Datenbank]({{% relref "/client/manager/040_backup-management" %}}) erstellen und wiederherstellen.

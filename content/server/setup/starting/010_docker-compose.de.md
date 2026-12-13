@@ -28,7 +28,7 @@ BOMnipotent-Server benötigt einige geschützte Informationen. Dazu gehören die
 
 Es empfiehlt sich, diese Passwörter in einer separaten .env-Datei zu speichern, anstatt direkt im compose.yaml.
 
-> Der Name der Datei muss ".env" lauten, ansonsten erkennt Docker sie nicht.
+> Der Name der Datei muss `.env` lauten, ansonsten erkennt Docker sie nicht.
 
 Ihre .env-Datei sollte so aussehen:
 ```
@@ -38,13 +38,13 @@ SMTP_SECRET=<Ihr-SMTP-Authentifizierungs-Geheimnis>
 ```
 
 > [!NOTE]
-> Falls Sie ein Versionierungssystem zum Speichern Ihres Setups verwenden, vergessen Sie nicht, ".env" zu Ihrer .gitignore oder analogen Ignore-Datei hinzuzufügen!
+> Falls Sie ein Versionierungssystem zum Speichern Ihres Setups verwenden, vergessen Sie nicht, `.env` zu Ihrer .gitignore oder analogen Ignore-Datei hinzuzufügen!
 
 ## config.toml
 
 BOMnipotent Server benötigt eine Konfigurationsdatei, die in [einem anderen Abschnitt]({{% relref "/server/configuration/010_config-file" %}}) ausführlicher erläutert wird.
 
-> Der Name der Datei ist grundsätzlich beliebig, aber der einsatzbereite Docker-Container von BOMnipotent Server ist so eingerichtet, dass er nach "config.toml" sucht.
+> Der Name der Datei ist grundsätzlich beliebig, aber der einsatzbereite Docker-Container von BOMnipotent Server ist so eingerichtet, dass er nach `config.toml` sucht.
 
 Eine beispielhafte Konfiguration sieht so aus:
 ```toml {wrap="false" title="config.toml"}
@@ -97,7 +97,7 @@ Die Herausgeberdaten werden verwendet, um dem [OASIS CSAF-Standard](https://docs
 
 > Der [Abschnitt über Provider-Metadata]({{% relref "/server/configuration/required/050_provider-metadata" %}}) enthält mehr Details dazu was die verschiedenen Felder bedeuten.
 
-Es wird empfohlen, Ihre config.toml-Datei in einem dedizierten Verzeichnis zu speichern, in diesem Beispiel "bomnipotent_config". Die Docker-Compose-Datei gewährt Lesezugriff auf diesen Ordner. Dieses Setup hat zwei Vorteile:
+Es wird empfohlen, Ihre config.toml-Datei in einem dedizierten Verzeichnis zu speichern, in diesem Beispiel `bomnipotent_config`. Die Docker-Compose-Datei gewährt Lesezugriff auf diesen Ordner. Dieses Setup hat zwei Vorteile:
 - Im unwahrscheinlichen Fall einer Sicherheitsverletzung des BOMnipotent Server-Containers hätte ein Angreifer nur Zugriff auf Ihr Konfigurationsverzeichnis und sonst nichts auf Ihrem Server.
 - BOMnipotent Server überwacht das Verzeichnis auf Änderungen und versucht, die Konfigurationsdatei neu zu laden, wenn sie geändert wurde. Dies funktioniert **nicht**, wenn nur eine einzige Datei dem Docker-Container zugänglich gemacht wird.
 
@@ -113,7 +113,7 @@ Der geheime Schlüssel wird verwendet, um heruntergeladene [BOMs]({{% relref "/c
 
 Falls Ihr geheimer Schlüssel durch eine Passphrase geschützt ist, müssen Sie diese in der [.env](#env) Datei angeben und in der [config.toml](#configtoml) verwenden. Andernfalls können Sie das Argument weglassen.
 
-Der öffentliche Schlüssel wird von den Verwendern Ihres Servers benötigt, um die Signatur zu überprüfen. Er ist deswegen unter der URL "\<Ihre-Domain\>/openpgp-key.asc" zu finden.
+Der öffentliche Schlüssel wird von den Verwendern Ihres Servers benötigt, um die Signatur zu überprüfen. Er ist deswegen unter der URL `<Ihre-Domain>/openpgp-key.asc` zu finden.
 
 > BOMnipotent Server bemerkt, falls Sie aus Versehen öffentlichen und geheimen Schlüssel vertauschen, oder falls diese nicht zusammenpassen.
 
@@ -123,7 +123,7 @@ Nur falls Sie beide Schlüsseldateien in der [config.toml](#configtoml) angeben 
 
 In der Compose-Datei geben Sie das Container-Setup an. Sobald es reibungslos läuft, muss es nicht mehr so ​​oft geändert werden, aber wenn Sie Docker noch nicht kennen, kann es einige Zeit dauern, bis Sie es verstanden haben.
 
-> Die Datei muss "compose.yaml" heißen, da kann Docker etwas pingelig sein.
+> Die Datei muss `compose.yaml` heißen, da kann Docker etwas pingelig sein.
 
 Eine vollständig einsatzbereite Compose-Datei sieht so aus:
 {{< tabs >}}
@@ -355,7 +355,7 @@ services:
 {{% /tab %}}
 {{< /tabs >}}
 
-Speichern Sie diese Datei als "compose.yaml". Dann rufen Sie:
+Speichern Sie diese Datei als `compose.yaml`. Dann rufen Sie:
 {{< tabs >}}
 {{% tab title="lang" %}}
 ```
@@ -371,4 +371,4 @@ docker compose up -d
 
 Ihr Server ist jetzt einsatzbereit!
 
-Rufen Sie "docker ps" um den Zustand des Servers zu überprüfen.
+Rufen Sie `docker ps` um den Zustand des Servers zu überprüfen.

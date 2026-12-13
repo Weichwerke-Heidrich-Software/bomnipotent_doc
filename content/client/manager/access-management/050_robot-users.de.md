@@ -20,7 +20,7 @@ Um die generierten Schlüssel nicht aus dem etwas versteckten Nutzerordner herau
 
 {{< example "user_request_store_custom" "1.1.0" >}}
 
-Nun benötigt der Roboter die Berechtigungen um BOMs hochzuladen, Sicherheitslücken zu aktualisieren, und CSAF Dokumente zu lesen aber nicht zu modifizieren. Beginnend mit Version 1.4.0 gibt es hierfür die praktische Rolle "robot", welche genau diese Berechtigungen enthält:
+Nun benötigt der Roboter die Berechtigungen um BOMs hochzuladen, Sicherheitslücken zu aktualisieren, und CSAF Dokumente zu lesen aber nicht zu modifizieren. Beginnend mit Version 1.4.0 gibt es hierfür die praktische Rolle `robot`, welche genau diese Berechtigungen enthält:
 
 {{< example "add_robot_role" "1.4.0" >}}
 

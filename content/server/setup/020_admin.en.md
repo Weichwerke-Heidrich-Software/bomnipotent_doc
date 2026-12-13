@@ -52,6 +52,6 @@ The stat of being a temporary admin is intended to be, well, temporary. The serv
 
 {{< example tmp_admin_warn >}}
 
-But now that you have successfully made yourself a permanent admin, you can and should remove the "tmp_admin" field from the configuration file again.
+But now that you have successfully made yourself a permanent admin, you can and should remove the `tmp_admin` field from the configuration file again.
 
 You are now ready to [activate your subscription]({{% relref "/server/setup/030_subscription" %}}).

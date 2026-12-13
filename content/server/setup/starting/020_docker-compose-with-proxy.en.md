@@ -69,7 +69,7 @@ server {
 }
 ```
 
-You probably want to add more "server" blocks -- why else would you decide to set up a reverse proxy?
+You probably want to add more `server` blocks -- why else would you decide to set up a reverse proxy?
 
 ## .env
 
@@ -77,7 +77,7 @@ BOMnipotent Server requires some protected information. This includes the passwo
 
 It is best practice to store these password inside a separate .env file instead of directly in the compose.yaml.
 
-> The name of the file must be ".env", otherwise docker will not recognise it.
+> The name of the file must be `.env`, otherwise docker will not recognise it.
 
 Your .env file should look like this:
 ```
@@ -87,13 +87,13 @@ SMTP_SECRET=<your-smtp-authentication-secret>
 ```
 
 > [!NOTE]
-> If you are using a versioning system to store your setup, do not forget to add ".env" to your .gitignore or analogous ignore file!
+> If you are using a versioning system to store your setup, do not forget to add `.env` to your .gitignore or analogous ignore file!
 
 ## config.toml
 
 BOMnipotent Server needs a configuration file, which is explained in more detail in [another section]({{% relref "/server/configuration/010_config-file" %}}).
 
-> The name of the file is arbitrary in principle, but the ready-to-deploy BOMnipotent Server docker container is set up to look for "config.toml".
+> The name of the file is arbitrary in principle, but the ready-to-deploy BOMnipotent Server docker container is set up to look for `config.toml`.
 
 A minimal configuration for a BOMnipotent Server behind a reverse proxy looks like this:
 ```toml {wrap="false" title="config.toml"}
@@ -143,7 +143,7 @@ The publisher data is used to comply with the [OASIS CSAF standard](https://docs
 
 > The [section about provider-metadata]({{% relref "/server/configuration/required/050_provider-metadata" %}}) goes into more details what the fields actually mean.
 
-It is recommended to store your config.toml file inside a dedicated directory, "bomnipotent_config" in this example. The docker compose file will grant read access to this folder. This setup has two advantages:
+It is recommended to store your config.toml file inside a dedicated directory, `bomnipotent_config` in this example. The docker compose file will grant read access to this folder. This setup has two advantages:
 - In the unlikely case of a security breach of the BOMnipotent Server container, an attacker would only have access to you config directory, and nothing else on your server.
 - BOMnipotent Server will watch the directory for changes and will try to reload the configuration file if it has changed. This does **not** work when exposing only a single file to the docker container.
 
@@ -159,7 +159,7 @@ The secret key is used to sign the downloaded [BOMs]({{% relref "/client/consume
 
 If your secret key is protected by a passphrase, you have to provide it in the [.env](#env) file and use it in the [config.toml](#configtoml). Otherwise you can omit this argument.
 
-The public key is required by the users of your server to verify the signature. For this reason, it is found under "\<your-domain\>/openpgp-key.asc".
+The public key is required by the users of your server to verify the signature. For this reason, it is found under `<your-domain>/openpgp-key.asc`.
 
 > BOMnipotent Server realises if you accidentally mixed up public and secret key, or if they do not fit together.
 
@@ -169,7 +169,7 @@ Only if you provide both key files in the [config.toml](#configtoml) can BOMnipo
 
 The compose file is where you specify the container setup. Once it is running smoothly, it does not need to be modified very often, but initially understanding it can take some time if you are new to docker.
 
-> The file needs to be called "compose.yaml", docker can be a bit picky otherwise.
+> The file needs to be called `compose.yaml`, docker can be a bit picky otherwise.
 
 A completely ready to deploy compose file looks like this:
 {{< tabs >}}
@@ -477,7 +477,7 @@ services:
 {{% /tab %}}
 {{< /tabs >}}
 
-Store this as "compose.yaml". Then, call:
+Store this as `compose.yaml`. Then, call:
 {{< tabs >}}
 {{% tab title="long" %}}
 ```
@@ -493,5 +493,5 @@ docker compose up -d
 
 Your server is now up and running!
 
-Run "docker ps" to check if it is healthy.
+Run `docker ps` to check if it is healthy.
 

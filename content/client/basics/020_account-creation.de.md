@@ -19,7 +19,7 @@ Wenn Sie dies zum ersten Mal rufen, wird es ein neues [Schlüsselpaar](https://d
 
 > Der geheime Schlüssel wird auch häufig "privater Schlüssel" genannt. Der Autor glaubt aber, dass "geheimer Schlüssel" eine treffendere Beschreibung ist, und außerdem, vor allem im Englischen, die Chance auf Verwechslung mit dem öffentlichen Schlüssel verringert.
 
-Der öffentliche Schlüssel kann, im Prinzip, mit jeder beliebigen Person geteilt werden. Der "user request" Befehl schickt ihn an den BOMnipotent server. Der geheime Schlüssel hingegen sollte wie ein Passwort behandelt werden!
+Der öffentliche Schlüssel kann, im Prinzip, mit jeder beliebigen Person geteilt werden. Der `user request` Befehl schickt ihn an den BOMnipotent server. Der geheime Schlüssel hingegen sollte wie ein Passwort behandelt werden!
 
 Alle nun folgenden Aufrufe vom BOMnipotent Client werden das existierende Schlüsselpaar wiederverwenden.
 

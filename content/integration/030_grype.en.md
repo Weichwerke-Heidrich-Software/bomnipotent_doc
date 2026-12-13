@@ -27,6 +27,6 @@ The syntax to export a vulnerability report consumable by BOMnipotent is similar
 
 {{< example grype_output >}}
 
-Grype integrates well with BOMnipotent. You can use the "bom get" command of BOMnipotent Client to directly print the contents of a BOM to the console output, and then pipe it to grype:
+Grype integrates well with BOMnipotent. You can use the `bom get` command of BOMnipotent Client to directly print the contents of a BOM to the console output, and then pipe it to grype:
 
 {{< example bom_get_grype_output >}}

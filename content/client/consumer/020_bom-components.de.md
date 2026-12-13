@@ -7,11 +7,11 @@ description = "Katalogisiert die Komponenten eines Produkts mit BOMnipotent Clie
 
 ## Auflisten
 
-Der Zweck eines Stücklistenverzeichnisses (Bill of Materials, BOM) besteht darin, die Komponenten eines Produkts zu katalogisieren. BOMnipotent Client kann verwendet werden, um alle Pakete usw. aufzulisten, die in einem Produkt enthalten sind, welches über Ihr Benutzerkonto zugänglich ist. Rufen Sie einfach den Client mit den Argumenten "component", "list" und anschließend dem Namen und der Version des Produkts auf:
+Der Zweck eines Stücklistenverzeichnisses (Bill of Materials, BOM) besteht darin, die Komponenten eines Produkts zu katalogisieren. BOMnipotent Client kann verwendet werden, um alle Pakete usw. aufzulisten, die in einem Produkt enthalten sind, welches über Ihr Benutzerkonto zugänglich ist. Rufen Sie einfach den Client mit den Argumenten `component`, `list` und anschließend dem Namen und der Version des Produkts auf:
 
 {{< example component_list >}}
 
-Der Befehl akzeptiert die optionalen Filter "name", "version", "type", "cpe" und "purl" (der Kürze zuliebe hier nicht alle genutzt):
+Der Befehl akzeptiert die optionalen Filter `name`, `version`, `type`, `cpe` und `purl` (der Kürze zuliebe hier nicht alle genutzt):
 
 {{< example component_filtered_list >}}
 
@@ -21,6 +21,6 @@ Ein Anbieter eines Produkts sollte die BOM eines Produkts regelmäßig auf Schwa
 
 ## Analysieren
 
-Das Ausführen des Befehls "component analyze" mit einem oder mehreren Dateipfaden zu gültigen CycloneDX Dateien stellt die (kombinierten) Komponenten dieser BOMs tabellarisch dar:
+Das Ausführen des Befehls `component analyze` mit einem oder mehreren Dateipfaden zu gültigen CycloneDX Dateien stellt die (kombinierten) Komponenten dieser BOMs tabellarisch dar:
 
 {{< example "component_analyze" "1.2.0" >}}

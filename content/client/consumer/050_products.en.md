@@ -11,7 +11,7 @@ To see exactly which products are covered by which CSAF advisory, run:
 
 {{< example product_list >}}
 
-The command accepts the optional filters "name", "vulnerability", "status" and "csaf":
+The command accepts the optional filters `name`, `vulnerability`, `status` and `csaf`:
 
 {{< example product_filtered_list >}}
 
@@ -23,6 +23,6 @@ The command accepts the optional filters "name", "vulnerability", "status" and "
 
 ## Analyze
 
-Running the command "product analyze" and providing it with one or more file paths to valid CSAF files displays the (combined) products covered by these documents:
+Running the command `product analyze` and providing it with one or more file paths to valid CSAF files displays the (combined) products covered by these documents:
 
 {{< example "product_analyze" "1.2.0" >}}
