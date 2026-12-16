@@ -1,0 +1,3 @@
+[INFO] Generating new key pair.
+[INFO] Storing secret key to '/home/renewed_secret_key.pem' and public key to '/home/renewed_public_key.pem'.
+[INFO] User request for 'user@example.com' received. An email with a verification link or further instructions has been sent to this address. The verification link expires after 1h.

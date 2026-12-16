@@ -21,6 +21,8 @@ To list all users in your database, call
 
 You can see the email addresses or usernames of the users and their statuses. 
 
+A user can hold several keys, each of which is listed in a row of its own. Starting with version 2.2.0, the last column shows the fingerprint of each key. You can pass it to the 'key-fingerprint' option of [approving, denying](#approve-or-deny) and [removing](#remove) to target a single key.
+
 > A user that does not have the status APPROVED has no special permissions, no matter which roles they have.
 
 An expiration date is also associated with each user, which is the point in time at which the public key is considered invalid and has to be renewed. The period for which a key is considered valid can [be freely configured]({{% relref "/server/configuration/optional/040_user-expiration-period" %}}) in the server config.
@@ -43,6 +45,8 @@ If the user has not yet verified their email address, the server denies the appr
 
 {{< example user_approve_unverified >}}
 
+Starting with version 2.2.0, the same applies to re-approving a key that was denied before: Denying overwrites the verified status of a key, so the server can no longer rely on it. To approve such a key again, you need the 'allow-unverified' option, or the ['robot' option]({{% relref "/client/manager/access-management/050_robot-users" %}}) for robot users.
+
 ### Approving Key Renewals
 
 A username can hold several keys, and every approved key gets all roles of that username. When a user [renews their key]({{% relref "/client/basics/080_account-management#renewing-keys" %}}), the new key appears as another pending key of the same username, and needs to be approved like any other request. If the username has more than one key, you can select the one to approve with the 'key-fingerprint' option.
@@ -52,6 +56,10 @@ Starting with version 2.1.0, such a request is only accepted by the server if it
 Analogously, you can decide against allowing this user any special access:
 
 {{< example user_deny >}}
+
+Without further options, this denies the most recently updated key of the user that is not yet denied. Starting with version 2.2.0, you can select the key to deny with the 'key-fingerprint' option:
+
+{{< example user_deny_key 2.2.0 >}}
 
 Contrary to approval, this action does not care which status the user had before the denial.
 
@@ -70,6 +78,20 @@ If you want to get rid of a user account altogether, call:
 This also removes all roles associated with the user.
 
 This is also the way forward for a user who has lost access to all of their keys, or whose keys have all expired: Since expired and revoked keys cannot vouch for a new key, they cannot renew their account. After you have removed the user, they can request their username again like a new user, and you need to [grant their roles]({{% relref "/client/manager/access-management/040_role-assignment" %}}) again after approving them.
+
+### Removing a Single Key
+
+Starting with version 2.2.0, you can remove a single key of a user instead of the whole user, by passing its fingerprint as shown by [listing users](#list):
+
+{{< example user_remove_key 2.2.0 >}}
+
+The roles of the user are kept. All keys that the removed key has [vouched for]({{% relref "/client/basics/080_account-management#renewing-keys" %}}) are removed with it, recursively. The response then lists their fingerprints (`Also removed the keys it had vouched for: ...`).
+
+The last key of a user that is approved or revoked cannot be removed this way, and the server responds with `409 Conflict`. Remove the whole user instead.
+
+{{< example user_remove_last_key 2.2.0 >}}
+
+> Removing a single key requires the server to run version 2.2.0 or later. Older servers reject the request instead of removing the whole user.
 
 ## Existence
 

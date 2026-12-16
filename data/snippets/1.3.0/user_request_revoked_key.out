@@ -1,4 +1,2 @@
 [INFO] Reading public key from '/home/keys/stored_public_key.pem'.
-[ERROR] Received response:
-409 Conflict
-duplicate key value violates unique constraint "users_pkey"
+[INFO] User request for 'user@example.com' received. An email with a verification link or further instructions has been sent to this address. The verification link expires after 1h.

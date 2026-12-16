@@ -1,0 +1,3 @@
+[ERROR] Received response:
+409 Conflict
+Removing this key would leave user 'other_user@example.com' without any approved or revoked key, so that a new key could be approved for this name without being vouched for, and would inherit its roles. Remove the whole user instead.

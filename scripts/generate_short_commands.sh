@@ -25,6 +25,7 @@ declare -A OPTION_MAP=(
   [--help]=-h
   [--id]=-i
   [--json]=-j
+  [--key-fingerprint]=-f
   [--log-level]=-l
   [--log-file]=-f
   [--min-severity]=-m

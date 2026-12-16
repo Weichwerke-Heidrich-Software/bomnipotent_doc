@@ -2,6 +2,10 @@
 ╭──────────────┬────────────┬───────────┬─────────────────────┬────────────────────────────┬───────┬──────────┬─────────┬──────────────────────┬──────────────────╮
 │ Product Name │ Version    │ Component │ Vulnerability       │ Description                │ Score │ Severity │ TLP     │ Source               │ CSAF Assessments │
 ├──────────────┼────────────┼───────────┼─────────────────────┼────────────────────────────┼───────┼──────────┼─────────┼──────────────────────┼──────────────────┤
+│ Your Project │ 2026-01-01 │           │ GHSA-2mjx-qc3c-rqvc │ Rustls: TLS 1.3 handshake  │ 5.3   │ medium   │ Default │ github-language-rust │                  │
+│              │            │           │                     │ messages incorrectly accep │       │          │         │                      │                  │
+│              │            │           │                     │ ted across encryption leve │       │          │         │                      │                  │
+│              │            │           │                     │ l boundaries               │       │          │         │                      │                  │
 │ Your Project │ 2026-01-01 │           │ GHSA-65p9-r9h6-22vj │ AWS-LC has Timing Side-Cha │ 8.2   │ high     │ Default │ github-language-rust │                  │
 │              │            │           │                     │ nnel in AES-CCM Tag Verifi │       │          │         │                      │                  │
 │              │            │           │                     │ cation                     │       │          │         │                      │                  │
@@ -14,6 +18,15 @@
 │ Your Project │ 2026-01-01 │           │ GHSA-9f94-5g5w-gf6r │ CRL Distribution Point Sco │ 7.4   │ high     │ Default │ github-language-rust │                  │
 │              │            │           │                     │ pe Check Logic Error in AW │       │          │         │                      │                  │
 │              │            │           │                     │ S-LC                       │       │          │         │                      │                  │
+│ Your Project │ 2026-01-01 │           │ GHSA-c8m5-c952-6cm4 │ Rustls: Session Debug form │ 4.0   │ medium   │ Default │ github-language-rust │                  │
+│              │            │           │                     │ atting exposes TLS master  │       │          │         │                      │                  │
+│              │            │           │                     │ secrets and resumption PSK │       │          │         │                      │                  │
+│              │            │           │                     │ s                          │       │          │         │                      │                  │
+│ Your Project │ 2026-01-01 │           │ GHSA-h2v8-394m-p7vv │ Rustls: Brotli certificate │ 3.7   │ low      │ Default │ github-language-rust │                  │
+│              │            │           │                     │  decompression can allocat │       │          │         │                      │                  │
+│              │            │           │                     │ e an attacker-controlled a │       │          │         │                      │                  │
+│              │            │           │                     │ mount of memory up to 1 Gi │       │          │         │                      │                  │
+│              │            │           │                     │ B before authentication.   │       │          │         │                      │                  │
 │ Your Project │ 2026-01-01 │           │ GHSA-hfpc-8r3f-gw53 │ AWS-LC has PKCS7_verify Si │ 7.5   │ high     │ Default │ github-language-rust │                  │
 │              │            │           │                     │ gnature Validation Bypass  │       │          │         │                      │                  │
 │ Your Project │ 2026-01-01 │           │ GHSA-pwjx-qhcg-rvj4 │ webpki: CRLs not considere │ 4.4   │ medium   │ Default │ github-language-rust │                  │
@@ -25,6 +38,12 @@
 │ Your Project │ 2026-01-01 │           │ GHSA-vw5v-4f2q-w9xf │ AWS-LC has PKCS7_verify Ce │ 8.7   │ high     │ Default │ github-language-rust │                  │
 │              │            │           │                     │ rtificate Chain Validation │       │          │         │                      │                  │
 │              │            │           │                     │  Bypass                    │       │          │         │                      │                  │
+│ Your Project │ 2026-01-01 │           │ GHSA-w44r-93j7-qv28 │ rustls: An unauthenticated │ 3.7   │ low      │ Default │ github-language-rust │                  │
+│              │            │           │                     │  ServerHello poisons the p │       │          │         │                      │                  │
+│              │            │           │                     │ er-name key-exchange recor │       │          │         │                      │                  │
+│              │            │           │                     │ d, so later ClientHellos c │       │          │         │                      │                  │
+│              │            │           │                     │ arry only a classical X255 │       │          │         │                      │                  │
+│              │            │           │                     │ 19 share                   │       │          │         │                      │                  │
 │ Your Project │ 2026-01-01 │           │ GHSA-xgp8-3hg3-c2mh │ webpki: Name constraints w │ 2.2   │ low      │ Default │ github-language-rust │                  │
 │              │            │           │                     │ ere accepted for certifica │       │          │         │                      │                  │
 │              │            │           │                     │ tes asserting a wildcard n │       │          │         │                      │                  │

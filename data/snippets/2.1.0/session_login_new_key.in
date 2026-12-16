@@ -1,1 +1,1 @@
-bomnipotent_client --domain=bomnipotent-server-of-your-choice --user=user@example.com --secret-key=/home/keys/renewed_secret_key.pem session login
+bomnipotent_client --domain=bomnipotent-server-of-your-choice --user=user@example.com --secret-key=/home/renewed_secret_key.pem session login

@@ -1,0 +1,3 @@
+[INFO] Generating new key pair.
+[INFO] Storing secret key to '/home/ci_cd_robot_renewed_secret_key.pem' and public key to '/home/ci_cd_robot_renewed_public_key.pem'.
+[INFO] Request for robot user 'ci_cd_robot' received. If the request is valid, it now needs to be confirmed by a user manager. A request for an existing username is only accepted if it is signed by a valid key of that user.
