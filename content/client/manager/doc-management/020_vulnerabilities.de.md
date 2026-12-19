@@ -40,7 +40,7 @@ Der Befehl zum Aktualisieren der mit einer BOM verknüpften Sicherheitslücken l
 
 Das Argument `<VULNERABILITIES>` muss ein Pfad zu einer Datei im [CycloneDX JSON-Format](https://cyclonedx.org/) sein.
 
-Idealerweise enthält diese Datei den Namen und die Version der zugehörigen BOM. In diesem Fall werden diese automatisch gelesen. Falls einer der Werte fehlt (z. B. aufgrund eines [bekannten Fehlers](https://github.com/anchore/grype/issues/2418) in grype/), können Sie ihn mit einem optionalen Argument angeben:
+Idealerweise enthält diese Datei den Namen und die Version der zugehörigen BOM. In diesem Fall werden diese automatisch gelesen. Falls einer der Werte fehlt (z. B. aufgrund eines [bekannten Fehlers](https://github.com/anchore/grype/issues/2418) in grype), können Sie ihn mit einem optionalen Argument angeben:
 
 {{< example vuln_update_name_version >}}
 
