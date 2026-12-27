@@ -63,6 +63,8 @@ secret_key_path = "/etc/ssl/private/<yourdomain>_private_key.key"
 ```
 
 > If your BOMnipotent Server is running inside a docker container, you may want to bind mount the container directory `/etc/ssl` to the directory with the same name on the host.
+>
+> The official container does not run as root, so you also need to [grant it read access]({{% relref "/server/setup/starting/010_docker-compose#file-permissions" %}}) to your secret key.
 
 The file needs to be an [ASCII-armoured](https://openpgp.dev/book/armor.html) secret key in [PEM-Format](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail). Luckily, this is the format you typically receive when obtaining a TLS certificate.
 

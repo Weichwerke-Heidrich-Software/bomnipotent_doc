@@ -32,6 +32,8 @@ unknown field `starlight_throughput`, expected one of `allow_http`, `allow_tlp2`
 
 The official [BOMnipotent Server docker image](https://hub.docker.com/r/wwhsoft/bomnipotent_server) looks for the config file at the path `/etc/bomnipotent_server/configs/config.toml` inside the container. It is recommended to read-only bind the container path `/etc/bomnipotent_server/configs/` to a directory of your choice on the host machine.
 
+The container runs as a user with uid and gid 65532, which needs to be able to read the config file and all files it refers to. See the [file permissions]({{% relref "/server/setup/starting/010_docker-compose#file-permissions" %}}) of the setup instructions.
+
 > **Important:** For the hot reloading to work, your docker volume must bind to the **directory** in which the config file is located, **not to the file itself**. With a direct file binding BOMnipotent will not receive file events and thus cannot reload the config on change.
 
 ## Environment Variables

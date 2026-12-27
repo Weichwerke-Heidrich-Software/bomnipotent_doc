@@ -17,6 +17,8 @@ Als dieser Benutzer angemeldet, rufen Sie:
 
 {{< example subscription_activate >}}
 
+Der Server speichert den Schlüssel in seiner Datenbank, sodass er auch nach Neustarts und Updates aktiviert bleibt. Bei einem Update von einer Version vor 2.3.0 müssen Sie den Schlüssel einmalig erneut aktivieren.
+
 Um den aktuellen Status Ihres Abonnements zu überprüfen, führen Sie Folgendes aus:
 
 {{< example subscription_status >}}

@@ -166,6 +166,16 @@ Der öffentliche Schlüssel wird von den Verwendern Ihres Servers benötigt, um 
 
 Nur falls Sie beide Schlüsseldateien in der [config.toml](#configtoml) angeben darf BOMnipotent Server sie als [csaf_trusted_provider](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#723-role-csaf-trusted-provider) ausweisen.
 
+## Dateiberechtigungen
+
+Der BOMnipotent-Server-Container läuft nicht als root, sondern mit der User-ID (uid) und Group-ID (gid) 65532. Alle Dateien, die er benötigt, müssen für diesen Benutzer lesbar sein. Übergeben Sie auf dem Host das Konfigurationsverzeichnis an die Gruppe 65532:
+```
+sudo chgrp -R 65532 bomnipotent_config
+sudo chmod 2750 bomnipotent_config
+sudo chmod 640 bomnipotent_config/*
+```
+So bleiben Sie Eigentümer der Dateien, der Server kann sie lesen, und niemand sonst hat Zugriff auf Ihren geheimen OpenPGP-Schlüssel. Die führende `2` sorgt dafür, dass auch neue Dateien im Verzeichnis der Gruppe 65532 gehören.
+
 ## compose.yaml
 
 In der Compose-Datei geben Sie das Container-Setup an. Sobald es reibungslos läuft, muss es nicht mehr so ​​oft geändert werden, aber wenn Sie Docker noch nicht kennen, kann es einige Zeit dauern, bis Sie es verstanden haben.
@@ -195,9 +205,6 @@ networks:
 volumes:
   # Definieren Sie das Volume für die persistente Speicherung der Datenbank.
   bomnipotent_data:
-    driver: local
-  # Der Server selbst benötigt ebenfalls Persistenz, wenn das Abonnement nicht nach jedem Neustart aktiviert werden soll.
-  bomnipotent_subscription:
     driver: local
 
 services:
@@ -281,7 +288,7 @@ services:
       # Startzeitraum vor der ersten Integritätsprüfung
       start_period: 10s
     # Das angegebene PostgreSQL-Image verwenden
-    # Sie können den Container-Tag nach Belieben anpassen
+    # Sie können den Container-Tag anpassen, aber Datenbank-Backups funktionieren nicht mit einer Hauptversion über 17
     image: postgres:17
     logging:
       # Lokalen Logging-Treiber verwenden
@@ -301,6 +308,9 @@ services:
       - bomnipotent_data:/var/lib/postgresql
 
   bomnipotent_server:
+    # Der Server benötigt keine Linux-Capabilities
+    cap_drop:
+      - ALL
     # Name des Server-Containers
     container_name: bomnipotent_server
     depends_on:
@@ -319,9 +329,11 @@ services:
       BOMNIPOTENT_DB_PW: ${BOMNIPOTENT_DB_PW}
       # Geben Sie das SMTP Geheimnis an den Server weiter.
       SMTP_SECRET: ${SMTP_SECRET}
+      # Die OpenPGP-Passphrase an den Server weitergeben.
+      PGP_PASSPHRASE: ${PGP_PASSPHRASE}
     healthcheck:
-      # Servergesundheit überprüfen
-      test: ["CMD-SHELL", "curl --fail http://localhost:8080/health || exit 1"]
+      # Das Image enthält kein curl, daher prüft sich die Server-Binärdatei selbst
+      test: ["CMD", "/usr/local/bin/bomnipotent_server", "--health-check", "http://127.0.0.1:8080/health"]
       # Intervall zwischen Integritätsprüfungen
       interval: 60s
       # Timeout für jede Integritätsprüfung
@@ -347,14 +359,19 @@ services:
       - bomnipotent_network
     # Starten Sie den Container neu, wenn er aus einem anderen Grund als einem Benutzerbefehl angehalten wurde
     restart: always
+    # Der Server muss nur nach /tmp schreiben (und in das Backup-Verzeichnis, falls konfiguriert)
+    read_only: true
+    # Prozesse im Container können keine zusätzlichen Privilegien erlangen
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
     volumes:
       # Mounten Sie den Konfigurationsordner auf dem Host per Bind
       - type: bind
         source: ./bomnipotent_config
         target: /etc/bomnipotent_server/configs/
         read_only: true
-      # Die Subscription darf gern in dem Container persisitert werden
-      - bomnipotent_subscription:/root/.config/bomnipotent
 ```
 {{% /tab %}}
 {{% tab title="not annotated" %}}
@@ -371,8 +388,6 @@ networks:
 
 volumes:
   bomnipotent_data:
-    driver: local
-  bomnipotent_subscription:
     driver: local
 
 services:
@@ -440,6 +455,8 @@ services:
       - bomnipotent_data:/var/lib/postgresql
 
   bomnipotent_server:
+    cap_drop:
+      - ALL
     container_name: bomnipotent_server
     depends_on:
       bomnipotent_db:
@@ -452,8 +469,9 @@ services:
     environment:
       BOMNIPOTENT_DB_PW: ${BOMNIPOTENT_DB_PW}
       SMTP_SECRET: ${SMTP_SECRET}
+      PGP_PASSPHRASE: ${PGP_PASSPHRASE}
     healthcheck:
-      test: ["CMD-SHELL", "curl --fail http://localhost:8080/health || exit 1"]
+      test: ["CMD", "/usr/local/bin/bomnipotent_server", "--health-check", "http://127.0.0.1:8080/health"]
       interval: 60s
       timeout: 10s
       retries: 5
@@ -468,12 +486,16 @@ services:
       - proxy_network
       - bomnipotent_network
     restart: always
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
     volumes:
       - type: bind
         source: ./bomnipotent_config
         target: /etc/bomnipotent_server/configs/
         read_only: true
-      - bomnipotent_subscription:/root/.config/bomnipotent
 ```
 {{% /tab %}}
 {{< /tabs >}}

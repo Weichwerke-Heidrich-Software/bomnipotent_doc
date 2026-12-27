@@ -119,6 +119,27 @@ Der öffentliche Schlüssel wird von den Verwendern Ihres Servers benötigt, um 
 
 Nur falls Sie beide Schlüsseldateien in der [config.toml](#configtoml) angeben darf BOMnipotent Server sie als [csaf_trusted_provider](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#723-role-csaf-trusted-provider) ausweisen.
 
+## Dateiberechtigungen
+
+Der BOMnipotent-Server-Container läuft nicht als root, sondern mit der User-ID (uid) und Group-ID (gid) 65532. Alle Dateien, die er benötigt, müssen für diesen Benutzer lesbar sein. Übergeben Sie auf dem Host das Konfigurationsverzeichnis an die Gruppe 65532:
+```
+sudo chgrp -R 65532 bomnipotent_config
+sudo chmod 2750 bomnipotent_config
+sudo chmod 640 bomnipotent_config/*
+```
+So bleiben Sie Eigentümer der Dateien, der Server kann sie lesen, und niemand sonst hat Zugriff auf Ihren geheimen OpenPGP-Schlüssel. Die führende `2` sorgt dafür, dass auch neue Dateien im Verzeichnis der Gruppe 65532 gehören.
+
+Auch der geheime TLS-Schlüssel muss lesbar sein. Er liegt üblicherweise in `/etc/ssl/private`, worauf nur root und, bei manchen Distributionen, Mitglieder einer eigenen Gruppe zugreifen können. Mit einer Access Control List können Sie der uid 65532 Zugriff gewähren, ohne die bestehenden Berechtigungen zu ändern (auf Debian-basierten Systemen ist `setfacl` Teil des Pakets `acl`):
+```
+sudo setfacl -m u:65532:x /etc/ssl/private
+sudo setfacl -m u:65532:r /etc/ssl/private/<Ihr-geheimer-TLS-Schlüssel>
+```
+
+> [!IMPORTANT]
+> Beim Erneuern Ihres Zertifikats kann eine neue Schlüsseldatei entstehen. In diesem Fall müssen Sie den Lesezugriff erneut gewähren.
+
+Die Zertifikatskette in `/etc/ssl/certs` ist öffentlich und üblicherweise bereits für alle lesbar.
+
 ## compose.yaml
 
 In der Compose-Datei geben Sie das Container-Setup an. Sobald es reibungslos läuft, muss es nicht mehr so ​​oft geändert werden, aber wenn Sie Docker noch nicht kennen, kann es einige Zeit dauern, bis Sie es verstanden haben.
@@ -144,9 +165,6 @@ networks:
 volumes:
   # Definieren Sie das Volume für die dauerhafte Speicherung der Datenbank
   bomnipotent_data:
-    driver: local
-  # Der Server selbst benötigt auch noch ein Volumen falls Sie nicht das Abonnement nach jedem Neustart aktivieren wollen
-  bomnipotent_subscription:
     driver: local
 
 services:
@@ -179,7 +197,7 @@ services:
       # Startzeitraum vor der ersten Integritätsprüfung
       start_period: 10s
     # Verwenden Sie das angegebene PostgreSQL-Image
-    # Sie können das Container-Tag nach Belieben anpassen
+    # Sie können den Container-Tag anpassen, aber Datenbank-Backups funktionieren nicht mit einer Hauptversion über 17
     image: postgres:17
     logging:
       # Verwenden Sie den lokalen Protokollierungstreiber
@@ -199,6 +217,9 @@ services:
       - bomnipotent_data:/var/lib/postgresql
 
   bomnipotent_server:
+    # Der Server benötigt keine Linux-Capabilities
+    cap_drop:
+      - ALL
     # Name des Servercontainers
     container_name: bomnipotent_server
     depends_on:
@@ -217,11 +238,12 @@ services:
       BOMNIPOTENT_DB_PW: ${BOMNIPOTENT_DB_PW}
       # Geben Sie das SMTP Geheimnis an den Server weiter.
       SMTP_SECRET: ${SMTP_SECRET}
+      # Die OpenPGP-Passphrase an den Server weitergeben.
+      PGP_PASSPHRASE: ${PGP_PASSPHRASE}
     healthcheck:
-      # Prüfen Sie, ob der Server fehlerfrei ist
-      # Ihr TLS-Zertifikat ist höchstwahrscheinlich für "localhost" nicht gültig
-      # Daher das --insecure Flag
-      test: ["CMD-SHELL", "curl --fail --insecure https://localhost:8443/health || exit 1"]
+      # Das Image enthält kein curl, daher prüft sich die Server-Binärdatei selbst
+      # Für die Loopback-Adresse 127.0.0.1 wird das TLS-Zertifikat nicht validiert
+      test: ["CMD", "/usr/local/bin/bomnipotent_server", "--health-check", "https://127.0.0.1:8443/health"]
       # Intervall zwischen den Integritätsprüfungen
       interval: 60s
       # Timeout für jede Integritätsprüfung
@@ -250,6 +272,13 @@ services:
         published: 443
     # Starten Sie den Container neu, wenn er aus einem anderen Grund als einem Benutzerbefehl angehalten wurde
     restart: always
+    # Der Server muss nur nach /tmp schreiben (und in das Backup-Verzeichnis, falls konfiguriert)
+    read_only: true
+    # Prozesse im Container können keine zusätzlichen Privilegien erlangen
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
     volumes:
       # Mounten Sie den Konfigurationsordner auf dem Host per Bind
       - type: bind
@@ -261,8 +290,6 @@ services:
         source: /etc/ssl
         target: /etc/ssl
         read_only: true
-      # Die Subscription darf gern in dem Container persisitert werden
-      - bomnipotent_subscription:/root/.config/bomnipotent
 ```
 {{% /tab %}}
 {{% tab title="unkommentiert" %}}
@@ -276,8 +303,6 @@ networks:
 
 volumes:
   bomnipotent_data:
-    driver: local
-  bomnipotent_subscription:
     driver: local
 
 services:
@@ -311,6 +336,8 @@ services:
       - bomnipotent_data:/var/lib/postgresql
 
   bomnipotent_server:
+    cap_drop:
+      - ALL
     container_name: bomnipotent_server
     depends_on:
       bomnipotent_db:
@@ -323,8 +350,9 @@ services:
     environment:
       BOMNIPOTENT_DB_PW: ${BOMNIPOTENT_DB_PW}
       SMTP_SECRET: ${SMTP_SECRET}
+      PGP_PASSPHRASE: ${PGP_PASSPHRASE}
     healthcheck:
-      test: ["CMD-SHELL", "curl --fail --insecure https://localhost:8443/health || exit 1"]
+      test: ["CMD", "/usr/local/bin/bomnipotent_server", "--health-check", "https://127.0.0.1:8443/health"]
       interval: 60s
       timeout: 10s
       retries: 5
@@ -341,6 +369,11 @@ services:
       - target: 8443
         published: 443
     restart: always
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
     volumes:
       - type: bind
         source: ./bomnipotent_config
@@ -350,7 +383,6 @@ services:
         source: /etc/ssl
         target: /etc/ssl
         read_only: true
-      - bomnipotent_subscription:/root/.config/bomnipotent
 ```
 {{% /tab %}}
 {{< /tabs >}}

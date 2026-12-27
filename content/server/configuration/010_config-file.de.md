@@ -32,6 +32,8 @@ unknown field `starlight_throughput`, expected one of `allow_http`, `allow_tlp2`
 
 Das offizielle [BOMnipotent Server-Docker-Image](https://hub.docker.com/r/wwhsoft/bomnipotent_server) sucht im Container unter dem Pfad `/etc/bomnipotent_server/configs/config.toml` nach der Konfigurationsdatei. Es wird empfohlen, den Containerpfad `/etc/bomnipotent_server/configs/` mit nur Leserechten an ein Verzeichnis Ihrer Wahl auf dem Hostcomputer zu binden.
 
+Der Container läuft als Benutzer mit der uid und gid 65532, der die Konfigurationsdatei und alle darin referenzierten Dateien lesen können muss. Siehe die [Dateiberechtigungen]({{% relref "/server/setup/starting/010_docker-compose#dateiberechtigungen" %}}) der Einrichtungsanleitung.
+
 > **Wichtig:** Damit das Hot Reloading funktioniert, muss Ihr Docker Volume an das **Verzeichnis** gebunden sein, in dem sich die Konfigurationsdatei befindet, **nicht an die Datei selbst**. Bei einer direkten Dateibindung empfängt BOMnipotent keine Dateiereignisse und kann die Konfiguration daher bei Änderungen nicht neu laden.
 
 ## Umgebungsvariablen

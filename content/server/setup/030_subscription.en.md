@@ -17,6 +17,8 @@ Logged in as that user, call
 
 {{< example subscription_activate >}}
 
+The server stores the key in its database, so it stays activated across restarts and updates. When updating from a version before 2.3.0, you need to activate the key once more.
+
 To check the current status of your subscription, run
 
 {{< example subscription_status >}}
