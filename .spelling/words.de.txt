@@ -14,6 +14,7 @@ Advisorys
 Aggregatoren
 Aliasse
 Anbietermetadaten
+Anfragelimits
 ausgesteuert
 Ausnutzbarkeit
 benutzerspezifische
@@ -123,7 +124,9 @@ Validierung
 Validitätsprüfung
 Verifizierungsemail
 Verifizierungslink
+Verifizierungslinks
 Verifizierungsmail
+Verifizierungsmails
 versionierte
 versionierten
 Versionierung

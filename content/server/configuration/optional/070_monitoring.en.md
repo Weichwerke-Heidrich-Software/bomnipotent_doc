@@ -45,6 +45,7 @@ The following metrics are available:
 |---|---|---|
 | `http_requests_total` | `method`, `status` | Number of answered requests, without health checks |
 | `http_request_duration_seconds` | `method` | Histogram of the response times, without health checks |
-| `task_runs_total` | `task`, `result` | Number of runs of [periodic tasks]({{% relref "/server/periodic-tasks" %}}), where the result is `success`, `failure`, or `skipped` if the task was already running |
+| `task_runs_total` | `task`, `result` | Number of runs of [periodic tasks]({{% relref "/server/periodic-tasks" %}}), where the result is `success`, `failure`, or `skipped` if the task was running in [another instance]({{% relref "/server/setup/040_multiple-instances" %}}), or had already run within its period |
 | `db_pool_connections` | `state` | Number of open database connections, either `idle` or `used` |
 | `db_pool_max_connections` | | Maximum number of database connections |
+| `documents` | `kind` | Number of documents in the database, where the kind is `bom`, `csaf`, or `external_csaf` for [downloaded CSAF documents]({{% relref "/server/periodic-tasks/unscheduled/020_download-csafs" %}}) |

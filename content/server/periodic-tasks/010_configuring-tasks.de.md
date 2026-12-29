@@ -36,6 +36,8 @@ Manche zyklischen Aufgaben sind standardmäßig [geplant]({{% relref "/server/pe
 
 [Standardmäßig geplante]({{% relref "/server/periodic-tasks/scheduled" %}}) Aufgaben laufen mit Standard-Parametern. Falls Sie explizite Parameter in der Config.toml angeben, werden die Standard-Parameter damit überschrieben.
 
-Nach einem Start oder Neustart des Servers werden alle geplanten zyklischen Aufgaben ausgeführt, sobald die Datenbank bereit ist.
+Ab Version 2.3.0 speichert der Server in seiner Datenbank, wann eine Aufgabe zuletzt erfolgreich ausgeführt wurde. Nach einem Neustart wird eine geplante Aufgabe daher nur ausgeführt, wenn ihre Zeitspanne seitdem verstrichen ist, oder wenn ihre letzte Ausführung fehlgeschlagen ist. Wurde die Aufgabe noch nie ausgeführt, geschieht dies, sobald die Datenbank bereit ist. Vor Version 2.3.0 werden alle geplanten Aufgaben nach jedem Start ausgeführt.
 
-Zyklische Aufgaben unterstützen das Hot Reloading der Konfiguration. Wenn Sie die Config.toml Datei anpassen, während der Server läuft, werden die Aufgaben entsprechend der neuen Parameter umgeplant. Falls eine vorher nicht geplante Aufgabe als geplant markiert wird, wird sie direkt ausgeführt, nachdem die Konfiguration geladen ist. Dies gilt auch, falls die Zeitspanne einer Aufgabe so gekürzt wird, dass ihr nächster Ausführungszeitpunkt in der Vergangenheit liegt.
+[Mehrere Instanzen]({{% relref "/server/setup/040_multiple-instances" %}}) mit derselben Datenbank teilen sich diese Zeiten, sodass eine Aufgabe insgesamt einmal pro Zeitspanne ausgeführt wird.
+
+Zyklische Aufgaben unterstützen das Hot Reloading der Konfiguration. Wenn Sie die Config.toml Datei anpassen, während der Server läuft, werden die Aufgaben entsprechend der neuen Parameter umgeplant. Falls eine vorher nicht geplante Aufgabe als geplant markiert wird, wird sie direkt ausgeführt, nachdem die Konfiguration geladen ist, außer sie wurde innerhalb ihrer Zeitspanne bereits ausgeführt. Dies gilt auch, falls die Zeitspanne einer Aufgabe so gekürzt wird, dass ihr nächster Ausführungszeitpunkt in der Vergangenheit liegt.

@@ -103,3 +103,23 @@ These variables take precedence over the config file, and may also add values th
 - Booleans, numbers, arrays and inline tables are written like in TOML. Everything else is read as a string. If a string looks like a number, put it in additional quotes: `'"123"'`.
 - Lists of sections, like [`[[tasks]]`]({{% relref "/server/periodic-tasks/010_configuring-tasks" %}}), can only be replaced as a whole: `BOMNIPOTENT__TASKS='[{name = "database_backup", period = "1 day"}]'`.
 - An unknown section or key is an error, just like in the config file.
+
+### Running without a Config File
+
+Starting with version 2.3.0, you can also do without a config file, and provide the whole configuration in these variables. To do so, start the server without the path to a config file. The command of the official container contains this path, so you need to override it. A minimal configuration for a server [behind a reverse proxy]({{% relref "/server/setup/starting/020_docker-compose-with-proxy" %}}) looks like this in a compose file:
+```yaml
+services:
+  # ...
+  bomnipotent_server:
+    # ...
+    command: ["/usr/local/bin/bomnipotent_server"]
+    environment:
+      BOMNIPOTENT__DB_URL: "postgres://bomnipotent_user:${BOMNIPOTENT_DB_PW}@bomnipotent_db:5432/bomnipotent_db"
+      BOMNIPOTENT__DOMAIN: "https://bomnipotent.example.com"
+      BOMNIPOTENT__TLS__ALLOW_HTTP: "true"
+      BOMNIPOTENT__PROVIDER_METADATA__PUBLISHER__NAME: "Example Company"
+      BOMNIPOTENT__PROVIDER_METADATA__PUBLISHER__NAMESPACE: "https://example.com"
+      BOMNIPOTENT__PROVIDER_METADATA__PUBLISHER__CATEGORY: "vendor"
+```
+
+Without a config file, the server does not read a .env file either, and hot reloading is not available. Docker compose still inserts the variables of the .env file next to the compose file, as for the password in this example.

@@ -103,3 +103,23 @@ Diese Variablen haben Vorrang vor der Konfigurationsdatei, und können auch Wert
 - Wahrheitswerte, Zahlen, Arrays und Inline-Tabellen werden wie in TOML geschrieben. Alles andere wird als Zeichenkette gelesen. Falls eine Zeichenkette wie eine Zahl aussieht, setzen Sie sie in zusätzliche Anführungszeichen: `'"123"'`.
 - Listen von Abschnitten, wie [`[[tasks]]`]({{% relref "/server/periodic-tasks/010_configuring-tasks" %}}), können nur als Ganzes ersetzt werden: `BOMNIPOTENT__TASKS='[{name = "database_backup", period = "1 day"}]'`.
 - Ein unbekannter Abschnitt oder Schlüssel ist ein Fehler, genau wie in der Konfigurationsdatei.
+
+### Betrieb ohne Konfigurationsdatei
+
+Ab Version 2.3.0 können Sie auch auf eine Konfigurationsdatei verzichten, und die gesamte Konfiguration in diesen Variablen angeben. Starten Sie den Server dazu ohne den Pfad zu einer Konfigurationsdatei. Der Startbefehl des offiziellen Containers enthält diesen Pfad, daher müssen Sie ihn überschreiben. Eine minimale Konfiguration für einen Server [hinter einem Reverse Proxy]({{% relref "/server/setup/starting/020_docker-compose-with-proxy" %}}) sieht in einer Compose-Datei so aus:
+```yaml
+services:
+  # ...
+  bomnipotent_server:
+    # ...
+    command: ["/usr/local/bin/bomnipotent_server"]
+    environment:
+      BOMNIPOTENT__DB_URL: "postgres://bomnipotent_user:${BOMNIPOTENT_DB_PW}@bomnipotent_db:5432/bomnipotent_db"
+      BOMNIPOTENT__DOMAIN: "https://bomnipotent.example.com"
+      BOMNIPOTENT__TLS__ALLOW_HTTP: "true"
+      BOMNIPOTENT__PROVIDER_METADATA__PUBLISHER__NAME: "Example Company"
+      BOMNIPOTENT__PROVIDER_METADATA__PUBLISHER__NAMESPACE: "https://example.com"
+      BOMNIPOTENT__PROVIDER_METADATA__PUBLISHER__CATEGORY: "vendor"
+```
+
+Ohne Konfigurationsdatei liest der Server auch keine .env-Datei, und Hot Reloading ist nicht verfügbar. Docker Compose setzt weiterhin die Variablen aus der .env-Datei neben der Compose-Datei ein, wie für das Passwort in diesem Beispiel.

@@ -39,4 +39,6 @@ Falls Sie Ihre Datenbank auf einen früheren Zustand zurücksetzen müssen, entw
 
 Dies bringt BOMnipotent Server dazu, die aktuelle Datenbank **wegzuwerfen und neu zu erstellen**. Danach wendet er die **letzte Sicherungsdatei** an, die er im Ordner findet, welcher für die [zyklische Sicherungsaufgabe]({{% relref "/server/periodic-tasks/unscheduled/010_database-backup" %}}) konfiguriert ist. Gehen Sie sicher, dass diese Datei tatsächlich den Zustand repräsentiert, den Sie wiederherstellen möchten.
 
-> Beachten Sie, dass die zyklische Sicherungsaufgabe einmal beim Serverstart ausgeführt wird.
+> Beachten Sie, dass die zyklische Sicherungsaufgabe beim Serverstart ausgeführt wird, falls eine Sicherung fällig ist. Serverversionen vor 2.3.0 führen sie bei jedem Start aus. Wenn Sie mit einer neuen, leeren Datenbank starten, ist die letzte Sicherungsdatei daher eine Sicherung dieser leeren Datenbank.
+
+> Falls Ihr Server beim Erstellen der Sicherung einen [Hauptschlüssel]({{% relref "/server/configuration/optional/080_master-key" %}}) verwendet hat, benötigt er denselben, um die darin enthaltenen Geheimnisse zu lesen, entweder als aktuellen oder als [vorherigen Schlüssel]({{% relref "/server/configuration/optional/080_master-key#den-hauptschlüssel-ersetzen" %}}).

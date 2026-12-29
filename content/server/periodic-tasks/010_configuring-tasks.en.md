@@ -36,6 +36,8 @@ Some periodic tasks are [scheduled]({{% relref "/server/periodic-tasks/scheduled
 
 [Default-scheduled]({{% relref "/server/periodic-tasks/scheduled" %}}) tasks come with default parameters. If you specify parameters in the Config.toml file, the default parameters are overridden.
 
-After a server boot or reboot, all scheduled periodic tasks are run as soon as the database is ready.
+Starting with version 2.3.0, the server stores in its database when a task was last run successfully. After a restart, a scheduled task is therefore only run if its period has passed since then, or if its last run failed. If the task has never been run, it is run as soon as the database is ready. Before version 2.3.0, all scheduled tasks are run after every start.
 
-Periodic tasks support hot reloading of the configuration. Changing the Config.toml file while the server is running means that they are rescheduled according to the new parameters. If a previously unscheduled task is marked as scheduled, it is run directly after the configuration has been reloaded. The same is true when periods are shortened such that the next due time lies in the past.
+[Several instances]({{% relref "/server/setup/040_multiple-instances" %}}) with the same database share these times, so a task is run once per period in total.
+
+Periodic tasks support hot reloading of the configuration. Changing the Config.toml file while the server is running means that they are rescheduled according to the new parameters. If a previously unscheduled task is marked as scheduled, it is run directly after the configuration has been reloaded, unless it has already been run within its period. The same is true when periods are shortened such that the next due time lies in the past.

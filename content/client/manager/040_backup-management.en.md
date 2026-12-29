@@ -39,4 +39,6 @@ If you need to reset your database to an earlier state, either because it has be
 
 This makes BOMnipotent Server **drop and recreate** the current database. It then applies the **latest backup file** it finds in the directory configured for the [periodic backup task]({{% relref "/server/periodic-tasks/unscheduled/010_database-backup" %}}). Make sure that this file indeed represents the state you want to recreate.
 
-> Keep in mind that the periodic backup task is run once upon starting the server.
+> Keep in mind that the periodic backup task is run upon starting the server if a backup is due. Server versions before 2.3.0 run it on every start. If you start with a new, empty database, the latest backup file is therefore one of that empty database.
+
+> If your server used a [master key]({{% relref "/server/configuration/optional/080_master-key" %}}) when the backup was created, it needs the same one to read the secrets contained in it, either as the current or as the [previous key]({{% relref "/server/configuration/optional/080_master-key#replacing-the-master-key" %}}).
