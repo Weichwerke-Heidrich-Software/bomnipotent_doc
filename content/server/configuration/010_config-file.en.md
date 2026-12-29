@@ -75,6 +75,31 @@ db_url = "postgres://bomnipotent_user:${BOMNIPOTENT_DB_PW}@bomnipotent_db:5432/b
 
 > You wouldn't actually use this publicly available example password, would you?
 
-BOMnipotent Server supports reading variables from a .env file. If a file with that exact name, `.env`, is located next to your config file, the server will try to evaluate it before loading the config.
+BOMnipotent Server supports reading variables from a .env file. If a file with that exact name, `.env`, is located next to your config file, the server will try to evaluate it before loading the config. If a variable is set both in the actual environment and in the .env file, the actual environment takes precedence.
 
-Changing the .env file while BOMnipotent Server is running will trigger a hot reloading and a re-evaluation of both the .env and the config file. However, because the hot reloading is based on a serialisation of the final configuration, and because secrets like passwords are serialised as `***`, changing a secret will *not* trigger a hot reloading.
+Changing the .env file while BOMnipotent Server is running will trigger a hot reloading and a re-evaluation of both the .env and the config file.
+
+### Reading Secrets from Files
+
+Instead of storing a secret in an environment variable, you can store it in a file. This is how for example [Docker](https://docs.docker.com/compose/how-tos/use-secrets/) and Kubernetes provide secrets. Append `_FILE` to the name of the variable, and set it to the path of the file:
+```
+BOMNIPOTENT_DB_PW_FILE=/run/secrets/bomnipotent_db_pw
+```
+The reference in your config.toml remains `${BOMNIPOTENT_DB_PW}`. Line breaks at the end of the file are ignored. Setting both `BOMNIPOTENT_DB_PW` and `BOMNIPOTENT_DB_PW_FILE` is an error.
+
+> Inside the container, the file needs to be readable for uid 65532.
+
+### Overriding Config Values
+
+Environment variables can also set values directly, without being referenced in the config file. The name of such a variable consists of the prefix `BOMNIPOTENT`, the sections, and the key, all separated by **two** underscores:
+
+| Environment Variable | Equivalent in config.toml |
+|---|---|
+| `BOMNIPOTENT__DOMAIN=https://bomnipotent.example.com` | `domain = "https://bomnipotent.example.com"` |
+| `BOMNIPOTENT__TLS__ALLOW_HTTP=true` | `allow_http = true` in the section `[tls]` |
+| `BOMNIPOTENT__SMTP__SECRET_FILE=/run/secrets/smtp` | `secret = "<content of the file>"` in the section `[smtp]` |
+
+These variables take precedence over the config file, and may also add values that are missing there. The following rules apply:
+- Booleans, numbers, arrays and inline tables are written like in TOML. Everything else is read as a string. If a string looks like a number, put it in additional quotes: `'"123"'`.
+- Lists of sections, like [`[[tasks]]`]({{% relref "/server/periodic-tasks/010_configuring-tasks" %}}), can only be replaced as a whole: `BOMNIPOTENT__TASKS='[{name = "database_backup", period = "1 day"}]'`.
+- An unknown section or key is an error, just like in the config file.

@@ -171,6 +171,8 @@ conf.d
 --full
 --provider-metadata
 MAJOR.MINOR.PATCH
+herunterfährt
+zugriffsbeschränkt
 
 # Bindestrich-Komposita, die Hunspell nicht selbst zerlegt
 Copyleft-Open-Source-Lizenzen
@@ -181,6 +183,7 @@ Docker-Compose-Datei
 Docker-Netzwerk
 DoS-Präventionsmechanismen
 GitHub-Secret-Mechanismus
+Health-Endpunkte
 HTTPS-Dienst
 HTTPS-Verbindungen
 Need-to-know-Prinzip

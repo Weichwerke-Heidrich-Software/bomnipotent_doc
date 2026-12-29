@@ -75,6 +75,31 @@ db_url = "postgres://bomnipotent_user:${BOMNIPOTENT_DB_PW}@bomnipotent_db:5432/b
 
 > Sie würden dieses öffentlich verfügbare Beispielpasswort doch nicht wirklich verwenden, oder?
 
-BOMnipotent Server unterstützt das Lesen von Variablen aus einer .env Datei. Wenn sich eine Datei mit genau diesem Namen, `.env`, neben Ihrer Konfigurationsdatei befindet, versucht der Server, sie auszuwerten, bevor die Konfiguration geladen wird.
+BOMnipotent Server unterstützt das Lesen von Variablen aus einer .env Datei. Wenn sich eine Datei mit genau diesem Namen, `.env`, neben Ihrer Konfigurationsdatei befindet, versucht der Server, sie auszuwerten, bevor die Konfiguration geladen wird. Ist eine Variable sowohl in der tatsächlichen Umgebung als auch in der .env-Datei gesetzt, hat die tatsächliche Umgebung Vorrang.
 
-Das Ändern der .env-Datei während der Ausführung des BOMnipotent-Servers löst ein Hot Reloading und eine Neuauswertung sowohl der .env- als auch der Konfigurationsdatei aus. Da das Hot Reloading allerdings auf der Serialisierung der finalen Konfiguration basiert, und da Geheimnisse wie Passwörter als `***` serialisiert werden, löst das Ändern eines Geheimnisses *kein* Hot Reloading aus.
+Das Ändern der .env-Datei während der Ausführung des BOMnipotent-Servers löst ein Hot Reloading und eine Neuauswertung sowohl der .env- als auch der Konfigurationsdatei aus.
+
+### Geheimnisse aus Dateien lesen
+
+Anstatt ein Geheimnis in einer Umgebungsvariable zu speichern, können Sie es in einer Datei ablegen. Auf diese Weise stellen zum Beispiel [Docker](https://docs.docker.com/compose/how-tos/use-secrets/) und Kubernetes Geheimnisse bereit. Hängen Sie dazu `_FILE` an den Namen der Variable an, und setzen Sie sie auf den Pfad der Datei:
+```
+BOMNIPOTENT_DB_PW_FILE=/run/secrets/bomnipotent_db_pw
+```
+Der Verweis in Ihrer config.toml bleibt `${BOMNIPOTENT_DB_PW}`. Zeilenumbrüche am Ende der Datei werden ignoriert. Sowohl `BOMNIPOTENT_DB_PW` als auch `BOMNIPOTENT_DB_PW_FILE` zu setzen ist ein Fehler.
+
+> Innerhalb des Containers muss die Datei für die uid 65532 lesbar sein.
+
+### Konfigurationswerte überschreiben
+
+Umgebungsvariablen können Werte auch direkt setzen, ohne dass die Konfigurationsdatei auf sie verweist. Der Name einer solchen Variable besteht aus dem Präfix `BOMNIPOTENT`, den Abschnitten und dem Schlüssel, jeweils getrennt durch **zwei** Unterstriche:
+
+| Umgebungsvariable | Entsprechung in der config.toml |
+|---|---|
+| `BOMNIPOTENT__DOMAIN=https://bomnipotent.example.com` | `domain = "https://bomnipotent.example.com"` |
+| `BOMNIPOTENT__TLS__ALLOW_HTTP=true` | `allow_http = true` im Abschnitt `[tls]` |
+| `BOMNIPOTENT__SMTP__SECRET_FILE=/run/secrets/smtp` | `secret = "<Inhalt der Datei>"` im Abschnitt `[smtp]` |
+
+Diese Variablen haben Vorrang vor der Konfigurationsdatei, und können auch Werte ergänzen, die dort fehlen. Es gelten die folgenden Regeln:
+- Wahrheitswerte, Zahlen, Arrays und Inline-Tabellen werden wie in TOML geschrieben. Alles andere wird als Zeichenkette gelesen. Falls eine Zeichenkette wie eine Zahl aussieht, setzen Sie sie in zusätzliche Anführungszeichen: `'"123"'`.
+- Listen von Abschnitten, wie [`[[tasks]]`]({{% relref "/server/periodic-tasks/010_configuring-tasks" %}}), können nur als Ganzes ersetzt werden: `BOMNIPOTENT__TASKS='[{name = "database_backup", period = "1 day"}]'`.
+- Ein unbekannter Abschnitt oder Schlüssel ist ein Fehler, genau wie in der Konfigurationsdatei.
