@@ -75,7 +75,7 @@ CycloneDX is a scheme for either JSON or XML format. It mainly consists of up to
 
 An important aspect to consider is that every section of the BOM except for the vulnerabilities is considered *static* information, while the vulnerabilities are considered *dynamic*: The component structure of a specific product release does not change, while vulnerabilities may always be discovered after the release.
 
-> This is why BOMnipotent's command to create a BOM is called [`upload`]({{% relref "/client/manager/doc-management/010_boms#uploading" %}}), while the analogous command for vulnerabilities is called [`update`]({{% relref "/client/manager/doc-management/020_vulnerabilities#updating" %}}).
+> This is why BOMnipotent's command to create a BOM is called [`upload`]({{% relref "/client/manager/doc-management/010_boms#uploading" %}}), while the analogous command for vulnerabilities is called [`update`]({{% relref "/client/manager/doc-management/020_vulnerabilities#updating-public-vulnerabilities" %}}).
 
 ### Scope
 

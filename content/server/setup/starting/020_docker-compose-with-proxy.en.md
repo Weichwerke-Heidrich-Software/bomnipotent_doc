@@ -155,7 +155,7 @@ After having set up your config.toml, you may want to copy it as for example con
 
 OpenPGP is a standard for encrypting and signing files and messages. [Another page]({{% relref "/integration/060_open-pgp" %}}) of this documentation contains an overview and a comprehensive introduction to the topic.
 
-The secret key is used to sign the downloaded [BOMs]({{% relref "/client/consumer/010_boms#herunterladen" %}}) and [CSAF documents]({{% relref "/client/consumer/040_csaf-docs#herunterladen" %}}).
+The secret key is used to sign the downloaded [BOMs]({{% relref "/client/consumer/010_boms#download" %}}) and [CSAF documents]({{% relref "/client/consumer/040_csaf-docs#download" %}}).
 
 If your secret key is protected by a passphrase, you have to provide it in the [.env](#env) file and use it in the [config.toml](#configtoml). Otherwise you can omit this argument.
 

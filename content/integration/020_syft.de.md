@@ -75,7 +75,7 @@ CycloneDX ist ein Schema für JSON- oder XML-Format. Es besteht im Wesentlichen 
 
 Ein wichtiger Aspekt ist, dass alle Abschnitte der Stückliste außer den Sicherheitslücken als *statische* Informationen gelten, während die Sicherheitslücken *dynamisch* sind: Die Komponentenstruktur einer bestimmten Produktversion ändert sich nicht, während Sicherheitslücken jederzeit nach der Veröffentlichung entdeckt werden können.
 
-> Aus diesem Grund lautet der Befehl von BOMnipotent zum Erstellen einer BOM [`upload`]({{% relref "/client/manager/doc-management/010_boms#hochladen" %}}), während der analoge Befehl für Sicherheitslücken [`update`]({{% relref "/client/manager/doc-management/020_vulnerabilities#aktualisieren" %}}) lautet.
+> Aus diesem Grund lautet der Befehl von BOMnipotent zum Erstellen einer BOM [`upload`]({{% relref "/client/manager/doc-management/010_boms#hochladen" %}}), während der analoge Befehl für Sicherheitslücken [`update`]({{% relref "/client/manager/doc-management/020_vulnerabilities#aktualisieren-öffentlicher-sicherheitslücken" %}}) lautet.
 
 ### Umfang
 

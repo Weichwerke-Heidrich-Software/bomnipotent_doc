@@ -150,6 +150,7 @@ Resilienz
 # Fragmente, die beim Entfernen von Code und Links übrig bleiben ("`.env`-Datei", "JSON- oder XML-Format")
 -Angriffe
 -Array
+-Blöcke
 -Datei
 -Dokument
 -Dokumente
