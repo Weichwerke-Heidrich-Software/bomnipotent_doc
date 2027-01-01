@@ -117,3 +117,6 @@ MIIBaz
 gid
 uid
 PgBouncer
+HMAC
+hsts
+HSTS

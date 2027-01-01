@@ -90,6 +90,8 @@ contact_details = "<For security inquiries, please contact us at...>"
 Fill in the braces with your data.
 
 > The [section about TLS configuration]({{% relref "/server/configuration/required/030_tls-config" %}}) contains more detailed information to avoid common pitfalls.
+>
+> Starting with version 2.4.0, the server can also [obtain the certificate automatically]({{% relref "/server/configuration/required/030_tls-config#automatic-certificates" %}}). You then do not need any certificate files, and can leave out the bind mount of `/etc/ssl` in the [compose.yaml](#composeyaml).
 
 If you prefer using a local smtp relay station, have a look at the [necessary adjustments]({{% relref "/integration/010_smtp-server#communication-via-smtp-relay" %}}) to the compose file.
 
@@ -136,7 +138,7 @@ sudo setfacl -m u:65532:r /etc/ssl/private/<your-secret-TLS-key>
 ```
 
 > [!IMPORTANT]
-> Renewing your certificate may create a new key file. In that case, you need to grant the read access again.
+> Renewing your certificate may create a new key file. In that case, you need to grant the read access again. Starting with version 2.4.0, the server then [uses the new certificate]({{% relref "/server/configuration/required/030_tls-config#renewing-the-certificate-files" %}}) without a restart.
 
 The certificate chain in `/etc/ssl/certs` is public and usually readable for everyone already.
 

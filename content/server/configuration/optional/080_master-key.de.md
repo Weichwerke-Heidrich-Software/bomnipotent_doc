@@ -5,11 +5,16 @@ weight = 80
 description = "Erfahren Sie, wie Sie Geheimnisse in der Datenbank von BOMnipotent Server mit einem Hauptschlüssel verschlüsseln und diesen ersetzen."
 +++
 
-BOMnipotent Server speichert zwei Geheimnisse in seiner Datenbank: Ihren [Abonnementschlüssel]({{% relref "/server/setup/030_subscription" %}}), und einen selbst generierten Schlüssel, mit dem er die Links in Verifizierungsmails signiert. Standardmäßig werden sie im Klartext gespeichert, und sind somit auch in jeder [Datenbanksicherung]({{% relref "/server/periodic-tasks/unscheduled/010_database-backup" %}}) lesbar.
+BOMnipotent Server speichert mehrere Geheimnisse in seiner Datenbank:
+- Ihren [Abonnementschlüssel]({{% relref "/server/setup/030_subscription" %}}),
+- einen selbst generierten Schlüssel, mit dem er die Links in Verifizierungsmails signiert,
+- den geheimen Schlüssel des TLS-Zertifikats und den Zugang zum ACME-Konto, falls der Server [sein Zertifikat automatisch bezieht]({{% relref "/server/configuration/required/030_tls-config#automatische-zertifikate" %}}).
+
+Standardmäßig werden sie im Klartext gespeichert, und sind somit auch in jeder [Datenbanksicherung]({{% relref "/server/periodic-tasks/unscheduled/010_database-backup" %}}) lesbar.
 
 Ab Version 2.3.0 können Sie einen Hauptschlüssel (englisch "master key") angeben, mit dem der Server diese Geheimnisse verschlüsselt.
 
-> Der Hauptschlüssel schützt nur diese beiden Geheimnisse. Alle anderen Inhalte der Datenbank, wie BOMs und CSAF-Dokumente, werden damit nicht verschlüsselt.
+> Der Hauptschlüssel schützt nur diese Geheimnisse. Alle anderen Inhalte der Datenbank, wie BOMs und CSAF-Dokumente, werden damit nicht verschlüsselt.
 
 ## Einen Hauptschlüssel setzen
 
@@ -68,11 +73,13 @@ Sie können den Hauptschlüssel jederzeit ersetzen, zum Beispiel weil er in frem
 Behalten Sie den alten Schlüssel, solange Sie Sicherungen aus der Zeit vor der Änderung haben. Um eine davon wiederherzustellen, geben Sie den alten Schlüssel vor dem Start des Servers wieder als `BOMNIPOTENT_PREVIOUS_MASTER_KEY` an.
 
 > [!IMPORTANT]
-> Das Ersetzen des Hauptschlüssels ändert die Geheimnisse selbst nicht. Falls jemand sowohl auf den alten Schlüssel als auch auf den Inhalt der Datenbank oder einer Sicherung Zugriff gehabt haben könnte, folgen Sie stattdessen den Schritten für einen [verlorenen Hauptschlüssel](#verlorener-hauptschlüssel). Dadurch wird auch der Schlüssel für Verifizierungslinks ersetzt.
+> Das Ersetzen des Hauptschlüssels ändert die Geheimnisse selbst nicht. Falls jemand sowohl auf den alten Schlüssel als auch auf den Inhalt der Datenbank oder einer Sicherung Zugriff gehabt haben könnte, folgen Sie stattdessen den Schritten für einen [verlorenen Hauptschlüssel](#verlorener-hauptschlüssel). Dadurch werden auch der Schlüssel für Verifizierungslinks und die Geheimnisse für automatische TLS-Zertifikate ersetzt.
 
 ## Falscher Hauptschlüssel
 
 Falls die Datenbank verschlüsselte Geheimnisse enthält, der Hauptschlüssel aber fehlt oder falsch ist, wird der Server nicht bereit. Er protokolliert einen Fehler, der alle nicht lesbaren Geheimnisse benennt, und beendet sich nach mehreren Versuchen. Geben Sie den richtigen Schlüssel an, um dies zu beheben.
+
+Die Geheimnisse für [automatische TLS-Zertifikate]({{% relref "/server/configuration/required/030_tls-config#automatische-zertifikate" %}}) sind eine Ausnahme. Falls nur diese nicht lesbar sind, startet der Server und protokolliert einen Fehler, kann das gespeicherte Zertifikat aber nicht verwenden, sodass HTTPS-Verbindungen fehlschlagen.
 
 ## Verlorener Hauptschlüssel
 
@@ -101,3 +108,5 @@ Dies startet den Server nicht. Es löscht nur die Geheimnisse, die nicht entschl
 5. [Aktivieren Sie Ihr Abonnement]({{% relref "/server/setup/030_subscription" %}}) erneut, falls dessen Schlüssel gelöscht wurde.
 
 Der Server generiert einen neuen Schlüssel für Verifizierungslinks, sobald er ihn benötigt. Zuvor versendete Links werden ungültig. Betroffene Benutzer können einen neuen anfordern, indem sie ihre [Benutzeranfrage]({{% relref "/client/basics/020_account-creation" %}}) wiederholen.
+
+Falls die Geheimnisse für automatische TLS-Zertifikate gelöscht wurden, registriert der Server ein neues ACME-Konto und bestellt ein neues Zertifikat. Bis er es hat, schlagen HTTPS-Verbindungen fehl. Falls die letzte Bestellung erst wenige Minuten her ist, dauert dies 10 Minuten oder länger.

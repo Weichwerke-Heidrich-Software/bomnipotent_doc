@@ -206,3 +206,8 @@ TMP-Administratormarkierung
 Verifizierungs-E-Mail
 YYYY-MM
 YYYY-MM-DD
+ACME-Konto
+ACME-Verzeichnisses
+HMAC-Schlüssel
+Schlüssel-ID
+Staging-Umgebung

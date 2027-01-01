@@ -22,6 +22,12 @@ Use the endpoint [`/health/ready`]({{% relref "/server/configuration/optional/07
 
 If your load balancer handles the TLS encryption, it needs to pass on the IP address of the sender in the header `X-Forwarded-For`, as in the [setup with a reverse proxy]({{% relref "/server/setup/starting/020_docker-compose-with-proxy" %}}). Otherwise, all requests without a login appear to come from the load balancer, and [DoS prevention]({{% relref "/server/configuration/optional/050_dos-prevention" %}}) may block them collectively.
 
+## TLS Certificates
+
+Starting with version 2.4.0, the instances can [obtain a TLS certificate automatically]({{% relref "/server/configuration/required/030_tls-config#automatic-certificates" %}}). They share it via the database: one instance orders it, and all others start using it after a few seconds. It does not matter which instance the certificate authority reaches for its check.
+
+This requires that your load balancer passes encrypted connections on to the instances without decrypting them. If it handles the TLS encryption itself, it needs its own certificate.
+
 ## Rate Limits
 
 Every instance only counts the requests that it receives itself. This concerns all limits for [DoS prevention]({{% relref "/server/configuration/optional/050_dos-prevention" %}}). With three instances, up to three times as many requests may get through. If you need a strict limit, configure it in your load balancer.
@@ -30,7 +36,7 @@ Every instance only counts the requests that it receives itself. This concerns a
 
 The instances coordinate their [periodic tasks]({{% relref "/server/periodic-tasks/010_configuring-tasks" %}}) via the database. A task never runs in two instances at the same time, and it only runs once per period, no matter how many instances there are. If a run fails, another instance may repeat it before the period is over.
 
-> If you connect to the database through a pooling service, it has to reserve a connection for each session. PgBouncer in transaction mode, for example, does not do this, so tasks may run at the same time after all.
+> If you connect to the database through a pooling service, it has to reserve a connection for each session. PgBouncer in transaction mode, for example, does not do this, so tasks may run at the same time after all. The same applies to ordering TLS certificates.
 
 ## Metrics
 

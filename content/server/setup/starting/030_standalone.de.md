@@ -166,6 +166,8 @@ contact_details = "<Bei Sicherheitsanfragen kontaktieren Sie uns bitte unter...>
 Fügen Sie Ihre Daten in die Klammern ein.
 
 > Der [Abschnitt zur TLS-Konfiguration]({{% relref "/server/configuration/required/030_tls-config" %}}) enthält ausführlichere Informationen, um häufige Fehler zu vermeiden.
+>
+> Ab Version 2.4.0 kann der Server das Zertifikat auch [automatisch beziehen]({{% relref "/server/configuration/required/030_tls-config#automatische-zertifikate" %}}). Sie benötigen dann keine Zertifikatsdateien.
 
 Falls Sie es bevorzugen, eine lokal laufende SMTP Relay Station zu nutzen, schauen Sie sich die [notwendigen Anpassungen]({{% relref "/integration/010_smtp-server#kommunikation-über-smtp-relay" %}}) der compose Datei an.
 

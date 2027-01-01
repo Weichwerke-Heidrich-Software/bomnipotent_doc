@@ -7,6 +7,8 @@ description = "Learn how to configure SMTP settings in BOMnipotent Server for se
 
 Simple Mail Transfer Protocol (SMTP) is the protocol used for sending emails. In the context of BOMnipotent, the server uses it to verify that newly requested users have access to the email address they provided. To enable the server to do that, it needs to be taught to reach an SMTP endpoint.
 
+Starting with version 2.4.0, the server can also [notify you by email]({{% relref "/server/configuration/required/030_tls-config#contact" %}}) if it fails to automatically obtain a TLS certificate.
+
 ## Configuring SMTP
 
 The smtp section of the configuration file looks like this:

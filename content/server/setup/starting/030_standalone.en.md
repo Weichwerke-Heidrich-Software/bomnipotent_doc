@@ -165,6 +165,8 @@ contact_details = "<For security inquiries, please contact us at...>"
 Fill in the braces with your data.
 
 > The [section about TLS configuration]({{% relref "/server/configuration/required/030_tls-config" %}}) contains more detailed information to avoid common pitfalls.
+>
+> Starting with version 2.4.0, the server can also [obtain the certificate automatically]({{% relref "/server/configuration/required/030_tls-config#automatic-certificates" %}}). You then do not need any certificate files.
 
 If you prefer using a local smtp relay station, have a look at the [necessary adjustments]({{% relref "/integration/010_smtp-server#communication-via-smtp-relay" %}}) to the compose file.
 

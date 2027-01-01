@@ -96,7 +96,7 @@ Umgebungsvariablen können Werte auch direkt setzen, ohne dass die Konfiguration
 | Umgebungsvariable | Entsprechung in der config.toml |
 |---|---|
 | `BOMNIPOTENT__DOMAIN=https://bomnipotent.example.com` | `domain = "https://bomnipotent.example.com"` |
-| `BOMNIPOTENT__TLS__ALLOW_HTTP=true` | `allow_http = true` im Abschnitt `[tls]` |
+| `BOMNIPOTENT__TLS__HTTP_MODE=redirect` | `http_mode = "redirect"` im Abschnitt `[tls]` |
 | `BOMNIPOTENT__SMTP__SECRET_FILE=/run/secrets/smtp` | `secret = "<Inhalt der Datei>"` im Abschnitt `[smtp]` |
 
 Diese Variablen haben Vorrang vor der Konfigurationsdatei, und können auch Werte ergänzen, die dort fehlen. Es gelten die folgenden Regeln:
@@ -116,7 +116,7 @@ services:
     environment:
       BOMNIPOTENT__DB_URL: "postgres://bomnipotent_user:${BOMNIPOTENT_DB_PW}@bomnipotent_db:5432/bomnipotent_db"
       BOMNIPOTENT__DOMAIN: "https://bomnipotent.example.com"
-      BOMNIPOTENT__TLS__ALLOW_HTTP: "true"
+      BOMNIPOTENT__TLS__HTTP_MODE: "serve" # Vor Version 2.4.0: BOMNIPOTENT__TLS__ALLOW_HTTP: "true"
       BOMNIPOTENT__PROVIDER_METADATA__PUBLISHER__NAME: "Example Company"
       BOMNIPOTENT__PROVIDER_METADATA__PUBLISHER__NAMESPACE: "https://example.com"
       BOMNIPOTENT__PROVIDER_METADATA__PUBLISHER__CATEGORY: "vendor"

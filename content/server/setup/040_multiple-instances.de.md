@@ -22,6 +22,12 @@ Verwenden Sie den Endpunkt [`/health/ready`]({{% relref "/server/configuration/o
 
 Falls Ihr Load Balancer die TLS-Verschlüsselung übernimmt, muss er die IP-Adresse des Absenders im Header `X-Forwarded-For` weitergeben, wie im [Setup mit Reverse Proxy]({{% relref "/server/setup/starting/020_docker-compose-with-proxy" %}}). Andernfalls scheinen alle Anfragen ohne Anmeldung vom Load Balancer zu stammen, und die [DoS-Prävention]({{% relref "/server/configuration/optional/050_dos-prevention" %}}) blockiert sie möglicherweise gemeinsam.
 
+## TLS-Zertifikate
+
+Ab Version 2.4.0 können die Instanzen [automatisch ein TLS-Zertifikat beziehen]({{% relref "/server/configuration/required/030_tls-config#automatische-zertifikate" %}}). Sie teilen es sich über die Datenbank: Eine Instanz bestellt es, und alle anderen verwenden es nach wenigen Sekunden ebenfalls. Dabei spielt es keine Rolle, welche Instanz die Zertifizierungsstelle bei ihrer Prüfung erreicht.
+
+Dies setzt voraus, dass Ihr Load Balancer verschlüsselte Verbindungen an die Instanzen weitergibt, ohne sie zu entschlüsseln. Falls er die TLS-Verschlüsselung selbst übernimmt, benötigt er ein eigenes Zertifikat.
+
 ## Anfragelimits
 
 Jede Instanz zählt nur die Anfragen, die sie selbst erhält. Dies betrifft alle Limits der [DoS-Prävention]({{% relref "/server/configuration/optional/050_dos-prevention" %}}). Bei drei Instanzen kommen also bis zu dreimal so viele Anfragen durch. Falls Sie ein striktes Limit benötigen, konfigurieren Sie es in Ihrem Load Balancer.
@@ -30,7 +36,7 @@ Jede Instanz zählt nur die Anfragen, die sie selbst erhält. Dies betrifft alle
 
 Die Instanzen stimmen ihre [zyklischen Aufgaben]({{% relref "/server/periodic-tasks/010_configuring-tasks" %}}) über die Datenbank ab. Eine Aufgabe läuft nie in zwei Instanzen gleichzeitig, und sie läuft nur einmal pro Zeitspanne, unabhängig von der Anzahl der Instanzen. Schlägt eine Ausführung fehl, kann eine andere Instanz sie wiederholen, bevor die Zeitspanne vorüber ist.
 
-> Falls Sie sich über einen Connection Pooler mit der Datenbank verbinden, muss dieser für jede Sitzung eine Verbindung reservieren. PgBouncer im Transaktionsmodus tut dies zum Beispiel nicht, sodass Aufgaben doch gleichzeitig laufen können.
+> Falls Sie sich über einen Connection Pooler mit der Datenbank verbinden, muss dieser für jede Sitzung eine Verbindung reservieren. PgBouncer im Transaktionsmodus tut dies zum Beispiel nicht, sodass Aufgaben doch gleichzeitig laufen können. Dasselbe gilt für das Bestellen von TLS-Zertifikaten.
 
 ## Metriken
 

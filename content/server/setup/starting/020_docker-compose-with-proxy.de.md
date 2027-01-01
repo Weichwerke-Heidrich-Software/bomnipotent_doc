@@ -116,7 +116,8 @@ passphrase = "${PGP_PASSPHRASE}"
 [tls]
 # Die TLS-Verschlüsselung erfolgt über den Reverse-Proxy,
 # der BOMnipotent-Server ist nicht direkt über das Internet erreichbar.
-allow_http = true
+# Verwenden Sie vor Version 2.4.0 stattdessen "allow_http = true".
+http_mode = "serve"
 
 [smtp]
 # Der Nutzername für den Mail-Anbieter, üblicherweise Ihre Mail Adresse

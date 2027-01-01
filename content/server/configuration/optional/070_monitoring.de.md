@@ -49,3 +49,5 @@ Die folgenden Metriken sind verfügbar:
 | `db_pool_connections` | `state` | Anzahl der offenen Datenbankverbindungen, entweder `idle` (unbenutzt) oder `used` (benutzt) |
 | `db_pool_max_connections` | | Maximale Anzahl der Datenbankverbindungen |
 | `documents` | `kind` | Anzahl der Dokumente in der Datenbank, entweder der Art `bom`, `csaf`, oder `external_csaf` für [heruntergeladene CSAF-Dokumente]({{% relref "/server/periodic-tasks/unscheduled/020_download-csafs" %}}) |
+| `tls_certificate_expiry_timestamp_seconds` | | Wann das verwendete [TLS-Zertifikat]({{% relref "/server/configuration/required/030_tls-config" %}}) abläuft, als Unix-Zeitstempel. Fehlt, falls es keines gibt. Ab Version 2.4.0 verfügbar |
+| `acme_orders_total` | `result` | Anzahl der Versuche dieser Instanz, [automatisch ein TLS-Zertifikat zu beziehen]({{% relref "/server/configuration/required/030_tls-config#automatische-zertifikate" %}}), wobei das Ergebnis `success` oder `failure` ist. Ab Version 2.4.0 verfügbar |

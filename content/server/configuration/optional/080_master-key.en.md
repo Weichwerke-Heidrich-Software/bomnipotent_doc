@@ -5,11 +5,16 @@ weight = 80
 description = "Learn how to encrypt the secrets that BOMnipotent Server stores in its database using a master key, and how to replace a leaked or lost one."
 +++
 
-BOMnipotent Server stores two secrets in its database: your [subscription key]({{% relref "/server/setup/030_subscription" %}}), and a key that it generates itself to sign the links in verification emails. By default, they are stored in plain text, and are thus also readable in every [database backup]({{% relref "/server/periodic-tasks/unscheduled/010_database-backup" %}}).
+BOMnipotent Server stores several secrets in its database:
+- your [subscription key]({{% relref "/server/setup/030_subscription" %}}),
+- a key that it generates itself to sign the links in verification emails,
+- the secret key of the TLS certificate and the access to the ACME account, if the server [obtains its certificate automatically]({{% relref "/server/configuration/required/030_tls-config#automatic-certificates" %}}).
+
+By default, they are stored in plain text, and are thus also readable in every [database backup]({{% relref "/server/periodic-tasks/unscheduled/010_database-backup" %}}).
 
 Starting with version 2.3.0, you can provide a master key, with which the server encrypts these secrets.
 
-> The master key only protects these two secrets. All other content of the database, like BOMs and CSAF documents, is not encrypted by it.
+> The master key only protects these secrets. All other content of the database, like BOMs and CSAF documents, is not encrypted by it.
 
 ## Setting a Master Key
 
@@ -68,11 +73,13 @@ You can replace the master key at any time, for example because it was leaked:
 Keep the old key for as long as you have backups from before the change. To restore one of them, provide the old key as `BOMNIPOTENT_PREVIOUS_MASTER_KEY` again before starting the server.
 
 > [!IMPORTANT]
-> Replacing the master key does not change the secrets themselves. If somebody may have had access to both the old key and the content of the database or a backup, follow the steps for a [lost master key](#lost-master-key) instead. This also replaces the key for verification links.
+> Replacing the master key does not change the secrets themselves. If somebody may have had access to both the old key and the content of the database or a backup, follow the steps for a [lost master key](#lost-master-key) instead. This also replaces the key for verification links, and the secrets for automatic TLS certificates.
 
 ## Wrong Master Key
 
 If the database contains encrypted secrets, but the master key is missing or wrong, the server does not become ready. It logs an error that names all unreadable secrets, and exits after several attempts. Provide the correct key to solve this.
+
+The secrets for [automatic TLS certificates]({{% relref "/server/configuration/required/030_tls-config#automatic-certificates" %}}) are an exception. If only these are unreadable, the server starts and logs an error, but it cannot use the stored certificate, so HTTPS connections fail.
 
 ## Lost Master Key
 
@@ -101,3 +108,5 @@ This does not start the server. It only deletes the secrets that cannot be decry
 5. [Activate your subscription]({{% relref "/server/setup/030_subscription" %}}) again, if its key was deleted.
 
 The server generates a new key for verification links when it needs one. Links that have been sent before become invalid. Affected users can request a new one by repeating their [user request]({{% relref "/client/basics/020_account-creation" %}}).
+
+If the secrets for automatic TLS certificates were deleted, the server registers a new ACME account and orders a new certificate. HTTPS connections fail until it has one. If the last order was only minutes ago, this takes 10 minutes or more.

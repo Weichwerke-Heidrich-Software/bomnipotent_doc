@@ -90,6 +90,8 @@ contact_details = "<Bei Sicherheitsfragen kontaktieren Sie uns bitte unter...>"
 Füllen Sie die Klammern mit Ihren Daten aus.
 
 > Der [Abschnitt über TLS Konfiguration]({{% relref "/server/configuration/required/030_tls-config" %}}) enthält detailliertere Information wie Sie übliche Fallstricke verhindern können.
+>
+> Ab Version 2.4.0 kann der Server das Zertifikat auch [automatisch beziehen]({{% relref "/server/configuration/required/030_tls-config#automatische-zertifikate" %}}). Sie benötigen dann keine Zertifikatsdateien, und können das Einbinden von `/etc/ssl` in der [compose.yaml](#composeyaml) weglassen.
 
 Falls Sie es bevorzugen, eine lokal laufende SMTP Relay Station zu nutzen, schauen Sie sich die [notwendigen Anpassungen]({{% relref "/integration/010_smtp-server#kommunikation-über-smtp-relay" %}}) der compose Datei an.
 
@@ -136,7 +138,7 @@ sudo setfacl -m u:65532:r /etc/ssl/private/<Ihr-geheimer-TLS-Schlüssel>
 ```
 
 > [!IMPORTANT]
-> Beim Erneuern Ihres Zertifikats kann eine neue Schlüsseldatei entstehen. In diesem Fall müssen Sie den Lesezugriff erneut gewähren.
+> Beim Erneuern Ihres Zertifikats kann eine neue Schlüsseldatei entstehen. In diesem Fall müssen Sie den Lesezugriff erneut gewähren. Ab Version 2.4.0 [verwendet der Server das neue Zertifikat]({{% relref "/server/configuration/required/030_tls-config#erneuern-der-zertifikatsdateien" %}}) dann ohne Neustart.
 
 Die Zertifikatskette in `/etc/ssl/certs` ist öffentlich und üblicherweise bereits für alle lesbar.
 
